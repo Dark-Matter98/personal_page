@@ -13,3 +13,8 @@ Projects/digital-twins/Screen Recording*.mov
 
 # Drafts (publish via the linked PDFs / DOIs)
 *.docx
+
+# Working sources kept out of the published site
+*.tex
+industry_resume.txt
+Prashant_Dhakal_Industry_Resume*
