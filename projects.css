@@ -13,6 +13,7 @@
 body[data-project="bioinspired"]  { --proj-accent: #3fc6b3; --proj-accent-soft: color-mix(in srgb, #3fc6b3 18%, transparent); --proj-accent-ring: color-mix(in srgb, #3fc6b3 36%, transparent); }
 body[data-project="lpbf"]         { --proj-accent: #f3b35a; --proj-accent-soft: color-mix(in srgb, #f3b35a 18%, transparent); --proj-accent-ring: color-mix(in srgb, #f3b35a 36%, transparent); }
 body[data-project="digital-twin"] { --proj-accent: #9b8cff; --proj-accent-soft: color-mix(in srgb, #9b8cff 18%, transparent); --proj-accent-ring: color-mix(in srgb, #9b8cff 36%, transparent); }
+body[data-project="supply-chain"] { --proj-accent: #38bdf8; --proj-accent-soft: color-mix(in srgb, #38bdf8 18%, transparent); --proj-accent-ring: color-mix(in srgb, #38bdf8 36%, transparent); }
 body[data-project="sustainable"]  { --proj-accent: #ef6f6c; --proj-accent-soft: color-mix(in srgb, #ef6f6c 18%, transparent); --proj-accent-ring: color-mix(in srgb, #ef6f6c 36%, transparent); }
 
 /* Tighter container for project pages — more reading-focused */

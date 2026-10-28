@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Supply Chain Digital Twin | Prashant Dhakal</title>
+  <meta name="description" content="A discrete-event digital twin of a lean plant's inbound supply chain with milk-run optimization, a shortage early warning, stress tests and a three.js control tower. On 20 held-out simulated days it cut total daily cost 49 to 53%." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/FortAwesome/Font-Awesome@6.5.1/css/all.min.css" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="projects.css" />
+
+  <!-- Google Analytics 4 -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-2RW2D1FBX5"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-2RW2D1FBX5');
+  </script>
+</head>
+<body data-project="supply-chain">
+  <div class="ambient" aria-hidden="true">
+    <div class="ambient__wash"></div>
+    <div class="ambient__grid"></div>
+    <div class="ambient__grain"></div>
+  </div>
+
+  <div class="reading-progress" aria-hidden="true">
+    <div class="reading-progress__bar" id="readingBar"></div>
+  </div>
+
+  <header class="proj-nav">
+    <div class="proj-nav__inner proj-container">
+      <a href="index.html#projects" class="proj-nav__back">
+        <i class="fa-solid fa-arrow-left"></i> <span>Portfolio</span>
+      </a>
+      <div class="proj-nav__crumb">
+        <span class="proj-nav__chip">Supply Chain</span>
+        <span class="proj-nav__sep">/</span>
+        <span class="proj-nav__title">Supply Chain Digital Twin</span>
+      </div>
+      <button id="themeToggle" class="nav__theme" aria-label="Toggle color theme">
+        <i class="fa-solid fa-moon"></i>
+      </button>
+    </div>
+  </header>
+
+  <main class="proj-container">
+    <section class="proj-hero">
+      <div class="proj-hero__copy">
+        <span class="proj-hero__tag">Supply chain &middot; Simulation &middot; Optimization</span>
+        <h1 class="proj-hero__title">A digital twin that <em>sees a line stop hours before it happens</em>.</h1>
+        <p class="proj-hero__pitch">
+          A discrete-event twin of a lean plant's inbound flow, from 15 local suppliers and milk-run trucks to the dock,
+          supermarket and assembly line. On 20 held-out simulated days, a Shortage Early Warning running on the twin cut
+          total daily cost (logistics plus downtime) by <strong>49 to 53%</strong>, and re-optimizing pickup frequency cut
+          logistics cost by <strong>11.1%</strong>.
+        </p>
+        <ul class="proj-hero__stack">
+          <li>SimPy</li><li>OR-Tools</li><li>Kalman filter</li><li>Monte Carlo</li><li>three.js</li><li>Playwright</li>
+        </ul>
+        <dl class="proj-hero__metrics">
+          <div><dt>Total daily cost</dt><dd>&minus;49&ndash;53<small>%</small></dd></div>
+          <div><dt>Logistics cost</dt><dd>&minus;11.1<small>%</small></dd></div>
+          <div><dt>Pickups a day</dt><dd>60 &rarr; 37</dd></div>
+          <div><dt>Tests</dt><dd>68<small> passing</small></dd></div>
+        </dl>
+        <p class="proj-hero__status">
+          <span class="pill pill--published">Code &middot; live demo</span>
+        </p>
+      </div>
+      <figure class="proj-hero__graphic">
+        <video autoplay muted loop playsinline controls preload="metadata" poster="Projects/inbound-twin/twin_control_tower_16x9.poster.png" style="width: 100%; border-radius: 14px;">
+          <source src="Projects/inbound-twin/twin_control_tower_16x9.mp4" type="video/mp4" />
+        </video>
+      </figure>
+    </section>
+
+    <section class="proj-section">
+      <h2>Why it matters</h2>
+      <p>
+        In a lean plant, local suppliers deliver several times a day and the line holds only a couple of hours of each
+        part. One late truck can stop production, and every minute of a stopped line is expensive. The usual answers are
+        more safety stock, which ties up cash, or expediting once someone notices, which is often too late.
+      </p>
+      <p>
+        A truck's ETA is only half the picture. At the gate it still needs a dock door, an unload crew, receiving and a
+        tugger run before the part is at the line. The twin follows every container along that whole path, so it can see
+        a shortage coming while there is still time to act.
+      </p>
+    </section>
+
+    <section class="proj-section">
+      <h2>How it works</h2>
+      <div class="proj-method">
+        <ul class="proj-list">
+          <li><strong>The twin.</strong> A SimPy discrete-event model of trucks, dock doors and crews, receiving, the supermarket, the tugger loop and the line, with other carriers sharing the dock. Random draws are keyed to physical events, so every policy is tested on exactly the same day.</li>
+          <li><strong>The plan.</strong> OR-Tools decides how often each supplier is picked up, which truck visits whom on each wave and in what order, and how many trucks are needed. Every plan is then checked in the twin.</li>
+          <li><strong>Shortage Early Warning.</strong> GPS pings and a Kalman filter estimate truck ETAs. A fast forward simulation of the next 6 hours flags parts heading for a run-out and scores the fixes: a courier, a rush from the supermarket to the line, or dock priority.</li>
+          <li><strong>Stress tests.</strong> A supplier shut for 8 hours, a road at a crawl, two dock doors out. Each runs on the same 20 held-out days under the fixed plan and under the early warning.</li>
+          <li><strong>Control tower.</strong> A three.js view that replays any day from the twin's records, the fixed plan and the early warning side by side, with live stock, alerts and costs.</li>
+        </ul>
+        <div class="proj-method__figs">
+          <figure class="proj-figure">
+            <img class="proj-figure__media" src="Projects/inbound-twin/stress_road_closure.png" alt="Control tower during the road-closure stress test: the roads to supplier 5 are red, the two plant floors show stock at the line, and the sidebar compares the fixed plan with the early warning over 20 days" />
+            <figcaption><b>Stress test</b> The road to supplier 5 at a crawl. The sidebar compares 20 held-out days: the line stopped on 20 of them under the fixed plan and on 14 with the early warning.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="proj-section">
+      <h2>What I found</h2>
+      <div class="proj-results-grid">
+        <article class="proj-stat">
+          <strong>&minus;49&ndash;53<small>%</small></strong>
+          <span>Total daily cost</span>
+          <em>Early warning vs fixed plan on 20 held-out days, in normal and drifting traffic, at $5,000 per line-down minute.</em>
+        </article>
+        <article class="proj-stat">
+          <strong>60 &rarr; 37</strong>
+          <span>Pickups a day</span>
+          <em>Fewer, fuller pickups cut logistics cost <strong>11.1%</strong> ($1,102 a day). Shorter routes alone saved 2%.</em>
+        </article>
+        <article class="proj-stat">
+          <strong>64 &rarr; 0<small> min</small></strong>
+          <span>Line stop on one replay day</span>
+          <em>$1,116 of couriers and rush moves, three hours ahead, kept the line running.</em>
+        </article>
+        <article class="proj-stat">
+          <strong>&minus;61 / &minus;39<small>%</small></strong>
+          <span>Stress tests</span>
+          <em>Road closure and supplier outage. A shut supplier still stops the line: that needs a second source.</em>
+        </article>
+      </div>
+
+      <div class="proj-gallery">
+        <figure class="proj-figure">
+          <img class="proj-figure__media" src="Projects/inbound-twin/stress_supplier_outage.png" alt="Control tower during the supplier-outage stress test: supplier 10 is shut, two trucks wait there, and couriers are on the road" />
+          <figcaption><b>Supplier outage</b> Supplier 10 shut from 08:00 to 16:00. Two trucks wait at the closed supplier while the early warning sends couriers and rushes stock to the line.</figcaption>
+        </figure>
+        <figure class="proj-figure">
+          <img class="proj-figure__media" src="Projects/inbound-twin/twin_control_tower_16x9.poster.png" alt="Control tower at 15:10: the fixed-plan floor shows the line stopped with part 19 out, while the early-warning floor shows the line running" />
+          <figcaption><b>15:10</b> The same day, run twice. Under the fixed plan part 19 runs out and the line stops; with the early warning it keeps running.</figcaption>
+        </figure>
+      </div>
+
+      <p class="proj-impact">
+        <strong>So what.</strong> The winning fix was rarely re-routing a truck. Couriers, dock priority and moving stock
+        straight to the line did the work, and pickup frequency mattered more than shorter roads. The gain is largest where
+        a plant runs lean: with 3 to 4 hours of buffer the line rarely stops, and the early warning saves only $40 to $210 a day.
+      </p>
+    </section>
+
+    <section class="proj-section">
+      <h2>Code &amp; demo</h2>
+      <div class="proj-resources">
+        <a class="proj-resource" href="twin/index.html" target="_blank" rel="noopener">
+          <i class="fa-solid fa-tower-observation"></i>
+          <div>
+            <span>Live demo</span>
+            <strong>Control tower and stress tests</strong>
+          </div>
+          <i class="fa-solid fa-arrow-up-right-from-square proj-resource__go"></i>
+        </a>
+        <a class="proj-resource" href="https://github.com/Dark-Matter98/supply-chain-digital-twin" target="_blank" rel="noopener">
+          <i class="fa-brands fa-github"></i>
+          <div>
+            <span>Code</span>
+            <strong>github.com/Dark-Matter98</strong>
+          </div>
+          <i class="fa-solid fa-arrow-up-right-from-square proj-resource__go"></i>
+        </a>
+        <a class="proj-resource" href="https://github.com/Dark-Matter98/supply-chain-digital-twin/blob/main/docs/SPEC.md" target="_blank" rel="noopener">
+          <i class="fa-solid fa-file-lines"></i>
+          <div>
+            <span>Design and results</span>
+            <strong>Full spec, hypotheses and limits</strong>
+          </div>
+          <i class="fa-solid fa-arrow-up-right-from-square proj-resource__go"></i>
+        </a>
+        <a class="proj-resource" href="https://scholar.google.com/citations?user=SEhDRjNTLyMC&hl=en" target="_blank" rel="noopener">
+          <i class="fa-solid fa-graduation-cap"></i>
+          <div>
+            <span>Author</span>
+            <strong>Prashant Dhakal</strong>
+          </div>
+          <i class="fa-solid fa-arrow-up-right-from-square proj-resource__go"></i>
+        </a>
+      </div>
+
+      <ul class="proj-chips-inline">
+        <li class="proj-chips-inline__label">Skills</li>
+        <li>Discrete-event simulation (SimPy)</li>
+        <li>Vehicle routing (OR-Tools)</li>
+        <li>Inventory policy: (R,S) and kanban</li>
+        <li>Kalman filtering</li>
+        <li>Monte Carlo simulation</li>
+        <li>Paired experiments / bootstrap CIs</li>
+        <li>Stress testing</li>
+        <li>three.js</li>
+        <li>Playwright / ffmpeg</li>
+        <li>Python / pandas / NumPy</li>
+      </ul>
+    </section>
+
+    <nav class="proj-footernav">
+      <a class="proj-footernav__back" href="index.html#projects">
+        <i class="fa-solid fa-arrow-left"></i> <span>All projects</span>
+      </a>
+      <div class="proj-footernav__siblings">
+        <a class="proj-footernav__prev" href="sustainable-ceramic-am.html">
+          <span><i class="fa-solid fa-arrow-left"></i> Previous</span>
+          <strong>Energy-Efficient Ceramic AM</strong>
+        </a>
+        <a class="proj-footernav__next" href="bioinspired-neuromorphic.html">
+          <span>Next <i class="fa-solid fa-arrow-right"></i></span>
+          <strong>Bioinspired Neuromorphic</strong>
+        </a>
+      </div>
+    </nav>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <p>&copy; <span id="year"></span> Prashant Dhakal <span>&middot; Built in the open, perpetually under revision.</span></p>
+      <a href="#" class="footer__up" aria-label="Back to top"><i class="fa-solid fa-arrow-up"></i></a>
+    </div>
+  </footer>
+
+  <div class="lightbox" id="lightbox" aria-hidden="true">
+    <button class="lightbox__close" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+    <div class="lightbox__inner">
+      <img class="lightbox__img" alt="" />
+      <div class="lightbox__caption"></div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+  <script src="projects.js"></script>
+</body>
+</html>
