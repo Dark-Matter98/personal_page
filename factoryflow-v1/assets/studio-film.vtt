@@ -1,0 +1,218 @@
+WEBVTT
+
+00:00.280 --> 00:02.170
+We have new production targets to meet.
+
+00:02.660 --> 00:06.207
+Before we buy another machine, how much
+more could we ship with the people
+
+00:06.207 --> 00:07.644
+and equipment we already have?
+
+00:08.055 --> 00:10.894
+Suppose we save a few seconds fastening
+each part.
+
+00:11.225 --> 00:13.454
+The test bench gets those parts sooner.
+
+00:14.355 --> 00:16.781
+Whether we ship more depends on what
+happens there.
+
+00:17.200 --> 00:20.492
+If that bench goes down for an hour, parts
+start to pile up.
+
+00:21.020 --> 00:22.711
+The truck still leaves on schedule.
+
+00:23.200 --> 00:26.138
+Would faster fastening put another unit on
+that truck?
+
+00:27.108 --> 00:30.474
+FactoryFlow Twin lets us replay that shift
+both ways.
+
+00:31.688 --> 00:35.674
+In this digital twin of the floor, we keep
+the orders the same, change the
+
+00:35.674 --> 00:39.605
+fastening time, and compare what ships by
+cutoff across different shifts.
+
+00:39.825 --> 00:42.138
+Each row here is one of the six stations.
+
+00:42.288 --> 00:45.734
+We enter how long each step takes and how
+much that time varies.
+
+00:46.367 --> 00:49.036
+Can this line ship a hundred units every
+shift?
+
+00:49.186 --> 00:53.010
+It averages nearly a hundred and three,
+but four of thirty simulated shifts
+
+00:53.010 --> 00:53.571
+fall short.
+
+00:54.200 --> 00:55.688
+Where could we gain capacity?
+
+00:55.838 --> 00:58.176
+Fastening at station four sets the pace.
+
+00:58.326 --> 00:59.893
+Let's try a faster fixture.
+
+01:00.492 --> 01:04.424
+With a revised fixture and work sequence,
+average output rises from about a
+
+01:04.424 --> 01:06.889
+hundred and three to a hundred and seven
+units.
+
+01:07.039 --> 01:08.567
+Testing now sets the pace.
+
+01:09.367 --> 01:11.155
+Would that gain cover more orders?
+
+01:11.305 --> 01:14.651
+Management Scenarios tests the same line
+at higher demand.
+
+01:14.801 --> 01:18.444
+At a hundred and thirty units, every
+tested plan falls short of the
+
+01:18.444 --> 01:19.476
+reliability target.
+
+01:20.283 --> 01:22.305
+What if the tester goes down for an hour?
+
+01:22.455 --> 01:25.097
+Scenario C keeps the shipping cutoff
+fixed.
+
+01:25.908 --> 01:27.936
+In the replay, the tester turns red.
+
+01:28.086 --> 01:31.199
+Work backs up at fastening, and packing
+runs out of parts.
+
+01:31.992 --> 01:33.631
+There's a space constraint, too.
+
+01:33.781 --> 01:37.553
+Moving the fastening station a quarter
+meter puts it into the waiting area.
+
+01:38.367 --> 01:40.278
+These shifts use synthetic data.
+
+01:40.428 --> 01:43.669
+About and Methods shows the assumptions
+behind the comparison.
+
+01:44.492 --> 01:48.418
+The engineering report charts how much
+each option ships and how often it
+
+01:48.418 --> 01:49.117
+meets demand.
+
+01:51.117 --> 01:55.258
+Now use the same twin for a purchase
+decision in Bay Four, a separate test
+
+01:55.258 --> 01:56.042
+and pack cell.
+
+01:56.192 --> 01:58.913
+Would a second tester help one operator
+ship more?
+
+01:59.742 --> 02:04.100
+Twelve example cycles tell us how long the
+operator spends walking, loading,
+
+02:04.100 --> 02:05.304
+testing, and packing.
+
+02:06.117 --> 02:09.761
+Before buying the tester, move the cart
+closer and start testing before
+
+02:09.761 --> 02:10.172
+packing.
+
+02:10.322 --> 02:13.972
+Saving forty seconds per load still leaves
+twelve of a hundred and sixty
+
+02:13.972 --> 02:14.631
+shifts short.
+
+02:15.450 --> 02:17.405
+Watch the same minute of shift seven.
+
+02:17.555 --> 02:19.863
+Three parts wait while the operator packs.
+
+02:20.013 --> 02:23.861
+In the trial, the operator is still
+packing, but the next test is running.
+
+02:24.011 --> 02:24.995
+One part waits.
+
+02:25.825 --> 02:27.210
+What about the second tester?
+
+02:27.360 --> 02:29.634
+The operator still has to load and pack.
+
+02:29.784 --> 02:33.383
+The tester alone misses the target on
+every simulated shift.
+
+02:34.200 --> 02:37.250
+Five more seconds saved per load changes
+the picture.
+
+02:37.400 --> 02:41.569
+Across fifty thousand simulated shifts,
+on-time delivery rises from under
+
+02:41.569 --> 02:43.739
+ninety percent to nearly ninety-eight.
+
+02:44.533 --> 02:46.391
+Save the forecast before the shift.
+
+02:46.541 --> 02:47.558
+Then import the count.
+
+02:47.708 --> 02:51.541
+This demo shift shipped a hundred and
+fifteen, inside its predicted range.
+
+02:52.367 --> 02:53.468
+I'd defer the tester.
+
+02:53.618 --> 02:57.184
+Trial the new sequence with the same crew,
+time the route, and check several
+
+02:57.184 --> 02:59.107
+real shifts before committing the budget.
