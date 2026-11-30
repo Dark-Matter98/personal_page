@@ -1,0 +1,48 @@
+# Case study A: current demand (A_CURRENT_100)
+
+**Synthetic demonstration case.** Every input is an illustrative assumption, and every result is simulated. Sources: `results/scenarios/A_CURRENT_100/summary.json` and `results/management/A_CURRENT_100.json`. Provenance and definitions: `docs/SCENARIO_EVIDENCE.md`.
+
+## Situation
+
+A six-station actuator line (kit, sub-assembly, press, fastening at S4, electrical test at S5, pack) runs one 450-minute shift against a demand of 100 good units. The question: do we spend on capacity or reliability now, or is no action rational?
+
+## What the line does today
+
+- **Output:** 102.7 good units/shift (95% CI 101.6 to 103.8) over 30 simulated shifts, seed 42. This is the archived reference, reproduced exactly.
+- **Service:** 26 of 30 shifts meet 100 (87%; Wilson 95% CI 70% to 95%). E[shortfall] is 0.27 units/shift, and the 90th-percentile shortfall is 1.1. Over parameter uncertainty too (60 posterior draws × 8 replications), P(meet) is 79%.
+- **Classification:** the line meets demand on average, with shift-level risk. It is **not** a capacity shortfall: the mean is above demand (test 21.9 item 3).
+- **Why some shifts miss:**
+  - S4 is the constraint: busy 96%, blocked 2%, starved 1%. A 5% faster S4 gives +3.1 units/shift (95% CI +2.6 to +3.6). The next-best probe is far behind.
+  - Failures at S3 (hydraulics, down about 4% of the shift) and S5 (fixture faults, down about 5.5%) reach S4 through small buffers.
+  - Shifts with more downtime than usual fall below 100.
+
+## Options evaluated
+
+All values are expected 3-year incremental NPVs vs no action (10% discount rate, $80 contribution per unit sold, sales capped at demand).
+
+| Option | Good units/shift (configured) | Shifts ≥ 100 | P(meet), with parameter uncertainty | E[NPV] (90% interval) | CAPEX | Lead |
+|---|---|---|---|---|---|---|
+| A0 no action | 102.7 | 26/30 | 79% | $0 | $0 | 0 |
+| A4 larger S5 rack | 103.8 | 28/30 | 83% | +$6,892 (−$3,500 to +$33,541) | $3,500 | 1 wk |
+| A1 S4 standard work | 106.9 | 30/30 | 91% | +$6,215 (−$12,652 to +$48,209) | $9,000 | 3 wk |
+| A6 S5 preventive maintenance | 104.4 | 29/30 | 91% | −$6,216 | $4,000 + $9k/yr | 4 wk |
+| A5 relocate S5 | 102.8 | 26/30 | 79% | −$27,496 | $28,000 | 4 wk |
+| A3 second S5 tester | 105.4 | 28/30 | 94% | −$89,234 | $98,000 | 10 wk |
+| A2 S4 robot assist | 106.3 | 28/30 | 84% | −$166,580 | $145,000 | 14 wk |
+
+## Decision
+
+- **Economic optimum (Mode 1):** **A4 and A1 are effectively tied.** Their paired difference is +$677 (95% CI −$4,750 to +$6,104). The interval contains zero, and the gap is below the $5,000 materiality rule. No action has the highest NPV in 48% of the posterior draws.
+- **Service-constrained (Mode 2, 95% target, a management assumption):** **NO TESTED ACTION MEETS THE SERVICE TARGET.** The closest is A3 at 94%, which loses $89k.
+- **Recommendation:** "The line meets current demand on average but is exposed to shift-level delivery risk. Options A4 and A1 are economically close, and no action remains competitive under parameter uncertainty. Further spending is not automatically justified."
+  - If management wants a cheap hedge, A4 ($3,500, one week) carries the least downside.
+  - If demand is expected to grow, A1 is the better first step, because it is the base of every B plan.
+- **Where the choice changes** (recomputed from the same runs): no action at demand 95 or less; A4 at 100; A1 from 105 up. A1 is preferred once its effect exceeds about 7.7%. For A4 to lose first place, its CAPEX would have to exceed about $4,177 (Phase 4 switch analysis).
+
+## What to measure next
+
+An S4 "Drive 8 screws" time study, about 36 more cycles (approximate EVPPI $2,343). This element drives the A1 vs A4 tie. Downtime records for S3 and S5 come second.
+
+## Limits
+
+The data is synthetic. This is verification of the model's logic, not validation against a plant. Each simulated shift is a steady-state shift after a 120-minute warm-up.

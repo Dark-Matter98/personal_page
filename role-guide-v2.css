@@ -1,0 +1,81 @@
+:root {
+  font-family: "Instrument Sans", "Segoe UI", sans-serif;
+  color: #14272d;
+  background: #fafbf8;
+  --ink: #14272d;
+  --blue: #164ec4;
+  --rule: #c8d1ce;
+}
+* {box-sizing: border-box}
+[hidden] {display: none !important}
+body, h1, h2, h3, p {margin: 0}
+a {color: inherit; text-underline-offset: 4px}
+a:hover {color: var(--blue)}
+button {font: inherit; cursor: pointer}
+:focus-visible {outline: 3px solid #ad4b00; outline-offset: 3px}
+.wrap {width: min(1320px, 91%); margin-inline: auto}
+.mast, nav, .catalog, .filters, .links, footer>div {display:flex; align-items:center; gap:18px}
+.mast {justify-content:space-between; min-height:76px; border-bottom:1px solid var(--ink)}
+.name {font-weight:700; font-size:24px; letter-spacing:-.055em}
+.mast a {text-decoration:none}
+nav {font-size:14px; font-weight:600; gap:24px}
+.contact {background: var(--ink); color:#fff; padding:10px 15px; border-radius:3px}
+.contact:hover {background:var(--blue); color:white}
+.intro {display:grid; grid-template-columns: 1.1fr 1fr; align-items:center; gap:42px; padding:30px 0 32px}
+h1 {font-size:clamp(58px,5.8vw,86px); line-height:.99; letter-spacing:-.061em; font-weight:680}
+h1 em {font-style:normal; color:var(--blue)}
+.lead {max-width:50ch}
+.lead>p:first-child {font-size:clamp(17px,1.4vw,22px); letter-spacing:-.018em; line-height:1.42}
+.availability {font-size:14px; line-height:1.45; padding-left:12px; border-left:3px solid var(--blue); margin-top:15px}
+.catalog {border-block:1px solid var(--rule); padding:13px 0; justify-content:space-between; flex-wrap:wrap}
+h2 {font-size:24px; letter-spacing:-.045em}
+.filters {gap:4px; flex-wrap:wrap}
+.filters button, .switch button {border:0; background:transparent; color:#354b53; font-weight:600}
+.filters button {padding:8px 12px; border-radius:3px; font-size:13px}
+.filters button[aria-pressed=true] {background:var(--ink); color:#fff}
+.filters button:hover:not([aria-pressed=true]) {background:#e5eae6}
+.grid {display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:28px 22px; padding:22px 0 32px}
+article {display:flex; flex-direction:column; min-width:0; background:#fff; border:1px solid var(--rule); border-radius:5px; overflow:hidden}
+.media {position:relative; height:clamp(185px,15vw,226px); background:#e7edef; border-bottom:1px solid var(--rule)}
+.media img, video {display:block; width:100%; height:100%; object-fit:cover}
+.paper img {object-fit:contain; background:white; padding:8px}
+.photo img {object-position:50% 60%}
+.play {position:absolute; bottom:10px; left:10px; background:#132a30f5; color:white; padding:8px 11px; border:1px solid #ffffff80; border-radius:3px; font-size:13px; font-weight:600}
+.charts {display:flex; flex-direction:column; align-items:center; background:#eef4f7; padding:8px 12px; gap:6px}
+.chart-image {width:100%; min-height:0; flex:1}
+.chart-image img {object-fit:contain; mix-blend-mode:multiply}
+.switch {display:flex; border:1px solid #9dabb1; background:#fff; padding:2px; border-radius:4px}
+.switch button {font-size:12px; padding:4px 11px; border-radius:2px}
+.switch [aria-pressed=true] {background:#204355; color:white}
+.copy {display:flex; flex-direction:column; flex:1; align-items:flex-start; padding:18px 19px 17px}
+small {font:600 11px/1.45 "IBM Plex Mono",Consolas,monospace; color:var(--blue); letter-spacing:.035em; text-transform:uppercase}
+h3 {font-size:clamp(23px,2vw,31px); line-height:1.12; letter-spacing:-.042em; margin:8px 0 10px}
+.copy p {color:#354950; font-size:15px; line-height:1.52; max-width:54ch}
+.links {margin-top:auto; padding-top:17px; justify-content:space-between; width:100%; flex-wrap:wrap; gap:6px 12px}
+.links a {font-size:14px; color:var(--blue); font-weight:650; text-decoration:none}
+.links a:hover, nav a:hover, .name:hover {text-decoration:underline}
+footer {border-top:1px solid var(--rule); padding:24px 0 32px; font-size:14px}
+footer>div {justify-content:space-between}
+footer p {margin-top:20px; font-size:12px; color:#526367}
+.sr {position:absolute; width:1px; height:1px; padding:0; overflow:hidden; clip-path:inset(50%); white-space:nowrap}
+@media (prefers-reduced-motion:no-preference) {
+  .filters button,.switch button {transition:background-color 150ms,color 150ms}
+  .chart-image.swap {animation:resolve-plot 220ms ease-out}
+  article.enter {animation:resolve-project 190ms ease-out}
+  @keyframes resolve-plot {from {opacity:.45;transform:translateY(3px)}}
+  @keyframes resolve-project {from {opacity:.7;transform:translateY(4px)}}
+}
+@media(max-width:960px) {
+  .grid {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .intro {gap:25px}.catalog {gap:9px}.filters button {padding:7px 9px}
+}
+@media(max-width:620px) {
+  .mast {min-height:60px;gap:8px}.name {font-size:20px}nav {font-size:12px;gap:12px}.contact {padding:8px}
+  .intro {grid-template-columns:1fr; gap:16px; padding:19px 0 21px}
+  h1 {font-size:clamp(44px,11vw,64px)}.availability {margin-top:10px;font-size:13px}
+  .catalog {align-items:start;flex-direction:column}h2 {font-size:21px}.filters {gap:2px}.filters button {font-size:12px}
+  .grid {grid-template-columns:1fr; padding-top:15px;gap:18px}
+  .media {height:205px}.copy {padding:15px}h3 {font-size:26px}
+  footer>div {align-items:flex-start;flex-direction:column;gap:6px}
+}
+@media(max-width:370px) {nav {gap:7px}.name {font-size:18px}.wrap {width:94%}}

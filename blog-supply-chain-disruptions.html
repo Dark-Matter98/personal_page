@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A port closes. Which order misses its deadline? | Blog</title><link rel="stylesheet" href="role-guide-v2.css"><link rel="stylesheet" href="role-guide-v3.css"></head>
+<body><main class="blog-entry"><nav aria-label="Blog navigation"><a href="index.html#blog">← Back to the blog</a></nav>
+<article aria-labelledby="post-title"><h1 id="post-title">A port closes. Which order misses its deadline?</h1>
+<p>A port closes on Monday morning. Two plants are waiting for the same component. One has enough stock to wait for the next sailing. The other could miss a customer order by Thursday. Which shipment is worth paying to reroute?</p>
+<p>A control tower can flag the delayed shipments. The harder question is what to do with the warning. A supply chain digital twin connects shipments to the parts, inventory, and orders that depend on them. A planner can replay the disruption under several recovery plans before committing to one.</p>
+<h2>What changes if the truck takes a different route?</h2>
+<p>Start with the current plan. When does each plant run out of usable stock? Which order first misses its deadline? Then change one decision at a time. Reroute the next shipment, expedite just the critical part, or send available stock to a different plant. Compare the delivery date, downtime, and extra freight cost under the same assumptions.</p>
+<p>Sometimes spending more on freight buys nothing. If the part is still behind a closed supplier’s gate, a faster truck gets to the queue earlier. In one simulation of an eight-hour supplier closure, early-warning dispatch reduced average downtime from 184.9 to 112.5 minutes per day. Production still stopped on all 20 simulated days. That result gives a planner a reason to test a second source. <a href="cases/supply-chain.html#view-3">Dispatch stress test</a></p>
+<h2>Where AI helps</h2>
+<p>A report about a port closure rarely lists the orders it puts at risk. An AI system can help trace the connection from the port to a supplier’s supplier, then to a component and the plants that use it. A planner can check those links against purchase orders and inventory before using the twin to compare responses.</p>
+<p>A 2026 preprint tested this approach across 30 synthetic disruption scenarios. The system took an average of 3.83 minutes to analyze a scenario and suggest responses. That measures the speed of the analysis. Whether an alternative supplier has stock, can meet the specification, and can deliver in time still needs checking. <a href="https://arxiv.org/abs/2601.09680">Read the study</a></p>
+<p>Gartner has also described digital twins as potential training environments for physical AI. For a dispatch team, a useful first exercise is simpler. Pick an order, close a route in the model, and find the last moment when changing the plan can still get that order there on time. <a href="https://www.gartner.com/en/documents/7690525">Gartner research note</a></p>
+</article></main></body></html>
