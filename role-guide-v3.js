@@ -1,8 +1,7 @@
 const filters = document.querySelector('.filters');
 const projects = [...document.querySelectorAll('article[data-groups]')];
 const count = document.querySelector('#count');
-const video = document.querySelector('video');
-const play = document.querySelector('.play');
+const video = document.querySelector('#project-factoryflow video');
 function select(group, selected) {
   for (const button of group.querySelectorAll('button')) {
     button.setAttribute('aria-pressed', String(button === selected));
@@ -55,22 +54,7 @@ if (!followRoleLink() && savedButton && (!returnCard || returnCard.dataset.group
 }
 window.addEventListener('hashchange', followRoleLink);
 
-play.addEventListener('click', async () => {
-  if (!video.paused) {
-    video.pause();
-    return;
-  }
-  try {
-    await video.play();
-  } catch {
-    play.textContent = 'Preview unavailable';
-    play.disabled = true;
-  }
-});
-video.addEventListener('play', () => {play.textContent = 'Ⅱ Pause preview'});
-video.addEventListener('pause', () => {play.textContent = '▶ Resume preview'});
-video.addEventListener('ended', () => {play.textContent = '↻ Replay preview'});
-filters.hidden = play.hidden = false;
+filters.hidden = false;
 
 const notePrefix = 'prashant-portfolio-note-v1.';
 const editor = document.querySelector('#editor');

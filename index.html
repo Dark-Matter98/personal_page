@@ -52,15 +52,19 @@
     </div>
     <span class="sr" role="status" id="count"></span>
     <div class="grid">
-      <article id="project-factoryflow" data-groups="twins process consulting">
-        <div class="media film">
-          <video muted playsinline preload="none" poster="assets/factory.webp" src="assets/fastening-preview.mp4" aria-label="Silent studio excerpt showing the fastening station and the downstream test bench"></video>
-          <button type="button" class="play" hidden>▶ Play 9 s preview</button>
-        </div>
-        <div class="copy"><small>Factory simulation software</small><h3><a href="cases/factoryflow.html">FactoryFlow Twin v1</a></h3>
-          <p>I built a simulator to diagnose bottlenecks and compare equipment purchases with changes to the way a line runs.</p>
-          <p class="finding"><b>4 of 30 simulated shifts</b> missed the shipment target, even though average output exceeded it.</p>
-          <div class="links"><a href="cases/factoryflow.html#view-2">Compare the investments</a><a href="https://dark-matter98.github.io/personal_page/factoryflow-v1/demo/index.html?pilot=labor">Run workcell demo</a></div>
+      <article id="project-factoryflow" class="flagship" data-groups="twins process consulting">
+        <figure class="flagship-film">
+          <video controls playsinline preload="none" width="1280" height="720" poster="factoryflow-v1/assets/robot-trial.webp" aria-label="FactoryFlow Twin full product film">
+            <source src="factoryflow-v1/assets/studio-film.mp4" type="video/mp4">
+            <track kind="captions" srclang="en" label="English" src="factoryflow-v1/assets/studio-film.vtt">
+            <a href="factoryflow-v1/assets/studio-film.mp4">Open the full product film</a>
+          </video>
+          <figcaption>FactoryFlow Twin · Full product film · 3:00</figcaption>
+        </figure>
+        <div class="copy"><small>Featured industrial engineering project</small>
+          <h3><a href="cases/factoryflow.html">FactoryFlow Twin v1</a></h3>
+          <p>I built a production engineering studio for testing changes before moving equipment or committing a crew. Lay out a line, change the staffing or batch size, and replay the flow of parts to see what ships by cutoff.</p>
+          <div class="links"><a href="cases/factoryflow.html#workflows">Explore the software</a><a href="cases/factoryflow.html#workcell">Try a workcell study</a></div>
         </div>
       </article>
       <article id="project-bayesian-twin" data-groups="twins data research">

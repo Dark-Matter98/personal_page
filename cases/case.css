@@ -147,3 +147,22 @@
   .mobile-projects[open] { max-height: 80vh; overflow-y: auto; }
   .foot { align-items: flex-start; flex-direction: column; }
 }
+
+.product-film, .product-work { scroll-margin-top: 4rem; }
+.product-film { overflow: hidden; background: #101a1b; border-radius: 5px; }
+.product-film video { display: block; width: 100%; height: auto; aspect-ratio: 16/9; }
+.product-film figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .25rem 1rem; color: #fff; border-color: #354549; }
+.product-film figcaption span { color: #cfdbd7; }
+.product-work, .example-heading { margin-top: clamp(2rem, 5vw, 4rem); }
+.product-work > h2, .example-heading { font-size: clamp(1.65rem, 2.8vw, 2.55rem); line-height: 1.12; letter-spacing: -.04em; margin-bottom: .85rem; }
+.workflow-paths { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.3rem; margin: 1.3rem 0; }
+.workflow-paths img { display: block; width: 100%; aspect-ratio: 16/9; object-fit: cover; border-radius: 3px; }
+.workflow-paths h3 { margin: .7rem 0 .35rem; }
+.workflow-paths p, .product-work > p { color: var(--muted); }
+.workflow-paths a { display: inline-block; padding: .55rem 0; }
+.study-links { display: flex; flex-wrap: wrap; gap: .55rem; list-style: none; padding: 0; }
+.study-links a { display: inline-block; padding: .65rem .85rem; border: 1px solid var(--line); border-radius: 4px; background: white; }
+@media (max-width: 720px) {
+  .workflow-paths { grid-template-columns: 1fr; }
+  .workflow-paths img { max-height: 13rem; }
+}

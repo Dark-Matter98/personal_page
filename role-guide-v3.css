@@ -75,3 +75,25 @@
   .catalog { gap: .4rem; }
   .filters button { padding: .4rem .58rem; }
 }
+
+.grid .flagship {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  align-items: center;
+  background: #172c2d;
+  border-color: #253e40;
+}
+.flagship-film { margin: 0; min-width: 0; background: #101a1b; }
+.flagship-film video { display: block; width: 100%; height: auto; aspect-ratio: 16/9; object-fit: contain; }
+.flagship-film figcaption { padding: .7rem 1rem; color: #d2dedb; font-size: .85rem; }
+.grid .flagship .copy { padding: clamp(1.2rem, 3vw, 2.5rem); }
+.grid .flagship .copy small { color: #b6d7c7; }
+.grid .flagship .copy h3 { font-size: clamp(1.8rem, 3vw, 3rem); line-height: 1.05; }
+.grid .flagship .copy h3 a { color: #fff; }
+.grid .flagship .copy p { color: #edf3ef; }
+.grid .flagship .links a { color: #c8e8da; }
+@media (max-width: 740px) {
+  .grid .flagship { grid-template-columns: 1fr; }
+  .grid .flagship .copy { grid-row: 1; }
+}

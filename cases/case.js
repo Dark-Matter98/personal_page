@@ -25,3 +25,11 @@ for (const viewer of document.querySelectorAll('.viewer')) {
   followEvidenceLink();
   window.addEventListener('hashchange', followEvidenceLink);
 }
+
+const filmLink = document.querySelector('[data-play-film]');
+if (filmLink) {
+  const film = document.querySelector('#film video');
+  filmLink.addEventListener('click', () => {
+    film.play().catch(() => film.focus());
+  });
+}
