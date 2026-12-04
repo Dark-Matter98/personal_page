@@ -68,7 +68,7 @@ globalThis.RampStudy = (() => {
   }
   // Paired shifts use identical arrivals, durations and quality marks across all plans.
   // An outer resample accounts for estimating a distribution from few pilot rows.
-  function inputs(rows, c, seed) {
+  function inputs(rows, c, seed, handoffs = null) {
     const random = rng(seed), sample = a => a[Math.floor(random()*a.length)];
     const stopRandom=rng(seed ^ 0x6ed9eba1), cut=walkFraction(rows,c);
     const stopRate=c.stopMode==="separate" && c.stopSeconds>0 ? c.stopsPerHour/60 : 0;
@@ -84,6 +84,9 @@ globalThis.RampStudy = (() => {
       }
       return {x, ready, good: random()*100 < c.yieldPct, stops, walkAfter:x[4]*(1-cut)};
     };
+    if (handoffs !== null) {
+      return handoffs.map(({part_id, minute}) => ({...add(minute), id:part_id}));
+    }
     for (let i=0; i<c.wip; i++) parts.push(add(0));
     while (t<c.minutes) {
       const p = add(0);
@@ -107,7 +110,7 @@ globalThis.RampStudy = (() => {
     const fixtures = Array.from({length:plan.two?2:1}, () => ({state:"free",end:Infinity,part:null}));
     let clock=0, arrived=0, loaded=0, shipped=0, finished=0, busy=0, auto=0, peak=0, wait=0, waitN=0;
     let operator=null, packFree=0, outFree=0, pending=[], packHead=0;
-    const snapshots=[], packing=[], dispatch=[];
+    const snapshots=[], packing=[], dispatch=[], outcomes=new Map();
     let fed=c.wip, lastRelease=0, releasedNow=0;
     const span = (start,len) => Math.max(0,Math.min(len,c.minutes-start));
     const walk=p=>plan.move?(p.walkAfter??Math.max(0,p.x[4]-c.walkSeconds/60)):p.x[4];
@@ -121,9 +124,18 @@ globalThis.RampStudy = (() => {
     const ship = (p,at) => {
       if(at>c.minutes)return;
       finished++;
-      if(!p.good)return;
+      if(!p.good){
+        if(trace && p.id) outcomes.set(p.id, {status:"rejected", minute:at});
+        return;
+      }
       outFree=Math.max(at,outFree+(c.exitLimit ? c.minutes/c.exitLimit : 0));
-      if(outFree<=c.minutes){shipped++;if(trace)dispatch.push(outFree);}
+      if(outFree<=c.minutes){
+        shipped++;
+        if(trace) {
+          dispatch.push(outFree);
+          if(p.id) outcomes.set(p.id, {status:"shipped", minute:outFree});
+        }
+      }
     };
     function start(kind, f, p, len) {
       operator={kind,f,p,start:clock,end:clock+len}; busy+=span(clock,len);
@@ -177,7 +189,27 @@ globalThis.RampStudy = (() => {
         trace?(parts[fed]?.ready??Infinity):Infinity);
     }
     return {shipped,finished,peak,wait:waitN?wait/waitN:0,busy:busy/c.minutes,
-      auto:auto/(c.minutes*fixtures.length),stopMinutes,snapshots,packing,dispatch,arrivals:arrived};
+      auto:auto/(c.minutes*fixtures.length),stopMinutes,snapshots,packing,dispatch,arrivals:arrived,outcomes};
+  }
+
+  // S4 completions replace pilot feed intervals. Each paired alternative gets the same physical pieces.
+  function linkedShift(rows, settings, feed, planId) {
+    const trial = plans.find(p => p.id === planId);
+    if (!trial) throw Error("Choose an operating plan for Bay 04.");
+    const c = {...settings, minutes:feed.minutes, wip:0};
+    const parts = inputs(rows, c, feed.seed + 7919 * feed.replication, feed.arrivals);
+    const compare = plan => {
+      const run = shift(parts, c, plan, true);
+      const ledger = parts.map(part => ({
+        partId:part.id, arrival:part.ready,
+        ...(run.outcomes.get(part.id) ?? {status:"in cell", minute:null})
+      }));
+      const rejected = ledger.filter(row => row.status === "rejected").length;
+      const activePlan = plan.move ? {...plan, weeks:c.cartWeeks} : plan;
+      return {plan:plan.name, constraints:constraints(activePlan,c), shipped:run.shipped, rejected,
+        remaining:parts.length-run.shipped-rejected, ledger};
+    };
+    return {baseline:compare(plans[0]), trial:compare(trial)};
   }
   function costs(plan,c) {
     const capex=plan.two?c.testerCost:plan.move?c.cartEquipment:plan.cost;
@@ -246,5 +278,5 @@ globalThis.RampStudy = (() => {
     });
     return {results,index};
   }
-  return {columns,presets,defaults,limits,plans,example,csv,parseCSV,validate,inputs,shift,analyze,walkFraction,replay};
+  return {columns,presets,defaults,limits,plans,example,csv,parseCSV,validate,inputs,shift,analyze,walkFraction,replay,linkedShift};
 })();

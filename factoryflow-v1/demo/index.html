@@ -5,9 +5,9 @@
 <body><div class="shell"><aside class="rail"><div class="brand"><i aria-hidden="true"></i>FactoryFlow</div>
 <nav aria-label="Workspace"><button data-view="line"><span aria-hidden="true">▥</span>Workcell overview</button><button data-view="run"><span aria-hidden="true">▷</span>Run a scenario</button><button data-view="results"><span aria-hidden="true">≋</span>Compare results</button></nav>
 <div class="railfoot">Bay 04<small>Actuator testing and packing</small></div></aside>
-<main><header class="topbar"><span>Bay 04 <em>/</em> Actuator testing and packing</span><button id="sourceLink">Synthetic pilot</button></header>
+<main><header class="topbar"><span>Test and pack <em>/</em> Example workcell · Bay 04</span><button id="sourceLink">Synthetic pilot</button></header>
 <p id="error" class="error" role="status"></p>
-<section id="runView" class="page"><div class="pagehead"><div><p class="eyebrow">Production digital twin</p><h1>Run a scenario</h1><p class="note">One operator tests assembled actuators and packs them for shipment.</p></div><button class="quiet" data-view="results">Compare results</button></div>
+<section id="runView" class="page"><div class="pagehead"><div><p class="eyebrow">Test and pack shift replay</p><h1>Run a scenario</h1><p class="note">Bay 04 is the name of this example workcell. One operator tests assembled actuators and packs them for shipment.</p></div><button class="quiet" data-view="results">Compare results</button></div>
 <div class="navigator"><label>Operating condition<select id="presets"></select></label><label>Good units due per shift<input id="demand" type="number" min="1" max="500"></label><label>Shifts that must hit target (%)<input id="target" type="number" min="1" max="100"></label><button id="run" class="primary">Run twin</button>
 <label class="change">Change to test<select id="floorPlan"></select></label><label id="walkControl">Travel saved per load (s)<input id="walkSeconds" type="number" min="0" max="10800" step="any"></label><div id="quickField"></div><button id="settingsLink" class="textbtn">Workcell settings</button></div>
 <section class="floor" id="floorSection" aria-label="Interactive 3D factory floor"><div class="floorhead"><div><span class="statusdot"></span><b>Factory floor</b><span id="replayId"></span></div><button id="applyFloor">Show proposed change</button></div>

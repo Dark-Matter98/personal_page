@@ -116,7 +116,10 @@
       replay.load(current,selected,0,{trial,time:18,camera:"cell",play:true});
       try{if(persist){
         localStorage.setItem(studyKey,JSON.stringify({c,pilotText:$("pilot").value,fileName,selected}));
-        if(entryPilot){const url=new URL(location.href);url.searchParams.delete("pilot");history.replaceState(null,"",url);}
+        if(entryPilot){
+          const url=new URL(location.href);url.searchParams.delete("pilot");history.replaceState(null,"",url);
+          if(document.body.classList.contains("embedded")) window.parent.postMessage("factoryflow:applied-pilot",location.origin);
+        }
       }}
       catch{$("storageNote").textContent="The applied study could not be saved in this browser. You can still export a frozen forecast.";}
       return true;
@@ -212,6 +215,12 @@
       return run({trial:false});
     }catch{return false;}
   }
+  // The same-origin studio uses the current applied pilot, including unsaved scenario previews.
+  window.compareFactoryFlowHandoffs = feed => {
+    if(!current || $("analysis").classList.contains("stale")) throw Error("Apply the Bay 04 settings before running the integrated shift.");
+    const name = pilotKey ? M.presets[pilotKey].name+" (synthetic pilot)" : current.source;
+    return {pilot:name, ...M.linkedShift(current.pilot,current.c,feed,selected)};
+  };
   view("run");
   if(entryPilot) loadExample(entryPilot,false);
   else if(!restoreStudy()) loadExample("labor");

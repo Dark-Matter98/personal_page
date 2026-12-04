@@ -9,7 +9,7 @@
 <section class="case-intro">
 <h1>FactoryFlow Twin v1</h1>
 <p class="contribution">I built FactoryFlow Twin so a production engineer can try a change on the model before making it on the floor. Configure stations and buffers, plan how people and parts move, then compare output, on-time shipments and cost across the same simulated conditions.</p>
-<div class="case-actions"><a class="evidence-link" href="#film" data-play-film>Watch the full demonstration · 3:00</a><a href="#workflows">Explore the workflows</a><a href="#workcell">Run a workcell study</a></div></section>
+<div class="case-actions"><a class="evidence-link" href="../factoryflow-v1/studio/">Open FactoryFlow Studio</a><a href="#film" data-play-film>Watch the full demonstration · 3:00</a><a href="#workflows">Explore the workflows</a><a href="#workcell">Try the demo studies</a></div></section>
 <figure class="product-film" id="film">
   <video controls playsinline preload="none" width="1280" height="720" poster="../factoryflow-v1/assets/robot-trial.webp" aria-label="FactoryFlow Twin full product demonstration">
             <source src="../factoryflow-v1/assets/studio-film.mp4" type="video/mp4">
@@ -24,9 +24,10 @@
   <section><img src="../factoryflow-v1/assets/shift-plan.webp" loading="lazy" alt=""><h3>Plan production</h3><p>Change staffing, release batches or the order of testing and packing. Replay a tester outage in 3D to see where parts queue and which orders still ship on time.</p><a href="../factoryflow-v1/#operations">Explore operations</a></section>
   <section><img src="../factoryflow-v1/assets/test-bench.webp" loading="lazy" alt=""><h3>Evaluate a change</h3><p>Compare a fixture, revised standard work or a second tester. Weigh service level against cost, vary the assumptions, and identify the next measurement worth collecting.</p><a href="../factoryflow-v1/#investment">Explore scenarios and costs</a></section>
 </div><a href="../factoryflow-v1/#workflows">See all 15 workflows in the product guide →</a></section>
-<section class="product-work" id="workcell"><h2>Try the actuator workcell</h2>
-<p>These three studies run in your browser with synthetic inputs. Choose a starting condition, change an operating decision, and compare the results.</p>
-<ul class="study-links"><li><a href="../factoryflow-v1/demo/index.html?pilot=labor">Shorten the operator’s walk ↗</a></li><li><a href="../factoryflow-v1/demo/index.html?pilot=fixture">Try a second test fixture ↗</a></li><li><a href="../factoryflow-v1/demo/index.html?pilot=batch">Release parts one at a time ↗</a></li></ul></section>
+<section class="product-work" id="workcell"><h2>Try the studio studies</h2>
+<p>Use a synthetic shift to compare one press with two, estimate the time a faster repair could recover, or replay testing and packing to see what ships by cutoff.</p>
+<ul class="study-links"><li><a href="../factoryflow-v1/studio/?view=queue">Forming-line queue ↗</a></li><li><a href="../factoryflow-v1/studio/?view=repair">Conveyor repair ↗</a></li><li><a href="../factoryflow-v1/studio/?view=ramp&amp;pilot=labor">Test and pack shift replay ↗</a></li></ul>
+<p>Plant-data imports, API batches, and the full line model run in the <a href="https://github.com/Dark-Matter98/factoryflow-twin#run-the-full-studio">local studio</a>. The <a href="../factoryflow-v1/index.html#scenarios">original scenario library</a> includes the fixture and batch-release trials.</p></section>
 <h2 class="example-heading">Inside one six-station simulation</h2>
 <section class="result-band" aria-label="Project result"><div class="result-number"><h2>4 of 30</h2><p>simulated shifts missed the 100-unit target, even though average output was 102.7.</p></div><figure><img src="evidence/factory-diagnosis.webp" alt="FactoryFlow studio diagnosis view of the assembly line."><figcaption>FactoryFlow studio · diagnosing the six-station actuator line.</figcaption></figure></section>
 <section class="decision-brief"><div><h2>Why did a line averaging 103 units miss a target of 100?</h2><p>Fastening was busy for 96% of the shift. I tested the diagnosis by speeding it up 5% in the model. Average output rose by 3.1 units per shift.</p></div><div><h2>What to measure next</h2><p>Time the screw-driving step before choosing between standard work, extra buffer space and a second tester. With uncertain input estimates, every tested option fell short of the 95% service goal.</p></div></section>
