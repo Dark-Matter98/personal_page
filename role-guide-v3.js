@@ -36,6 +36,12 @@ filters.addEventListener('click', event => {
   history.replaceState({ ...history.state, projectFocus: button.dataset.filter }, '', '#' + button.id);
 });
 
+document.querySelector('.featured-film-link').addEventListener('click', event => {
+  if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+  if (video.closest('article').hidden) showFocus(document.getElementById('work-all'));
+  video.play().catch(() => video.focus());
+});
+
 // Keep a visitor's role when returning to a project in that collection.
 const returnCard = projects.find(project => '#' + project.id === location.hash);
 let savedFocus = history.state?.projectFocus;

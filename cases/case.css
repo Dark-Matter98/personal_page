@@ -149,6 +149,10 @@
 }
 
 .product-film, .product-work { scroll-margin-top: 4rem; }
+.film-study { margin-bottom: 2.5rem; scroll-margin-top: 1.5rem; }
+.film-study h2 { font-size: clamp(1.65rem, 2.8vw, 2.55rem); line-height: 1.12; letter-spacing: -.04em; }
+.film-study > p { max-width: 72ch; margin: .75rem 0 1.25rem; color: var(--muted); }
+.film-study figcaption a { color: inherit; }
 .product-film { overflow: hidden; background: #101a1b; border-radius: 5px; }
 .product-film video { display: block; width: 100%; height: auto; aspect-ratio: 16/9; }
 .product-film figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .25rem 1rem; color: #fff; border-color: #354549; }

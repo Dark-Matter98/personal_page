@@ -26,10 +26,16 @@ for (const viewer of document.querySelectorAll('.viewer')) {
   window.addEventListener('hashchange', followEvidenceLink);
 }
 
-const filmLink = document.querySelector('[data-play-film]');
-if (filmLink) {
-  const film = document.querySelector('#film video');
+for (const filmLink of document.querySelectorAll('[data-play-film]')) {
+  const film = document.getElementById(filmLink.hash.slice(1)).querySelector('video');
   filmLink.addEventListener('click', () => {
     film.play().catch(() => film.focus());
+  });
+}
+
+const caseFilms = [...document.querySelectorAll('.product-film video')];
+for (const film of caseFilms) {
+  film.addEventListener('play', () => {
+    for (const other of caseFilms) if (other !== film) other.pause();
   });
 }

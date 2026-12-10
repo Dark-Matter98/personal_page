@@ -1,0 +1,29 @@
+Room for another line
+FactoryFlow continuous-improvement study
+English transcript
+
+Demand is projected to grow, and we need room for another line. Every staging bay is in use. Before we expand the building, could we make better use of the space and equipment we already have?
+
+I start with a shift we can replay. This is a standalone prototype, using synthetic operating records. Each receipt adds a pallet. Each material call sends the forklift to a bay, then to a cell.
+
+Watch the first Press lot. Both pallets have to arrive before prep can start. The twin then replays fitting, assembly, and inspection, in order.
+
+I let the twin try moving stations, keeping cells straight or folding them into a U. It also tries sharing staging bays between component families.
+
+On the planned shift, the best layout frees 160 square metres. Three bays hold all six families. That works as long as the receipts arrive as planned.
+
+Then a shipment arrives 30 minutes early in the next shift record. On the first layout, two families now need ten pallet places in a bay that holds six. I rule that layout out.
+
+I run the search again with both shift records. This time, the stock fits in four bays. Watch the two adjoining bays on the right. Clearing them gives us 80 square metres.
+
+Watch the Test cell beside them. Its four stations fold into a U, freeing another 40 square metres. The strips form a single footprint, 15 metres long and 8 metres wide.
+
+How do we get there while orders are running? I move one mobile station per shift, between lots. Here the Press fitting station moves just after lot three. The Test cell is running during the move.
+
+Across the hall, that takes ten station moves. On a separate shift, we move the pallets after the forklift finishes its scheduled trips.
+
+The next shift record gives us another reason to replay. Press fitting took 4.7 minutes, up from 3.6. The revised 120 square metre layout still works.
+
+In each of the three simulated shifts, all 36 existing-line lots met their deadlines. Average forklift travel drops from 7.15 to 5.41 kilometres per shift, counting loaded and empty trips. That is 24.3 percent less travel.
+
+That gives me a footprint to take to the floor for review. How much the new line could produce is still an open question. We simulated the existing lines only.

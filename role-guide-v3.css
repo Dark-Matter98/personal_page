@@ -4,6 +4,7 @@
 .documents a, .writing button {display:inline-flex;align-items:center;gap:8px;border:1px solid #9caeaf;border-radius:4px;padding:8px 12px;font:600 14px/1.2 "Segoe UI",sans-serif;text-decoration:none;background:#fff;color:var(--ink)}
 .documents i {font:500 11px Consolas,monospace;color:#425763}
 .documents a:hover, .writing button:hover {border-color:var(--blue);color:var(--blue)}
+.featured-film-link { display: inline-block; margin-top: 1rem; color: var(--blue); font-size: 1rem; font-weight: 650; }
 .personal {display:grid;grid-template-columns:1.8fr 1fr;gap:32px;border-top:1px solid var(--rule);padding:32px 0}
 .bio {display:grid;grid-template-columns:minmax(100px,27%) 1fr;gap:24px;align-items:start}
 .bio>img {width:100%;height:auto;border-radius:5px}
