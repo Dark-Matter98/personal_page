@@ -27,7 +27,9 @@
 <section class="history"><div class="sectionhead"><h2>Observed shifts</h2><label class="upload">Import shift history<input id="historyFile" type="file" accept=".csv,text/csv"></label></div><p id="historyNote">Import a CSV with shift_date, shift_id, good_units. Use one row per completed shift for this cell.</p><p id="historyStatus" role="status"></p><div id="historyPlot"></div><div id="historyRows"></div></section>
 <details id="pilotPanel"><summary>Pilot measurements</summary><div class="inside"><p>Enter one row per unit, all durations in minutes. Feed is time between upstream completions before batching. Walk is the trip per load. Pack shares the test operator by default.</p>
 <label for="pilot">Pilot durations · CSV</label><textarea id="pilot" spellcheck="false" rows="8"></textarea>
-<label for="file">Open a pilot CSV</label><input id="file" type="file" accept=".csv,text/csv,text/plain">
+<label for="file">Import a timing CSV</label><input id="file" type="file" accept=".csv,text/csv,text/plain" aria-describedby="timing-help">
+<p id="timing-help">Use 3–2,000 unit records, up to 1 MB. <a href="sample-timings.csv" download>Download a sample timing CSV</a>. Importing runs the comparison on this device.</p>
+<p id="import-status" role="status"></p>
 <p>For timestamp logs, use elapsed minutes and this header. Each row follows one unit. The feed interval runs from the preceding upstream completion to this unit’s completion. Gaps between activities are excluded from hands-on time.</p><code class="csvhead">feed_start,feed_end,walk_start,load_start,test_start,test_end,unload_start,unload_end,pack_start,pack_end</code>
 <button class="primary" id="applyPilot">Apply pilot and compare</button></div></details>
 <details id="assumptions"><summary>Line assumptions and trial costs</summary><div class="inside"><h3>Line and staffing</h3><div class="fieldgrid" id="fields"></div>

@@ -196,8 +196,16 @@
     const f=e.target.files[0];if(!f)return;
     try{
       if(f.size>1000000) throw Error("Choose a CSV smaller than 1 MB.");
-      const s=await f.text();M.parseCSV(s);$("pilot").value=s;fileName=f.name;run();
-    }catch(error){$("error").textContent=error.message;}
+      const s=await f.text();M.parseCSV(s);$("pilot").value=s;fileName=f.name;
+      if (run()) {
+        $("import-status").textContent="Imported " + f.name + ".";
+        view("results");
+        $("verdict").setAttribute("tabindex","-1");
+        $("verdict").focus();
+      } else {
+        $("import-status").textContent=$("error").textContent;
+      }
+    }catch(error){$("error").textContent=error.message;$("import-status").textContent=error.message;}
     e.target.value="";
   };
   $("run").onclick=()=>run();
@@ -223,5 +231,11 @@
   };
   view("run");
   if(entryPilot) loadExample(entryPilot,false);
-  else if(!restoreStudy()) loadExample("labor");
+  else if(!restoreStudy()) loadExample("labor",false);
+  if (location.hash === "#pilotPanel") {
+    openLine("pilotPanel");
+    $("file").focus({preventScroll:true});
+  } else if (location.hash === "#resultsView") {
+    view("results");
+  }
 })();
