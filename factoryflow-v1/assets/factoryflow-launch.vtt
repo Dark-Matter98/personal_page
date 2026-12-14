@@ -1,0 +1,142 @@
+WEBVTT
+
+00:00.083 --> 00:04.375
+Can we meet today’s production target?
+
+00:04.500 --> 00:08.792
+What’s really holding our line back?
+
+00:08.917 --> 00:13.208
+Do we need another machine, or a better way to run the ones we have?
+
+00:13.333 --> 00:17.625
+What if we could test that decision before spending a dollar?
+
+00:17.750 --> 00:20.625
+Meet FactoryFlow.
+
+00:20.750 --> 00:24.958
+This digital twin demonstration uses synthetic production data.
+
+00:25.083 --> 00:29.000
+Watch the equipment send live events over MQTT.
+
+00:29.125 --> 00:32.875
+Watch the machine states change as parts move through the line.
+
+00:33.000 --> 00:36.625
+Every inspection cycle is compared with the model's prediction.
+
+00:36.750 --> 00:39.625
+But what happens when the factory changes?
+
+00:39.750 --> 00:43.458
+Inspection slows from 60 seconds to 72.
+
+00:43.583 --> 00:46.458
+Eight slower cycles trigger a drift alert.
+
+00:46.583 --> 00:51.417
+FactoryFlow proposes an update. The original model stays active.
+
+00:51.542 --> 00:55.458
+The next 12 cycles check the prediction against fresh data.
+
+00:55.583 --> 00:58.458
+After checking the cause, I approve the new model.
+
+00:58.583 --> 01:02.125
+The updated prediction now follows the slower process.
+
+01:02.250 --> 01:06.000
+Now consider a separate decision in a test and pack cell.
+
+01:06.125 --> 01:09.750
+One operator loads the tester, unloads it, and packs.
+
+01:09.875 --> 01:12.875
+While the operator packs, the tester sits idle.
+
+01:13.000 --> 01:15.875
+Would a second tester solve the problem?
+
+01:16.000 --> 01:19.500
+I tested 9 options across 160 shifts.
+
+01:19.625 --> 01:22.667
+The extra tester missed the target on every shift.
+
+01:22.792 --> 01:25.917
+Instead, move the parts cart closer to the fixture.
+
+01:26.042 --> 01:29.375
+Start the next test before packing the previous unit.
+
+01:29.500 --> 01:33.417
+The trial meets the target on 157 of 160 shifts.
+
+01:33.542 --> 01:36.833
+But the result depends on how much walking we eliminate.
+
+01:36.958 --> 01:41.417
+40 seconds falls short. 45 clears the reliability target.
+
+01:41.542 --> 01:44.667
+I'd time that walk before signing the purchase order.
+
+01:44.792 --> 01:49.333
+On one integrated shift, shipments rise from 72 to 95.
+
+01:49.458 --> 01:52.333
+Follow the last actuator to shipping.
+
+01:52.458 --> 01:55.333
+The original sequence leaves it in the cell.
+
+01:55.458 --> 01:59.750
+With the change, it ships with 1.3 seconds to spare.
+
+01:59.875 --> 02:02.750
+What happens when material stops moving?
+
+02:02.875 --> 02:05.750
+A missing ready signal holds up a delivery.
+
+02:05.875 --> 02:09.875
+Restore the signal and all 6 arrive within 12 minutes.
+
+02:10.000 --> 02:13.333
+As the factory grows, how do we keep materials moving?
+
+02:13.458 --> 02:16.792
+Four bays are empty. We need two side by side.
+
+02:16.917 --> 02:20.875
+FactoryFlow finds 480 feasible layouts.
+
+02:21.000 --> 02:25.292
+Four machine moves free up 96 m².
+
+02:25.417 --> 02:28.542
+A second crossing keeps every machine accessible.
+
+02:28.667 --> 02:31.542
+Total modeled cost is $64,000.
+
+02:31.667 --> 02:35.292
+The drawings and move sequence are ready for a site review.
+
+02:35.417 --> 02:39.792
+A separate FastAPI service connects Studio to the simulation.
+
+02:39.917 --> 02:43.625
+Docker Compose packages the application and its connector.
+
+02:43.750 --> 02:48.583
+OPC UA and MES adapters bring in equipment and production records.
+
+02:48.708 --> 02:53.542
+I’m Prashant Dhakal. I built FactoryFlow to test decisions before changing the floor.
+
+02:53.667 --> 02:58.500
+What’s the bottleneck on your line? Let’s talk.

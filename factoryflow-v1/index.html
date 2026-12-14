@@ -3,166 +3,180 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#101613">
-  <meta name="description" content="Explore FactoryFlow Twin v1, a manufacturing decision studio for finding constraints, replaying simulated shifts and testing investments before changing the floor.">
-  <title>FactoryFlow Twin — Version 1</title>
+  <meta name="theme-color" content="#f8f9f7">
+  <meta name="description" content="Explore Prashant Dhakal’s manufacturing digital twin. Replay a shift, compare equipment choices and see how layout changes affect material flow.">
+  <title>FactoryFlow — Manufacturing digital twin | Prashant Dhakal</title>
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="page.css">
+  <script defer src="demo/model.js"></script>
+  <script defer src="assets/cell.js"></script>
   <script defer src="page.js"></script>
 </head>
 <body>
-  <a class="skip" href="#main">Skip to content</a>
-  <header class="top">
-    <div class="wrap navbar">
-      <a class="brand" href="#overview" aria-label="FactoryFlow Twin overview"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span><strong>FactoryFlow</strong><span>Twin</span></a>
-      <nav aria-label="Product navigation"><a class="section-link" href="#studio">Studio tour</a><a class="section-link" href="#scenarios">Scenarios</a><a class="launch" href="../cases/factoryflow.html#full-studio">Full studio setup</a></nav>
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+    <symbol id="github" viewBox="0 0 24 24"><path stroke="none" fill="currentColor" d="M12 .6a11.7 11.7 0 0 0-3.7 22.8c.58.11.8-.25.8-.56v-2.18c-3.26.7-3.95-1.38-3.95-1.38-.53-1.36-1.3-1.72-1.3-1.72-1.06-.73.08-.71.08-.71 1.18.08 1.8 1.21 1.8 1.21 1.04 1.8 2.74 1.28 3.41.98.11-.76.41-1.28.74-1.57-2.6-.3-5.34-1.3-5.34-5.79 0-1.28.46-2.32 1.21-3.14-.12-.3-.52-1.49.12-3.1 0 0 .99-.32 3.22 1.2A11 11 0 0 1 12 6.25c.99.01 1.99.14 2.92.4 2.24-1.52 3.22-1.2 3.22-1.2.64 1.61.24 2.8.12 3.1.76.82 1.21 1.86 1.21 3.14 0 4.51-2.75 5.49-5.36 5.78.42.36.79 1.08.79 2.18v3.19c0 .31.22.68.81.56A11.7 11.7 0 0 0 12 .6Z"/></symbol>
+    <symbol id="mark" viewBox="0 0 36 36"><path stroke="none" fill="currentColor" d="M9 6h7L7 30H0zm10 0h7l-9 24h-7zm10 0h7l-9 24h-7z"/></symbol>
+  </svg>
+  <a class="skip" href="#replay">Skip to case study</a>
+  <header>
+    <div class="wrap mast">
+      <a class="brand" href="#replay"><svg aria-hidden="true"><use href="#mark"/></svg>FactoryFlow</a>
+      <nav aria-label="Product navigation" id="navigation">
+        <a href="#impact">Results</a>
+        <a href="#explore">Explore Studio</a>
+        <a href="#architecture">Engineering</a>
+        <a class="contact" href="#contact">Contact <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+      </nav>
+      <button id="menu" aria-expanded="false" aria-controls="navigation" aria-label="Toggle navigation"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 7h18M3 16h18"/></svg></button>
     </div>
   </header>
-  <main id="main">
-    <section class="hero" id="overview" aria-labelledby="headline">
-      <div class="hero-scene">
-        <img src="assets/robot-trial.webp" fetchpriority="high" alt="FactoryFlow’s illustrated robot trial at the S4 fastening station">
-        <div class="callout" aria-hidden="true"><span class="pin"></span><span class="leader"></span><span class="call-label">S4 &nbsp;/&nbsp; ROBOT TRIAL</span></div>
-      </div>
-      <div class="wrap hero-layout">
+  <main>
+    <section id="replay" class="hero" aria-labelledby="title">
+      <div class="wrap split">
         <div class="intro">
-          <p class="eyebrow release">Introducing FactoryFlow Twin v1</p>
-          <h1 id="headline">Test it on<br><em>the twin.</em></h1>
-          <p class="lede">Design a production line, replay a missed shift, or put an investment to the test. See what changes on the floor before you change it.</p>
-          <div class="actions"><button class="film-button" id="watch" type="button"><i class="play" aria-hidden="true"></i> Watch the film <small>3 min</small></button><a class="plain-link" href="../cases/factoryflow.html">Run a scenario or import a CSV →</a></div>
+          <p class="eyebrow">Manufacturing digital twin</p>
+          <h1 id="title">Find the bottleneck.<br><span>Test the fix.</span></h1>
+          <p class="lede">Replay a shift, compare equipment choices and see how a new layout changes the way parts move.</p>
+          <div class="actions">
+            <button class="button primary" id="film" type="button" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke="none" d="M5 3 21 12 5 21Z"/></svg>Watch demo · 2:59</button>
+            <button id="compare" type="button" aria-controls="player">Compare methods <span aria-hidden="true">→</span></button>
+          </div>
+          <p class="byline">Built by <a href="#contact">Prashant Dhakal, PhD</a></p>
+        </div>
+        <figure id="player" aria-label="Interactive 3D replay of a simulated test-and-pack shift">
+          <figcaption class="player-head">
+            <span class="replay-label">Bay 04 · Test &amp; pack</span>
+            <div class="modes" role="group" aria-label="Replay policy">
+              <button aria-pressed="false" id="base">Original</button>
+              <button aria-pressed="true" id="trial">Cart + sequence</button>
+            </div>
+          </figcaption>
+          <div class="scene">
+            <canvas id="floor" width="1400" height="840" aria-label="A parts conveyor feeds one test fixture. An operator walks between the kit cart, tester and packing bench."></canvas>
+            <img id="poster" src="assets/bay04.webp" width="1400" height="840" alt="Isometric model of the test-and-pack cell" fetchpriority="high">
+          </div>
+          <div class="transport">
+            <button id="play" aria-label="Play replay"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke="none" d="M6 3 21 12 6 21Z"/></svg></button>
+            <label class="time" for="clock">Shift 1 · <span id="minute">112</span> / 450 min</label>
+            <input id="clock" type="range" aria-label="Shift minute" min="0" max="450" step=".1" value="112">
+            <output id="units" for="clock" aria-live="off">27 shipped</output>
+            <span id="difference">+9 vs. original</span>
+            <button id="expand" aria-label="Expand replay"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5M9 20H4v-5"/></svg></button>
+          </div>
+          <p class="fallback" hidden>Recorded replay · Cart + sequence · Minutes 112–124</p>
+        </figure>
+      </div>
+    </section>
+    <div class="decision-band">
+      <div class="wrap">
+        <div>
+          <p class="eyebrow">Equipment study · 160 simulated shifts</p>
+          <h2>Do we need a second tester for $98,000?</h2>
+          <p>Moving the cart and starting the next test before packing met the 110-unit target on 157 shifts.</p>
+        </div>
+        <a href="#impact">See the comparison <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+    <section class="chapter wrap split" id="impact" aria-labelledby="decision">
+      <div>
+        <p class="eyebrow"><span>01</span>Results</p>
+        <h2 id="decision">Can one tester keep up?</h2>
+        <p>Move the kit cart closer. Start the next test before packing the previous unit. That keeps the tester running while the operator packs.</p>
+        <p>A second tester alone averaged 97.9 good units and missed the target on all 160 shifts. I’d time the new walk before approving the <strong>$98,000</strong> purchase.</p>
+        <a class="method-link" href="#assumptions">Review the assumptions <span aria-hidden="true">↓</span></a>
+      </div>
+      <div class="results">
+        <table>
+          <caption>Comparison across 160 paired simulated shifts</caption>
+          <thead><tr><th scope="col">Metric</th><th scope="col">Original</th><th scope="col" class="highlight">Cart + sequence</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Throughput<small>Good units per shift, mean</small></th><td>76.3</td><td>116.6 <b>+52.8%</b></td></tr>
+            <tr><th scope="row">Delivery reliability<small>110+ units on 95% of shifts</small></th><td>0%<small>0 of 160</small></td><td>98.1%<small>157 of 160</small></td></tr>
+            <tr><th scope="row">New equipment cost</th><td>$0</td><td>$0</td></tr>
+          </tbody>
+        </table>
+        <p class="note">160 paired simulations per method. The cart trial assumes 45 seconds less walking per load.</p>
+      </div>
+      <div class="sensitivity">
+        <div>
+          <label for="walking">Walking time saved per load <output id="seconds" for="walking">45 s</output></label>
+          <input id="walking" type="range" min="40" max="45" value="45" step="1">
+          <div class="limits" aria-hidden="true"><span>40 s</span><span>45 s</span></div>
+        </div>
+        <div aria-live="polite"><strong id="reliability">157 of 160 shifts · 98.1%</strong><p id="verdict">Meets the 95% delivery target.</p></div>
+      </div>
+    </section>
+    <section class="chapter wrap split" id="explore" aria-labelledby="tour">
+      <div>
+        <p class="eyebrow"><span>02</span>Explore Studio</p>
+        <h2 id="tour">See FactoryFlow in action</h2>
+        <p>Jump to a question in the demo. Each study uses its own example data.</p>
+      </div>
+      <div class="chapters">
+        <div><button data-start="20.67"><span>00:21</span>How do we catch a slower inspection?</button><a hidden href="/?view=live">Live twin ↗</a></div>
+        <div><button data-start="62.17"><span>01:02</span>Will another tester increase output?</button><a hidden href="/?view=ramp&amp;pilot=labor">Test &amp; pack ↗</a></div>
+        <div><button data-start="104.71"><span>01:45</span>Which parts ship before cutoff?</button><a hidden href="/?view=linked">Shift replay ↗</a></div>
+        <div><button data-start="119.8"><span>02:00</span>Why is the vehicle waiting?</button><a hidden href="/?view=fleet">Fleet support ↗</a></div>
+        <div><button data-start="129.92"><span>02:10</span>Where can we fit a new line?</button><a hidden href="/?view=hall">Hall planning ↗</a></div>
+      </div>
+    </section>
+    <section class="chapter tech" id="architecture" aria-labelledby="technical">
+      <div class="wrap">
+        <p class="eyebrow"><span>03</span>Engineering</p>
+        <h2 id="technical">Under the hood</h2>
+        <div class="pipeline">
+          <article>
+            <svg viewBox="0 0 32 32" aria-hidden="true"><path d="m3 9 13-6 13 6-13 6zM3 16l13 6 13-6M3 23l13 6 13-6"/></svg>
+            <h3>Simulation engine</h3>
+            <p>Python and SimPy track parts, queues and breakdowns across the line. A JavaScript discrete-event model runs this test-and-pack cell in the browser.</p>
+          </article>
+          <article>
+            <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M2 27h28M3 23C12 23 9 5 16 5s4 18 13 18M16 10v2m0 4v2m0 4v2"/></svg>
+            <h3>Uncertainty</h3>
+            <p>The line model updates Bayesian posteriors for cycle times, failure rates and repair times. This cell study resamples 12 synthetic cycles for each paired shift.</p>
+          </article>
+          <article>
+            <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M8 24v-6q0-4 4-4h8q4 0 4-4V7M8 18V7m-4 4 4-4 4 4m8 0 4-4 4 4"/><circle cx="8" cy="26" r="3"/></svg>
+            <h3>Dispatch &amp; optimization</h3>
+            <p>Nine policies face the same arrivals, cycle times and quality outcomes. The model ranks feasible options by net present value after checking reliability.</p>
+          </article>
+          <article>
+            <svg viewBox="0 0 32 32" aria-hidden="true"><path d="m4 9 12-6 12 6v14l-12 6-12-6zM4 9l12 7 12-7M16 16v13M10 6l12 7"/></svg>
+            <h3>3D visualization</h3>
+            <p>Three.js renders the cell in WebGL. Switch policies at the same minute to compare the operator’s route, tester activity and shipment count on shift one.</p>
+          </article>
         </div>
       </div>
     </section>
-    <nav class="routes" aria-label="Choose a planning question"><div class="wrap"><a href="#design">Line design</a><a href="#operations">Shift planning</a><a href="#investment">Investment decisions</a></div></nav>
-    <section class="wrap section workflows" id="workflows" aria-labelledby="workflows-title">
-      <div class="studio-heading"><p class="eyebrow ink">Explore FactoryFlow v1</p><a id="live-studio" href="/" hidden>Open full studio</a></div>
-      <div class="section-head"><h2 id="workflows-title">What are you planning?</h2><p>Choose the question closest to yours. Open a workflow to see what you can change, what the twin calculates and where to find it.</p></div>
-      <div class="catalog">
-        <article class="workflow" id="design"><img src="assets/line-design.webp" alt="Straight assembly line laid out on a floor plan" loading="lazy">
-            <div class="workflow-body">
-              <h3>Design a line</h3>
-              <p class="where">Build line · Layout &amp; Flow</p>
-              <details>
-                <summary>Build a custom production line</summary>
-                <p>Start with a template or configure 2–10 serial stations. Set cycle times, variation, machine counts, failures, buffers, transfers, shift length and demand. Generate a floor plan and simulate 30 shifts.</p>
-                <small class="where-next">Build line</small>
-              </details>
-              <details>
-                <summary>Estimate a new line’s ramp-up</summary>
-                <p>Enter standard times, reference-station performance and optional pilot cycles. See how capacity may change with practice, when demand may be reached and how wide the forecast range is.</p>
-                <small class="where-next">Build line / New line estimate</small>
-              </details>
-              <details>
-                <summary>Allocate buffer space</summary>
-                <p>Keep the total number of waiting spaces fixed and redistribute them between stations. Then compare more or fewer slots against output and equipment cost.</p>
-                <small class="where-next">Build line / Buffer allocation</small>
-              </details>
-              <details>
-                <summary>Compare layouts and transfers</summary>
-                <p>Compare straight and U-shaped lines, conveyors and shared-handler transfers by output, area and cost. Move stations or buffers and check overlap, aisle clearance and route connectivity.</p>
-                <small class="where-next">Build line / Layout and transfer · Layout &amp; Flow</small>
-              </details>
-              <details>
-                <summary>Choose the next handler pickup</summary>
-                <p>Compare first-come-first-served and nearest-pickup dispatch. Where the order can matter, train a policy on simulated shifts and test it on fresh shifts.</p>
-                <small class="where-next">Build line / Handler dispatching</small>
-              </details>
-            </div>
-        </article>
-        <article class="workflow" id="operations"><img src="assets/shift-plan.webp" alt="Operator loading an actuator at a work station" loading="lazy">
-            <div class="workflow-body">
-              <h3>Plan a shift</h3>
-              <p class="where">Overview · Diagnose · Scenarios · Digital Factory</p>
-              <details>
-                <summary>Find the bottleneck</summary>
-                <p>Inspect cycle time, effective capacity, work in progress and time spent busy, blocked, starved or down. Test whether making a station 5% faster changes shipped output.</p>
-                <small class="where-next">Diagnose</small>
-              </details>
-              <details>
-                <summary>Check a shipment promise</summary>
-                <p>Look beyond average throughput to the share of shifts meeting the cutoff. Compare current demand with growth targets, and inspect the best, typical and worst shifts.</p>
-                <small class="where-next">Overview · Scenarios A/B/C</small>
-              </details>
-              <details>
-                <summary>Recover from an outage</summary>
-                <p>Take the demo tester offline for 60 minutes. Compare recovery before cutoff, overtime that clears backlog later, preventive maintenance and spare-part readiness.</p>
-                <small class="where-next">Scenarios A/B/C / Tester outage</small>
-              </details>
-              <details>
-                <summary>Replay the floor in 3D</summary>
-                <p>Follow individual parts, queues and handler trips from recorded simulation events. Synchronize two alternatives at the same minute, inspect stations or record the replay.</p>
-                <small class="where-next">Digital Factory (3D)</small>
-              </details>
-              <details>
-                <summary>Test staffing, sequence and batches</summary>
-                <p>In Ramp decision, change packing labor, the order of testing and packing, release batch size or tester count. Replay a missed workcell shift to see which resource waited.</p>
-                <small class="where-next">Ramp decision / Run a scenario</small>
-              </details>
-            </div>
-        </article>
-        <article class="workflow" id="investment"><img src="assets/test-bench.webp" alt="Functional test station and incoming conveyor" loading="lazy">
-            <div class="workflow-body">
-              <h3>Choose an investment</h3>
-              <p class="where">Scenario Lab · Ramp decision · Report</p>
-              <details>
-                <summary>Compare process and equipment changes</summary>
-                <p>Try standard work, a fixture improvement, robot assist, more test capacity or larger buffers on the same simulated shifts. Check changes in output alongside feasibility, lead time and cost.</p>
-                <small class="where-next">Scenario Lab</small>
-              </details>
-              <details>
-                <summary>Price the trade-offs</summary>
-                <p>Set margin, budget, discount rate and the share of shifts that must meet demand. Compare incremental net present value and service. In the workcell study, inspect payback and recurring labor.</p>
-                <small class="where-next">Scenario Lab · Ramp decision / Investment details</small>
-              </details>
-              <details>
-                <summary>Find what to measure next</summary>
-                <p>Vary demand, equipment availability, cost and improvement size. See where the preferred choice changes and which uncertain measurement is worth resolving first.</p>
-                <small class="where-next">Scenario Lab / What to measure next</small>
-              </details>
-              <details>
-                <summary>Check a prediction against a later shift</summary>
-                <p>In Ramp decision, import pilot durations or unit timestamps, set operating limits, then freeze a forecast. Match it to a later shift count or a shift-history CSV.</p>
-                <small class="where-next">Ramp decision / Workcell overview</small>
-              </details>
-              <details>
-                <summary>Share the evidence</summary>
-                <p>Save or exchange a project as JSON. Export comparison results as CSV or JSON, download a Markdown report, or print it to PDF. About / Methods explains model assumptions and uncertainty.</p>
-                <small class="where-next">Report · About / Methods</small>
-              </details>
-            </div>
-        </article>
-      </div>
+    <section class="wrap split chapter" id="assumptions" aria-labelledby="limits">
+      <div><p class="eyebrow"><span>04</span>Production</p><h2 id="limits">Assumptions &amp; scaling</h2></div>
+      <ul>
+        <li><strong>Check the timing.</strong> The cell assumes a 450-minute shift and 99% yield. At 40 seconds saved per load, reliability falls to 92.5%. Measure the walk on the floor.</li>
+        <li><strong>Connect plant data.</strong> Match MES work orders and serial numbers to timestamped PLC cycle and fault signals. Check for duplicate or missing events at shift handoff.</li>
+        <li><strong>Validate before rollout.</strong> The animation simplifies travel and staging. Verify buffer limits, staffing and cart clearance, then compare forecasts with shipments on unseen shifts.</li>
+      </ul>
     </section>
-    <section class="studio wrap section" id="studio" aria-labelledby="studio-title">
-      <p class="eyebrow ink">Inside the line studio</p>
-      <div class="section-head"><h2 id="studio-title">See it on screen.</h2><p>Explore four views from the six-station example. Each uses the same line to connect a change on the floor with its effect on shipments.</p></div>
-      <div class="workbench">
-        <div class="steps" aria-label="Explore studio features">
-          <button type="button" aria-controls="studio-view" aria-pressed="true" data-view="diagnosis"><span>Find the constraint</span><i aria-hidden="true"></i></button>
-          <button type="button" aria-controls="studio-view" aria-pressed="false" data-view="replay"><span>Replay an outage</span><i aria-hidden="true"></i></button>
-          <button type="button" aria-controls="studio-view" aria-pressed="false" data-view="layout"><span>Change the layout</span><i aria-hidden="true"></i></button>
-          <button type="button" aria-controls="studio-view" aria-pressed="false" data-view="report"><span>Compare investments</span><i aria-hidden="true"></i></button>
-        </div>
-        <figure id="studio-view"><img id="studio-image" src="assets/diagnosis.webp" alt="Diagnose view showing the six stations with S4 fastening highlighted" loading="lazy"><figcaption aria-live="polite" id="studio-caption">Fastening sets the pace in the demo line. Compare working, blocked and starved time at each station to see why.</figcaption></figure>
-      </div>
-    </section>
-    <section id="scenarios" class="bay" aria-labelledby="scenarios-title"><div class="wrap section">
-      <p class="eyebrow">Scenario library</p>
-      <div class="section-head"><h2 id="scenarios-title">Pick a starting point.</h2><p>Explore the six-station line in the studio film, or run an actuator workcell experiment in your browser. All examples use synthetic inputs.</p></div>
-      <h3 class="group-title">Six-station line <small>Studio film chapters</small></h3>
-      <div class="scenario-list">
-        <article><h4>Current demand</h4><p>The line averages 102.7 good units, yet misses a 100-unit target on four of 30 simulated shifts. Find the source of the misses.</p><button class="chapter" data-start="46.17">Watch baseline review</button></article>
-        <article><h4>Demand growth</h4><p>Raise the commitment to 110 or 120 units. See which combinations of standard work and planned overtime meet a 95% service target.</p><button class="chapter" data-start="69.17">Watch demand review</button></article>
-        <article><h4>Tester outage</h4><p>A 60-minute stop blocks fastening upstream and leaves packing short of parts. Which units can still ship before cutoff?</p><button class="chapter" data-start="80.09">Watch outage review</button></article>
-      </div>
-      <h3 class="group-title">Bay 04 workcell <small>Interactive browser studies</small></h3>
-      <div class="scenario-list">
-        <article><h4>Queue at the tester</h4><p>Test a shorter walk and a different packing sequence alongside the purchase of a $98,000 second tester.</p><a href="demo/index.html?pilot=labor">Run the queue study</a></article>
-        <article><h4>Long automatic tests</h4><p>When test cycles run long, try a second fixture and a new loading sequence. Inspect operator time, payback and shipments.</p><a href="demo/index.html?pilot=fixture">Run the testing study</a></article>
-        <article><h4>Parts arrive in batches</h4><p>Release actuators one at a time and compare the result with batch transfers. See how arrivals affect the queue and the cutoff.</p><a href="demo/index.html?pilot=batch">Run the batch study</a></article>
-      </div>
-    </div></section>
   </main>
-  <footer class="wrap"><span>FactoryFlow Twin · v1</span><span>Prashant Dhakal</span><details><summary>Visual credits</summary><p>FactoryFlow illustrations and film include adapted warehouse assets from <a href="https://huggingface.co/datasets/nvidia/simready-assets">NVIDIA SimReady</a> under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p></details></footer>
-  <dialog id="cinema" aria-labelledby="film-title"><div class="cinema-head"><strong id="film-title">Introducing FactoryFlow Twin</strong><button type="button" id="close-film" aria-label="Close film">Close</button></div><video controls playsinline preload="none" poster="assets/assembly-line.webp"><source src="assets/studio-film.mp4" type="video/mp4"><track kind="captions" label="English" srclang="en" src="assets/studio-film.vtt"></video></dialog>
+  <footer id="contact">
+    <div class="wrap split">
+      <div>
+        <h2>What’s the bottleneck on your line?</h2>
+        <strong>Prashant Dhakal, PhD</strong><p>Industrial engineer building digital twins for manufacturing decisions.</p>
+      </div>
+      <div class="links">
+        <a href="mailto:pdhakal321@gmail.com">pdhakal321@gmail.com <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+        <a href="https://www.linkedin.com/in/dhakalp/">LinkedIn <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+        <a href="assets/Prashant_Dhakal_Resume.pdf" download>Download résumé ↓</a>
+        <a href="https://github.com/Dark-Matter98/factoryflow-twin"><svg aria-hidden="true"><use href="#github"/></svg>Project on GitHub</a>
+        <a href="https://github.com/Dark-Matter98">GitHub profile ↗</a>
+      </div>
+    </div>
+  </footer>
+  <dialog id="cinema" aria-label="FactoryFlow product demo">
+    <div class="film-title"><strong>FactoryFlow · Product demo</strong><button id="dismiss" aria-label="Close demo">Close ×</button></div>
+    <video id="review" controls playsinline muted preload="none" poster="assets/factoryflow-launch.webp" src="assets/factoryflow-launch.mp4" aria-label="Narrated product demo with on-screen English captions"></video>
+  </dialog>
 </body>
 </html>
+
