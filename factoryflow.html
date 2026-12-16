@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>FactoryFlow · Prashant Dhakal</title><link rel="stylesheet" href="assets/factory.css"><link rel="stylesheet" href="assets/site.css"></head>
+<body class="factory navy" id="top"><div class="floor"><header><a class="brand" href="index.html"><img src="assets/linkedin_headshot.png" alt="" ><span>Prashant Dhakal, PhD<small>Manufacturing data scientist</small></span></a><nav aria-label="Main"><a href="index.html#work" class="back"><span>←</span> Projects</a><a href="mailto:pdhakal321@gmail.com" class="desk">Contact</a><span class="desk"><a download="Prashant-Dhakal-Resume.pdf" class="resume" href="assets/Prashant-Dhakal-Resume.pdf">Résumé <svg class="ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2v11m-5-5 5 5 5-5M3 15v2h14v-2"/></svg></a></span></nav></header><main>
+  <div class="lead">
+   <div class="intro">
+    <div class="mono job">Production simulation</div>
+    <h1>FactoryFlow<span>.</span><br><span class="sub">A factory floor digital twin</span></h1>
+    <p>I built FactoryFlow so engineers can test staffing, equipment and layout changes in simulation. It also reads live machine data to forecast inspection capacity.</p>
+    <div class="actions"><a href="https://dark-matter98.github.io/personal_page/factoryflow-v1/" class="button">Explore the demo <svg class="ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 16 16 4M4 4H16V16"/></svg></a><a class="textlink" href="https://github.com/Dark-Matter98/factoryflow-twin">View code <svg class="ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 16 16 4M4 4H16V16"/></svg></a></div>
+   </div>
+   <figure>
+    <div class="stage">
+     <img src="assets/bay04.webp" width="1440" height="864" alt="Isometric model of a test and pack cell with a tester in the center, a packing operator to the right and a cart in front.">
+     <span class="pointer cart" id="mark"><span id="markLabel" class="mono">Kit cart</span></span>
+    </div>
+    <figcaption class="mono">Bay 04 &nbsp;/&nbsp; Test &amp; pack</figcaption>
+   </figure>
+  </div>
+  <div class="experiment">
+   <div class="decisions">
+    <div class="mono label">Try a change <span>·</span> Simulated shifts</div>
+    <div class="picker" role="group" aria-label="Test a production change">
+     <button aria-pressed="true">Move the cart</button>
+     <button aria-pressed="false">Add a tester</button>
+     <button aria-pressed="false">Tester + packer</button>
+    </div>
+   </div>
+   <div class="output" role="status" aria-live="polite" aria-atomic="true"><div class="count"><strong id="hit">157</strong><span>/ 160</span></div><div class="details"><b>shifts shipped 110 or more units</b><p id="note">One tester, a new work sequence and 45 seconds saved per load.</p></div></div>
+  </div>
+ </main></div>
+  <section class="evidence" id="evidence"><div class="inner"><div class="story"><div class="mono">Live data &amp; forecasting</div>
+  <h2>How much output do we lose when a machine slows down?</h2><p>FactoryFlow can read machine events from OPC UA and manufacturing execution systems. It checks a change in inspection time against later cycles. An engineer reviews the evidence before the new forecast takes effect.</p>
+  <p>The local example uses synthetic readings. It measures one inspection station with parts always available. The test-and-pack comparison above is a separate simulation.</p></div>
+  <div class="lab"><div class="mono">Inspection time per part</div>
+  <div role="group" aria-label="Inspection time" class="choice"><button aria-pressed="false">60 seconds</button><button aria-pressed="true">72 seconds</button></div>
+  <div aria-live="polite"><div class="reading" hidden><div class="number">60</div><small>parts per hour</small><h3>Original forecast</h3><p>At one minute per part, a single station can inspect 60 parts in an uninterrupted hour.</p></div>
+  <div class="reading"><div class="number">50</div><small>parts per hour</small><h3>10 fewer inspections per hour</h3><p>After validation and approval, a 12-second increase per cycle reduced the capacity forecast by 16.7%.</p></div></div><div class="rail"><svg aria-hidden="true" viewBox="0 0 1000 135"><g fill="#122e99"><path d="M0 121l36-24h964l-37 24Z"/></g>
+<path d="M14 87l40-27h943l-40 27Z" fill="#89afff"/>
+<path d="M14 87h943v16H14z" fill="#def1ff"/><path d="M957 87l40-27v16l-40 27z" fill="#6487c9"/>
+<path d="M23 84l31-21" stroke="#c7dafe" stroke-width="9" stroke-linecap="round"/><circle cx="23" cy="95" r="3" fill="#7f9dd4"/><path d="M39 84l31-21" stroke="#c7dafe" stroke-width="9" stroke-linecap="round"/><circle cx="39" cy="95" r="3" fill="#7f9dd4"/><path d="M55 84l31-21" stroke="#c7dafe" stroke-width="9" stroke-linecap="round"/><circle cx="55" cy="95" r="3" fill="#7f9dd4"/><path d="M71 84l31-21" stroke="#c7dafe" stroke-width="9" stroke-linecap="round"/><circle cx="71" cy="95" r="3" fill="#7f9dd4"/><path d="M87 84l31-21" stroke="#c7dafe" stroke-width="9" stroke-linecap="round"/><circle cx="87" cy="95" r="3" fill="#7f9dd4"/><path d="M103 84l31-21" stroke="#c7dafe" stroke-width="9" stroke-linecap="round"/><circle cx="103" cy="95" r="3" fill="#7f9dd4"/><path d="M119 84l31-21" stroke="#c7dafe" stroke-width="9" stroke-linecap="round"/><circle cx="119" cy="95" r="3" fill="#7f9dd4"/><path d="M135 84l31-21" stroke="#c7dafe" stroke-width="9" stroke-linecap="round"/><circle cx="135" cy="95" r="3" fill="#7f9dd4"/><path d="M151 84l31-21" stroke="#c7dafe" stroke-width="9" stroke-linecap="round"/><circle cx="151" cy="95" r="3" fill="#7f9dd4"/><path d="M167 84l31-21" stroke="#c7dafe" stroke-width="9" stroke-linecap="round"/><circle cx="167" cy="95" r="3" fill="#7f9dd4"/><path d="M183 84l31-21" stroke="#c7dafe" stroke-width="9" stroke-linecap="round"/><circle cx="183" cy="95" r="3" fill="#7f9dd4"/><path d="M199 84l31-21" stroke="#c7dafe" stroke-width="9" stroke-linecap="round"/><circle cx="199" cy="95" r="3" fill="#7f9dd4"/><path d="M215 84l31-21" stroke="#c7dafe" stroke-width="9" stroke-linecap="round"/><circle cx="215" cy="95" r="3" fill="#7f9dd4"/><path d="M231 84l31-21" stroke="#c7dafe" stroke-width="9" stroke-linecap="round"/><circle cx="231" cy="95" r="3" fill="#7f9dd4"/><path d="M247 84l31-21" stroke="#c7dafe" stroke-width="9" stroke-linecap="round"/><circle cx="247" cy="95" r="3" fill="#7f9dd4"/><path d="M263 84l31-21" stroke="#c7dafe" stroke-width="9" stroke-linecap="round"/><circle cx="263" cy="95" r="3" fill="#7f9dd4"/><path d="M279 84l31-21" stroke="#c7dafe" stroke-width="9" stroke-linecap="round"/><circle cx="279" cy="95" r="3" fill="#7f9dd4"/><path d="M295 84l31-21" stroke="#c7dafe" stroke-width="9" stroke-linecap="round"/><circle cx="295" cy="95" r="3" fill="#7f9dd4"/><path d="M311 84l31-21" stroke="#c7dafe" stroke-width="9" stroke-linecap="round"/><circle cx="311" cy="95" r="3" fill="#7f9dd4"/><path d="M327 84l31-21" stroke="#c7dafe" stroke-width="9" stroke-linecap="round"/><circle cx="327" cy="95" r="3" fill="#7f9dd4"/><path d="M343 84l31-21" stroke="#c7dafe" stroke-width="9" stroke-linecap="round"/><circle cx="343" cy="95" r="3" fill="#7f9dd4"/><path d="M359 84l31-21" stroke="#c7dafe" stroke-width="9" stroke-linecap="round"/><circle cx="359" cy="95" r="3" fill="#7f9dd4"/><path d="M375 84l31-21" stroke="#c7dafe" stroke-width="9" stroke-linecap="round"/><circle cx="375" cy="95" r="3" fill="#7f9dd4"/><path d="M391 84l31-21" stroke="#c7dafe" stroke-width="9" stroke-linecap="round"/><circle cx="391" cy="95" r="3" fill="#7f9dd4"/><path d="M407 84l31-21" stroke="#c7dafe" stroke-width="9" stroke-linecap="round"/><circle cx="407" cy="95" r="3" fill="#7f9dd4"/><path d="M423 84l31-21" stroke="#c7dafe" stroke-width="9" stroke-linecap="round"/><circle cx="423" cy="95" r="3" fill="#7f9dd4"/><path d="M439 84l31-21" stroke="#c7dafe" stroke-width="9" stroke-linecap="round"/><circle cx="439" cy="95" r="3" fill="#7f9dd4"/><path d="M455 84l31-21" stroke="#c7dafe" stroke-width="9" stroke-linecap="round"/><circle cx="455" cy="95" r="3" fill="#7f9dd4"/><path d="M471 84l31-21" stroke="#c7dafe" stroke-width="9" stroke-linecap="round"/><circle cx="471" cy="95" r="3" fill="#7f9dd4"/><path d="M487 84l31-21" stroke="#c7dafe" stroke-width="9" stroke-linecap="round"/><circle cx="487" cy="95" r="3" fill="#7f9dd4"/><path d="M503 84l31-21" stroke="#c7dafe" stroke-width="9" stroke-linecap="round"/><circle cx="503" cy="95" r="3" fill="#7f9dd4"/><path d="M519 84l31-21" stroke="#c7dafe" stroke-width="9" stroke-linecap="round"/><circle cx="519" cy="95" r="3" fill="#7f9dd4"/><path d="M535 84l31-21" stroke="#c7dafe" stroke-width="9" stroke-linecap="round"/><circle cx="535" cy="95" r="3" fill="#7f9dd4"/><path d="M551 84l31-21" stroke="#c7dafe" stroke-width="9" stroke-linecap="round"/><circle cx="551" cy="95" r="3" fill="#7f9dd4"/><path d="M567 84l31-21" stroke="#c7dafe" stroke-width="9" stroke-linecap="round"/><circle cx="567" cy="95" r="3" fill="#7f9dd4"/><path d="M583 84l31-21" stroke="#c7dafe" stroke-width="9" stroke-linecap="round"/><circle cx="583" cy="95" r="3" fill="#7f9dd4"/><path d="M599 84l31-21" stroke="#c7dafe" stroke-width="9" stroke-linecap="round"/><circle cx="599" cy="95" r="3" fill="#7f9dd4"/><path d="M615 84l31-21" stroke="#c7dafe" stroke-width="9" stroke-linecap="round"/><circle cx="615" cy="95" r="3" fill="#7f9dd4"/><path d="M631 84l31-21" stroke="#c7dafe" stroke-width="9" stroke-linecap="round"/><circle cx="631" cy="95" r="3" fill="#7f9dd4"/><path d="M647 84l31-21" stroke="#c7dafe" stroke-width="9" stroke-linecap="round"/><circle cx="647" cy="95" r="3" fill="#7f9dd4"/><path d="M663 84l31-21" stroke="#c7dafe" stroke-width="9" stroke-linecap="round"/><circle cx="663" cy="95" r="3" fill="#7f9dd4"/><path d="M679 84l31-21" stroke="#c7dafe" stroke-width="9" stroke-linecap="round"/><circle cx="679" cy="95" r="3" fill="#7f9dd4"/><path d="M695 84l31-21" stroke="#c7dafe" stroke-width="9" stroke-linecap="round"/><circle cx="695" cy="95" r="3" fill="#7f9dd4"/><path d="M711 84l31-21" stroke="#c7dafe" stroke-width="9" stroke-linecap="round"/><circle cx="711" cy="95" r="3" fill="#7f9dd4"/><path d="M727 84l31-21" stroke="#c7dafe" stroke-width="9" stroke-linecap="round"/><circle cx="727" cy="95" r="3" fill="#7f9dd4"/><path d="M743 84l31-21" stroke="#c7dafe" stroke-width="9" stroke-linecap="round"/><circle cx="743" cy="95" r="3" fill="#7f9dd4"/><path d="M759 84l31-21" stroke="#c7dafe" stroke-width="9" stroke-linecap="round"/><circle cx="759" cy="95" r="3" fill="#7f9dd4"/><path d="M775 84l31-21" stroke="#c7dafe" stroke-width="9" stroke-linecap="round"/><circle cx="775" cy="95" r="3" fill="#7f9dd4"/><path d="M791 84l31-21" stroke="#c7dafe" stroke-width="9" stroke-linecap="round"/><circle cx="791" cy="95" r="3" fill="#7f9dd4"/><path d="M807 84l31-21" stroke="#c7dafe" stroke-width="9" stroke-linecap="round"/><circle cx="807" cy="95" r="3" fill="#7f9dd4"/><path d="M823 84l31-21" stroke="#c7dafe" stroke-width="9" stroke-linecap="round"/><circle cx="823" cy="95" r="3" fill="#7f9dd4"/><path d="M839 84l31-21" stroke="#c7dafe" stroke-width="9" stroke-linecap="round"/><circle cx="839" cy="95" r="3" fill="#7f9dd4"/><path d="M855 84l31-21" stroke="#c7dafe" stroke-width="9" stroke-linecap="round"/><circle cx="855" cy="95" r="3" fill="#7f9dd4"/><path d="M871 84l31-21" stroke="#c7dafe" stroke-width="9" stroke-linecap="round"/><circle cx="871" cy="95" r="3" fill="#7f9dd4"/><path d="M887 84l31-21" stroke="#c7dafe" stroke-width="9" stroke-linecap="round"/><circle cx="887" cy="95" r="3" fill="#7f9dd4"/><path d="M903 84l31-21" stroke="#c7dafe" stroke-width="9" stroke-linecap="round"/><circle cx="903" cy="95" r="3" fill="#7f9dd4"/><path d="M919 84l31-21" stroke="#c7dafe" stroke-width="9" stroke-linecap="round"/><circle cx="919" cy="95" r="3" fill="#7f9dd4"/><path d="M935 84l31-21" stroke="#c7dafe" stroke-width="9" stroke-linecap="round"/><circle cx="935" cy="95" r="3" fill="#7f9dd4"/><path d="M951 84l31-21" stroke="#c7dafe" stroke-width="9" stroke-linecap="round"/><circle cx="951" cy="95" r="3" fill="#7f9dd4"/>
+<path d="M40 103h19v17h-19z" fill="#abc2ed"/><path d="M214 103h19v17h-19z" fill="#abc2ed"/><path d="M388 103h19v17h-19z" fill="#abc2ed"/><path d="M562 103h19v17h-19z" fill="#abc2ed"/><path d="M736 103h19v17h-19z" fill="#abc2ed"/><path d="M910 103h19v17h-19z" fill="#abc2ed"/>
+<path d="M505 13h31v49h-31z" fill="#718aca"/>
+<g transform="translate(38 56)">
+ <path d="M0 7 20-6h65L65 7Z" fill="#fff"/><path d="M0 7h65v17H0z" fill="#d9e8ff"/><path d="M65 7 85-6v17L65 24Z" fill="#819ed6"/>
+ <path d="M14 13h16v5H14z" fill="#6a88ce"/>
+ <ellipse cx="41" cy="1" rx="14" ry="4.5" fill="#6a8cc8"/><ellipse cx="41" cy="3" rx="11" ry="2.7" fill="#a6bde5"/></g><g transform="translate(156 56)">
+ <path d="M0 7 20-6h65L65 7Z" fill="#fff"/><path d="M0 7h65v17H0z" fill="#d9e8ff"/><path d="M65 7 85-6v17L65 24Z" fill="#819ed6"/>
+ <path d="M14 13h16v5H14z" fill="#6a88ce"/>
+ <ellipse cx="41" cy="1" rx="14" ry="4.5" fill="#6a8cc8"/><ellipse cx="41" cy="3" rx="11" ry="2.7" fill="#a6bde5"/></g><g transform="translate(274 56)">
+ <path d="M0 7 20-6h65L65 7Z" fill="#fff"/><path d="M0 7h65v17H0z" fill="#d9e8ff"/><path d="M65 7 85-6v17L65 24Z" fill="#819ed6"/>
+ <path d="M14 13h16v5H14z" fill="#6a88ce"/>
+ <ellipse cx="41" cy="1" rx="14" ry="4.5" fill="#6a8cc8"/><ellipse cx="41" cy="3" rx="11" ry="2.7" fill="#a6bde5"/></g><g transform="translate(392 56)">
+ <path d="M0 7 20-6h65L65 7Z" fill="#fff"/><path d="M0 7h65v17H0z" fill="#d9e8ff"/><path d="M65 7 85-6v17L65 24Z" fill="#819ed6"/>
+ <path d="M14 13h16v5H14z" fill="#6a88ce"/>
+ <ellipse cx="41" cy="1" rx="14" ry="4.5" fill="#6a8cc8"/><ellipse cx="41" cy="3" rx="11" ry="2.7" fill="#a6bde5"/></g><g transform="translate(510 56)">
+ <path d="M0 7 20-6h65L65 7Z" fill="#fff"/><path d="M0 7h65v17H0z" fill="#d9e8ff"/><path d="M65 7 85-6v17L65 24Z" fill="#819ed6"/>
+ <path d="M14 13h16v5H14z" fill="#0958d4"/>
+ <ellipse cx="41" cy="1" rx="14" ry="4.5" fill="#6a8cc8"/><ellipse cx="41" cy="3" rx="11" ry="2.7" fill="#a6bde5"/></g><g transform="translate(628 56)">
+ <path d="M0 7 20-6h65L65 7Z" fill="#fff"/><path d="M0 7h65v17H0z" fill="#d9e8ff"/><path d="M65 7 85-6v17L65 24Z" fill="#819ed6"/>
+ <path d="M14 13h16v5H14z" fill="#0958d4"/>
+ <ellipse cx="41" cy="1" rx="14" ry="4.5" fill="#6a8cc8"/><ellipse cx="41" cy="3" rx="11" ry="2.7" fill="#a6bde5"/></g><g transform="translate(746 56)">
+ <path d="M0 7 20-6h65L65 7Z" fill="#fff"/><path d="M0 7h65v17H0z" fill="#d9e8ff"/><path d="M65 7 85-6v17L65 24Z" fill="#819ed6"/>
+ <path d="M14 13h16v5H14z" fill="#0958d4"/>
+ <ellipse cx="41" cy="1" rx="14" ry="4.5" fill="#6a8cc8"/><ellipse cx="41" cy="3" rx="11" ry="2.7" fill="#a6bde5"/></g><g transform="translate(864 56)">
+ <path d="M0 7 20-6h65L65 7Z" fill="#fff"/><path d="M0 7h65v17H0z" fill="#d9e8ff"/><path d="M65 7 85-6v17L65 24Z" fill="#819ed6"/>
+ <path d="M14 13h16v5H14z" fill="#0958d4"/>
+ <ellipse cx="41" cy="1" rx="14" ry="4.5" fill="#6a8cc8"/><ellipse cx="41" cy="3" rx="11" ry="2.7" fill="#a6bde5"/></g>
+ <path d="M454 32h76l24 43H426Z" fill="#6bfadd" opacity=".48"/>
+ <path d="M453 28h23v92h-23z" fill="#f7fbff"/><path d="M476 28l10-6v91l-10 7z" fill="#8ba5dc"/>
+ <path d="M445 21l36-19h64l-36 19z" fill="#fff4b5"/><path d="M445 21h64v27h-64z" fill="#ffe174"/><path d="M509 21l36-19v27l-36 19Z" fill="#ebac39"/>
+ <path d="M456 28h40v12h-40z" fill="#0c2569"/><circle cx="464" cy="34" r="3" fill="#53ebcc"/><path d="M474 34h15" stroke="white" stroke-width="2"/></svg></div></div>
+  </div></section><footer class="pager"><a href="index.html#work">← All projects</a><a href="print-density.html">Next · Predicting print density <svg class="ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 10H18M11 3l7 7-7 7"/></svg></a></footer><script>
+const cases=[
+ ['Kit cart','cart','157','One tester, a new work sequence and 45 seconds saved per load.'],
+ ['Test station','top','0','One operator still had to load both testers and pack parts.'],
+ ['Packing station','pack','160','With two testers, a dedicated packer cost an extra $388 per shift.'],
+
+]
+const buttons=[...document.querySelectorAll('.picker button')], id=x=>document.getElementById(x)
+buttons.forEach((btn,i)=>btn.onclick=()=>{
+ buttons.forEach(b=>b.setAttribute('aria-pressed',b===btn))
+ const [name,position,hits,note]=cases[i]
+ id('hit').textContent=hits;id('note').textContent=note
+ id('mark').className='pointer '+position;id('markLabel').textContent=name
+})
+
+const opts=document.querySelectorAll('.choice button');
+opts.forEach((btn,index)=>btn.onclick=()=>{
+ opts.forEach((node,i)=>node.setAttribute('aria-pressed',i===index))
+ document.querySelectorAll('.reading').forEach((node,i)=>node.hidden=index!==i)
+})</script></body></html>

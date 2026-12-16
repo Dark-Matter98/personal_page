@@ -1,0 +1,58 @@
+/* Inter license in Inter-LICENSE.txt */
+@font-face{font-family:Inter;src:url('inter-latin.woff2') format('woff2');font-weight:100 900;font-display:swap}
+*{box-sizing:border-box}
+html{font:16px/1.5 Inter,Arial,sans-serif;font-synthesis:none;-webkit-font-smoothing:antialiased}
+body,h1,h2,p,figure{margin:0}
+body{min-height:100svh}
+a{color:inherit;text-decoration:none;display:inline-flex;align-items:center;gap:.55em}
+button{border:none;color:inherit;font:inherit;background:none;padding:0;cursor:pointer}
+a,button{touch-action:manipulation;transition:color .18s,background-color .18s,box-shadow .18s}
+:focus-visible{outline:3px solid currentColor;outline-offset:4px}
+.ico{flex:none;width:1.12em;height:1.12em;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;fill:none;transition:transform .2s}
+a:hover .ico{transform:translate(2px,-2px)}
+a[download]:hover .ico{transform:translateY(2px)}
+header,nav,.brand,.actions{display:flex;align-items:center}
+header{justify-content:space-between;gap:16px}
+header nav{gap:clamp(19px,2.55vw,45px);font-size:14px;font-weight:540;letter-spacing:-.018em}
+header nav a{min-height:42px}
+.brand{font-size:clamp(18px,1.48vw,24px);font-weight:680;letter-spacing:-.045em;line-height:1.2}
+.actions{gap:clamp(20px,2.35vw,38px);font-size:15px;font-weight:570}
+.button{padding:0 23px;min-height:52px;gap:18px;font-weight:600;letter-spacing:-.02em}
+img{display:block;max-width:100%}
+[hidden]{display:none!important}
+.mono{font-family:Consolas,'Courier New',monospace;letter-spacing:.085em;text-transform:uppercase;font-size:12px;font-weight:600;line-height:1.45}
+@media(max-width:800px){.wide{display:none}header nav{gap:16px}.brand{font-size:18px}.actions{font-size:14px}.button{min-height:48px;padding-inline:18px}}
+@media(max-width:560px){.desk{display:none}header nav{font-size:13px}.mono{font-size:11px}header{gap:8px}.actions{gap:19px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+body{background:#254adc;color:#fff;--gold:#ffe676}
+.cover{width:min(88%,1360px);margin:auto}
+header{height:clamp(80px,11svh,104px);border-bottom:1px solid #ffffff4d}
+.brand{gap:13px;font-weight:630}
+.brand img{border-radius:50%;border:1px solid #aec3ff;object-fit:cover}
+.brand span{display:block;font-size:13px;font-weight:450;letter-spacing:-.01em;color:#dae4ff;margin-top:4px}
+.resume{background:#fff;color:#1735b8;border-radius:5px;padding:0 16px;font-weight:620}
+nav a:not(.resume):hover{color:var(--gold)}
+.resume:hover,.button:hover{background:var(--gold)}
+main{text-align:center;min-height:clamp(644px,87svh,970px);display:flex;flex-direction:column;justify-content:center;padding:clamp(33px,5.5svh,80px) 0 clamp(30px,5.5svh,80px)}
+.topics{display:flex;justify-content:center;gap:clamp(24px,2.8vw,48px);margin-bottom:clamp(28px,4.45svh,53px)}
+.topics button{position:relative;min-height:40px;font-size:clamp(14px,1.1vw,18px);color:#d2dfff;font-weight:520;letter-spacing:-.02em;padding:0 1px 5px;display:flex;align-items:center;gap:9px}
+.topics button span{font:13px Consolas,monospace}
+.topics button[aria-pressed=true],.topics button:hover{color:var(--gold)}
+.topics button:after{content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:currentColor;transform:scaleX(0);transition:transform .18s ease}
+.topics button[aria-pressed=true]:after{transform:scaleX(1)}
+h1{font-size:clamp(49px,5.82vw,92px);line-height:1.031;font-weight:680;letter-spacing:-.054em;text-wrap:balance}
+h1 em{color:var(--gold);font-style:normal}
+p{font-size:clamp(17px,1.41vw,22px);line-height:1.54;max-width:59ch;text-wrap:balance;margin:clamp(21px,3svh,40px) auto 0;letter-spacing:-.015em;color:#eff4ff}
+p strong{font-weight:640}
+.button{margin-top:clamp(24px,3.8svh,48px);background:white;color:#1435b8;border-radius:6px}
+article:nth-child(2) h1{font-size:min(5.48vw,86px)}
+.art{width:min(96%,150svh);margin:clamp(36px,6.75svh,86px) auto 0;position:relative;aspect-ratio:10/1.24;display:flex;align-items:end;justify-content:center}
+.art svg{display:block;height:100%;max-width:100%}
+.art.fleet{width:min(100%,160svh);aspect-ratio:10/1.07;gap:1.6%;align-items:center}
+.truck{width:18.72%;height:auto!important}
+.art.fleet:after{content:'';position:absolute;left:0;right:0;bottom:-7%;height:2px;background:repeating-linear-gradient(to right,#94afffaa 0 38px,transparent 38px 69px)}
+@media(min-width:801px) and (max-height:779px){main{min-height:calc(100svh - 86px);padding:32px 0}.topics{margin-bottom:22px}h1{font-size:min(5.82vw,10.25svh)}p{margin-top:21px;font-size:min(1.5vw,2.65svh)}.button{margin-top:24px;min-height:46px}.art{margin-top:32px;width:min(90%,135svh)}.art.fleet{width:min(100%,155svh)}}
+@media(max-width:800px){.cover{width:91%}.brand{gap:9px}.brand img{width:40px;height:40px}.brand span{font-size:12px}.topics{margin-bottom:38px}h1{font-size:6.25vw}main{min-height:min(86svh,800px);padding-top:52px}.art{width:100%}.button{font-size:15px}.topics button{min-height:44px}}
+@media(max-width:600px){header{height:74px}.brand{font-size:15px}.brand span{font-size:11px;margin-top:3px}.brand img{width:36px;height:36px}.resume{padding-inline:10px;min-height:36px;font-size:12px}main{min-height:calc(100svh - 74px);justify-content:flex-start;padding:clamp(29px,5.4svh,49px) 0 29px}article:nth-child(2) h1{font-size:9.1vw}.topics{gap:0;justify-content:space-evenly;margin-bottom:clamp(26px,4svh,43px)}.topics button{font-size:13px;gap:5px}.topics button span{font-size:11px}h1{font-size:10.1vw;line-height:1.06;text-wrap:balance}h1 em{display:inline-block}p{width:97%;font-size:16px;line-height:1.49;margin-top:24px}.button{min-height:47px;margin-top:27px;font-size:14px}.art,.art.fleet{margin-top:clamp(31px,6svh,62px)}.art.fleet{flex-wrap:wrap;justify-content:center;aspect-ratio:auto;gap:6px 4%}.truck{width:29.9%}.art.fleet:after{bottom:-14px;background-size:50px;height:1px}.art:not(.fleet){aspect-ratio:auto;overflow:hidden}.art:not(.fleet) svg{width:160%;height:auto;max-width:none;flex:none}}
+@media(max-width:360px){.brand{font-size:13px;gap:6px}.brand img{width:31px;height:31px}.brand span{font-size:10px}.topics button{font-size:12px}.resume{padding-inline:8px}p{font-size:15px}}
