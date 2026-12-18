@@ -303,3 +303,30 @@ body.case{background:var(--ground)}
   .project-result > *{translate:0 var(--rise,6px);transition:translate .25s ease-out}
   .card:focus-visible .card-face::before{outline:2px solid var(--wine)}
 }
+
+/* Keep the two PDF links together in the main navigation. */
+header .career-docs{display:inline-flex;align-items:center;gap:8px;flex:none}
+header .career-docs a{white-space:nowrap;justify-content:center;min-width:44px}
+@media(max-width:1040px){
+  .home header nav{gap:16px}
+}
+@media(max-width:940px){
+  .home header .wide{display:none}
+}
+@media(max-width:700px){
+  header .career-docs{gap:6px}
+  header .career-docs a{padding-inline:10px;font-size:13px;min-height:38px}
+  header .career-docs .ico,.case header nav .desk,.factory header nav .desk{display:none}
+  header nav{gap:10px}
+}
+@media(max-width:480px){
+  .case header,.factory header{gap:6px}
+  .case header .brand small,.factory header .brand small{display:none}
+  header .back{font-size:0;justify-content:center;min-width:26px}
+  header .back span{font-size:19px}
+  header nav{gap:5px}
+}
+@media(max-width:360px){
+  header .career-docs a{font-size:12px;padding-inline:8px}
+  .case header .brand img,.factory header .brand img{display:none}
+}
