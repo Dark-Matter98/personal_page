@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 440" role="img" aria-labelledby="title desc">
+  <title id="title">Ag/ZnO crossbar schematic</title>
+  <desc id="desc">Five rows cross five columns. Gold junctions illustrate the pattern of a seven written with light and voltage pulses.</desc>
+  <defs>
+    <linearGradient id="glass" x2="0.9" y2="1">
+      <stop stop-color="#566cb0"/><stop offset="1" stop-color="#2d3973"/>
+    </linearGradient>
+    <linearGradient id="silver" x2="0" y2="1">
+      <stop stop-color="#ffffff"/><stop offset="1" stop-color="#a2b6ed"/>
+    </linearGradient>
+    <g id="wire">
+      <path d="M-215 -14h34l10 8h342l10 -8h34v28h-34l-10 -8h-342l-10 8h-34z"/>
+    </g>
+    <g id="lines">
+      <use href="#wire" y="-144"/><use href="#wire" y="-72"/><use href="#wire"/>
+      <use href="#wire" y="72"/><use href="#wire" y="144"/>
+    </g>
+    <g id="site">
+      <rect x="-21" y="-21" width="42" height="42" rx="6" fill="#222a61" stroke="#8c9ed9" stroke-width="2"/>
+      <path d="M-12 0h24M0-12v24" stroke="#a1cdfe" stroke-width="3"/>
+    </g>
+    <g id="row">
+      <use href="#site" x="-144"/><use href="#site" x="-72"/><use href="#site"/>
+      <use href="#site" x="72"/><use href="#site" x="144"/>
+    </g>
+    <g id="on">
+      <rect x="-25" y="-25" width="50" height="50" rx="7" fill="#ffc961" opacity=".35"/>
+      <rect x="-21" y="-21" width="42" height="42" rx="6" fill="#ffde73" stroke="#fff1ad" stroke-width="2"/>
+      <circle r="8" fill="#fff9cc"/>
+    </g>
+  </defs>
+  <g transform="matrix(1 .2 -.55 .68 430 216)">
+    <rect x="-226" y="-210" width="452" height="452" rx="18" fill="#111635"/>
+    <rect x="-226" y="-226" width="452" height="452" rx="18" fill="url(#glass)" stroke="#879dd7" stroke-width="3"/>
+    <use href="#lines" transform="rotate(90)" fill="#80c4fc"/>
+    <use href="#lines" fill="url(#silver)"/>
+    <use href="#row" y="-144"/><use href="#row" y="-72"/><use href="#row"/>
+    <use href="#row" y="72"/><use href="#row" y="144"/>
+    <use href="#on" x="-144" y="-144"/><use href="#on" x="-72" y="-144"/>
+    <use href="#on" y="-144"/><use href="#on" x="72" y="-144"/><use href="#on" x="144" y="-144"/>
+    <use href="#on" x="144" y="-72"/><use href="#on" x="72"/><use href="#on" y="72"/><use href="#on" y="144"/>
+  </g>
+  <g fill="none" stroke-linejoin="round" stroke-width="4">
+    <path d="M16 114h22V80h26v34h26V80h26v34h31l44 9" stroke="#b8dfff"/>
+    <path d="M653 354l49 10h35q10 0 15-21t15 0 15 21h55" stroke="#ffde73"/>
+  </g>
+</svg>

@@ -33,7 +33,26 @@
   <figcaption><span>PhD in Industrial &amp; Systems Engineering</span><strong>Texas A&amp;M University · 2026</strong><a href="https://scholar.google.com/citations?user=SEhDRjNTLyMC&amp;hl=en">9 peer-reviewed journal articles <svg class="ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 16 16 4M4 4H16V16"/></svg></a></figcaption>
  </figure>
 </section>
-<section id="work"><div class="sectionTitle"><h2>Selected projects</h2><a href="https://github.com/Dark-Matter98">GitHub <svg class="ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 16 16 4M4 4H16V16"/></svg></a></div><div class="gallery"><a id="project-supply-chain" class="card blue" href="supply-chain.html">
+<section id="work"><div class="sectionTitle"><h2>Selected projects</h2><a href="https://github.com/Dark-Matter98">GitHub <svg class="ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 16 16 4M4 4H16V16"/></svg></a></div>
+<div class="gallery-tools" role="group" aria-label="Project gallery controls" hidden>
+  <div class="gallery-playback">
+    <button type="button" id="previous-project" aria-label="Previous project" aria-controls="projects">
+      <svg class="ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M18 10H2m7-7-7 7 7 7"/></svg>
+    </button>
+    <button type="button" id="project-motion" aria-label="Pause slideshow" aria-controls="projects">
+      <svg viewBox="0 0 20 20" aria-hidden="true"><path class="pause" d="M4 3h4v14H4zm8 0h4v14h-4z"/><path class="play" d="M5 2l13 8-13 8z"/></svg>
+    </button>
+    <button type="button" id="next-project" aria-label="Next project" aria-controls="projects">
+      <svg class="ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 10H18m-7-7 7 7-7 7"/></svg>
+    </button>
+    <span id="project-position"></span>
+    <div class="gallery-progress" aria-hidden="true"></div>
+  </div>
+  <button type="button" id="project-layout" aria-controls="projects">Show all</button>
+</div>
+<script src="assets/project-gallery.js" defer></script>
+<div class="gallery" id="projects"><a id="project-supply-chain" data-groups="twins data supply consulting" class="card blue" href="supply-chain.html">
+<div class="card-face">
 <div class="thumb" aria-hidden="true"><svg aria-hidden="true" class="truck" viewBox="0 0 250 126">
  <path d="M0 112l42-24h198l-42 24Z" fill="#0c29a7"/>
  <path d="M16 84h179v16H16zM195 84l32-17v16l-32 17z" fill="#10205a"/>
@@ -78,11 +97,19 @@
 </svg></div>
 <div class="topic"><span>01</span>Digital twins &amp; optimization</div>
 <h3>Supply chain digital twin <svg class="ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 16 16 4M4 4H16V16"/></svg></h3>
-<p>Can we cut inbound costs without adding trucks?</p></a><a id="project-factoryflow" class="card navy" href="factoryflow.html">
+<p>Can we cut inbound costs without adding trucks?</p>
+<div class="project-result"><strong>$1,102 saved daily</strong><span>Simulated logistics costs fell 11.1% with the same five trucks.</span></div>
+</div>
+</a><a id="project-factoryflow" data-groups="twins process consulting" class="card navy" href="factoryflow.html">
+<div class="card-face">
 <div class="thumb" aria-hidden="true"><img src="assets/bay04.webp" alt="" ></div>
 <div class="topic"><span>02</span>Manufacturing data &amp; process analytics</div>
 <h3>FactoryFlow <svg class="ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 16 16 4M4 4H16V16"/></svg></h3>
-<p>How much output do we lose when a machine slows down?</p></a><a id="project-print-density" class="card violet" href="print-density.html">
+<p>How much output do we lose when a machine slows down?</p>
+<div class="project-result"><strong>60 → 50 parts/h</strong><span>Adding 12 seconds per inspection cut forecast capacity by 16.7%.</span></div>
+</div>
+</a><a id="project-print-density" data-groups="data process research" class="card violet" href="print-density.html">
+<div class="card-face">
 <div class="thumb" aria-hidden="true"><svg aria-hidden="true" viewBox="0 0 1000 135"><g transform="translate(16 0)">
  <path d="M0 121 54 93h137l-55 28Z" fill="#122ea3"/>
  <path d="M7 89 62 60h121l-55 29z" fill="#bfd4ff"/><path d="M7 89h121v22H7z" fill="#eef6ff"/><path d="M128 89l55-29v22l-55 29Z" fill="#7895d2"/>
@@ -126,19 +153,43 @@
 </g></svg></div>
 <div class="topic"><span>03</span>Physics-informed machine learning</div>
 <h3>Predicting print density <svg class="ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 16 16 4M4 4H16V16"/></svg></h3>
-<p>Can we predict print quality with just a few examples?</p></a><a id="project-bayesian-twin" class="card teal" href="bayesian-twin.html">
+<p>Can we predict print quality with just a few examples?</p>
+<div class="project-result"><strong>58% accuracy</strong><span>With 10 labeled titanium prints per class, my model beat ProtoNet’s 39.7%.</span></div>
+</div>
+</a><a id="project-bayesian-twin" data-groups="twins data research" class="card teal" href="bayesian-twin.html">
+<div class="card-face">
 <div class="thumb" aria-hidden="true"><img src="assets/modeled-schedules.png" alt="" ></div>
 <div class="topic"><span>04</span>Bayesian modeling</div>
 <h3>Bayesian digital twin <svg class="ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 16 16 4M4 4H16V16"/></svg></h3>
-<p>Can six readings guide the next experiment?</p></a><a id="project-ceramic-gyroids" class="card copper" href="ceramic-gyroids.html">
+<p>Can six readings guide the next experiment?</p>
+<div class="project-result"><strong>31% less exposure</strong><span>In simulation, mean time to immune escape fell by half a day.</span></div>
+</div>
+</a><a id="project-ceramic-gyroids" data-groups="process research" class="card copper" href="ceramic-gyroids.html">
+<div class="card-face">
 <div class="thumb" aria-hidden="true"><img src="assets/specimen.jpg" alt="" ></div>
 <div class="topic"><span>05</span>Additive manufacturing</div>
 <h3>Ceramic heat exchanger <svg class="ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 16 16 4M4 4H16V16"/></svg></h3>
-<p>Can a 3D-printed ceramic part transfer heat between two streams?</p></a><a id="project-flexible-devices" class="card berry" href="flexible-devices.html">
+<p>Can a 3D-printed ceramic part transfer heat between two streams?</p>
+<div class="project-result"><strong>6.5&nbsp;°C drop</strong><span>As the hot stream cooled, the cold stream warmed by 4.6&nbsp;°C in the lab.</span></div>
+</div>
+</a><a id="project-flexible-devices" data-groups="process research hardware" class="card berry" href="flexible-devices.html">
+<div class="card-face">
 <div class="thumb" aria-hidden="true"><img src="assets/bending-specimen.webp" alt="" ></div>
-<div class="topic"><span>06</span>Electronic materials</div>
-<h3>Flexible memory devices <svg class="ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 16 16 4M4 4H16V16"/></svg></h3>
-<p>Can a bent memory device still tell on from off?</p></a></div></section>
+<div class="topic"><span>06</span>Electronic materials · Fabrication</div>
+<h3>Flexible CNT/PDMS memristors <svg class="ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 16 16 4M4 4H16V16"/></svg></h3>
+<p>How did changing the PDMS formulation cut turn-on voltage by 86%?</p>
+<div class="project-result"><strong>4.4 V → 0.6 V</strong><span>Lower crosslink density cut mean turn-on voltage. Switching stayed stable for 10,000 cycles.</span></div>
+</div>
+</a>
+<a id="project-ag-zno" data-groups="process research hardware" class="card indigo" href="ag-zno.html">
+<div class="card-face">
+<div class="thumb" aria-hidden="true"><img src="assets/ag-zno-crossbar.svg" alt=""></div>
+<div class="topic"><span>07</span>Hardware R&amp;D · Optoelectronics</div>
+<h3>Ag/ZnO memristors &amp; 5×5 arrays <svg class="ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 16 16 4M4 4H16V16"/></svg></h3>
+<p>Can a crossbar learn a 7, reset and learn a 4 from patterned UV light?</p>
+<div class="project-result"><strong>Over 24 hours</strong><span>One device retained its learned UV response. The 5×5 array stored a 7, then a 4.</span></div>
+</div>
+</a></div></section>
 <section id="background"><div id="about"><h2>Education</h2><div class="degree"><strong>PhD</strong><div><h3>Industrial &amp; Systems Engineering</h3><p>Texas A&amp;M University</p></div><span>Dec 2026</span></div><div class="degree"><strong>MS</strong><div><h3>Industrial Engineering</h3><p>Texas A&amp;M University</p></div><span>Aug 2025</span></div><div class="degree"><strong>BS</strong><div><h3>Mechanical Engineering</h3><p>University of Mississippi</p></div><span>May 2021</span></div></div>
 <div><h2>Technical skills</h2><div class="skill"><h3>Simulation &amp; optimization</h3><p>Digital twins, discrete-event simulation, Monte Carlo methods, routing and scheduling with SimPy and OR-Tools.</p></div><div class="skill"><h3>Machine learning &amp; statistics</h3><p>Few-shot learning, physics-informed models and Bayesian inference with Python, scikit-learn and PyTorch.</p></div><div class="skill"><h3>Manufacturing &amp; software</h3><p>Additive manufacturing, design of experiments, reliability testing, and interactive tools built with FastAPI, React and Three.js.</p></div></div></section></main></div>
 <footer class="contact"><div class="paper"><div><h2>Get in touch</h2><a href="mailto:pdhakal321@gmail.com">pdhakal321@gmail.com <svg class="ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 16 16 4M4 4H16V16"/></svg></a></div><nav aria-label="More links"><a href="https://scholar.google.com/citations?user=SEhDRjNTLyMC&amp;hl=en">Publications <svg class="ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 16 16 4M4 4H16V16"/></svg></a><a href="https://www.linkedin.com/in/dhakalp/">LinkedIn <svg class="ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 16 16 4M4 4H16V16"/></svg></a><a download="Prashant-Dhakal-Resume.pdf" class="resume" href="assets/Prashant-Dhakal-Resume.pdf">Résumé <svg class="ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2v11m-5-5 5 5 5-5M3 15v2h14v-2"/></svg></a></nav></div></footer></body></html>

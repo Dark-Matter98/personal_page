@@ -6,6 +6,7 @@ html{scroll-padding-top:26px}
 .teal{--ground:#084443;--accent:#81f3d7}
 .copper{--ground:#432822;--accent:#ffbe8d}
 .berry{--ground:#3f203a;--accent:#ffb9d3}
+.indigo{--ground:#1e234d;--accent:#b8dfff}
 .home header{height:78px}
 .home .hero{padding:55px 0 53px;min-height:0;grid-template-columns:1.54fr 1fr;gap:6%}
 .home .intro{max-width:705px}
@@ -24,10 +25,26 @@ html{scroll-padding-top:26px}
 .home section:not(.hero){border-top:1px solid #cecac1;padding:32px 0 56px}
 .sectionTitle{display:flex;align-items:center;justify-content:space-between;margin-bottom:24px}
 .sectionTitle a{font-size:14px;font-weight:550}
+.gallery-tools,.gallery-playback{display:flex;align-items:center}
+.gallery-tools{position:relative;z-index:1;gap:20px;margin:-6px 0 19px;color:var(--wine);font-size:14px}
+.gallery-playback{gap:8px;flex:1}
+.gallery-playback button{display:grid;place-items:center;width:40px;height:40px;border:1px solid #b99694;border-radius:50%}
+.gallery-playback button:hover,.gallery-playback #project-motion{color:var(--paper);background:var(--wine);border-color:var(--wine)}
+#project-motion svg{width:16px;height:16px;fill:currentColor}
+#project-motion:not(.paused) .play,#project-motion.paused .pause{display:none}
+#project-position{font-variant-numeric:tabular-nums;font-size:13px;color:#615954;margin:0 8px;white-space:nowrap}
+.gallery-progress{flex:1;height:2px;background:var(--line);position:relative;overflow:hidden}
+.gallery-progress::before,.gallery-progress::after{content:"";position:absolute;inset:0;background:var(--wine);width:var(--portion);transform:translateX(var(--offset))}
+.gallery-progress::after{left:-100%}
+#project-layout{margin-left:auto;min-height:40px;font-weight:580}
+#project-layout:hover{text-decoration:underline;text-underline-offset:4px}
 .home h2{font:normal clamp(34px,3.2vw,52px)/1.15 Georgia,serif;letter-spacing:-.052em}
 .gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:42px clamp(22px,2.25vw,40px)}
-.card{display:block;align-self:start}
-.thumb{aspect-ratio:2.28/1;background:var(--ground);border-radius:5px;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.card{display:block;align-self:start;position:relative;container-type:inline-size}
+.card-face{position:relative;isolation:isolate}
+.project-result{border-top:1px solid var(--line);padding-top:10px;margin-top:12px;font-size:14px;color:#554c4b;line-height:1.45;text-wrap:pretty}
+.project-result strong{display:block;font-weight:660;font-size:19px;letter-spacing:-.035em;color:var(--wine);margin-bottom:3px}
+.thumb{aspect-ratio:var(--thumb-ratio,2.28);background:var(--ground);border-radius:5px;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center}
 .thumb>*{display:block;transition:transform .3s ease-in-out}
 .thumb img{width:100%;height:100%;object-fit:cover}
 .thumb svg{width:64%;height:auto}
@@ -37,7 +54,7 @@ html{scroll-padding-top:26px}
 .navy .thumb img{width:94%;height:94%;object-fit:contain}
 .copper .thumb img{object-position:50% 48%}
 .berry .thumb img{object-position:50% 43%}
-.card:hover .thumb>*{transform:scale(1.04)}
+.indigo .thumb img{object-fit:contain}
 .topic{font-weight:530;font-size:clamp(11px,.88vw,14px);color:#734047;margin-top:19px;display:flex;align-items:center;gap:11px}
 .topic span{font:600 13px Consolas,monospace;border-right:1px solid #b99694;padding-right:10px;line-height:1}
 .card h3{display:flex;align-items:baseline;justify-content:space-between;font-size:clamp(19px,1.63vw,27px);font-weight:625;line-height:1.24;letter-spacing:-.04em;margin:8px 0}
@@ -87,6 +104,14 @@ body.case{background:var(--ground)}
 .labcase .words p{text-wrap:pretty}
 .labcase .photo{width:100%;aspect-ratio:1.42;overflow:hidden;border-radius:6px}
 .labcase .photo img{object-fit:cover;width:100%;height:100%}
+.indigo .photo img{object-fit:contain}
+.labcase .story .publication{margin-top:24px;font-size:14px}
+.study-links{display:grid;justify-items:start}
+.voltage{width:100%;margin:16px 0 8px;border-collapse:collapse;text-align:left;font-size:clamp(13px,1.15vw,17px);font-variant-numeric:tabular-nums}
+.voltage th,.voltage td{padding:13px 4px;border-bottom:1px solid var(--line)}
+.voltage thead{color:#615954;line-height:1.3}
+.voltage th:last-child,.voltage td:last-child{text-align:right;white-space:nowrap}
+.voltage tbody tr:last-child{color:var(--wine);font-weight:650}
 .labcase .actions{justify-content:start}
 .labcase .feature .words h1 br{display:none}
 .evidence{background:var(--paper);color:var(--ink);position:relative;text-align:left}
@@ -111,6 +136,21 @@ body.case{background:var(--ground)}
 .rail{margin-top:24px;padding:10px 0;background:#254adc;overflow:hidden;border-radius:5px}
 .rail svg{width:100%;display:block}
 .pager{color:#fff;padding:30px 0;font-weight:530;font-size:15px;position:relative}
+.berry .lab{container-type:inline-size}
+.berry .choice button{flex:1 0 auto}
+@container (max-width:460px){
+  .berry .choice button{flex-basis:29%;padding-inline:3px}
+}
+/* Keep the two hardware projects side by side in the full gallery. */
+@media(min-width:941px){
+  .gallery{grid-template-columns:repeat(6,minmax(0,1fr))}
+  .gallery .card{grid-column:span 2}
+  .gallery:not(.slideshow) .card:nth-child(n+4){grid-column:span 3;--thumb-ratio:2.8}
+}
+@media(min-width:621px) and (max-width:940px){
+  .gallery:not(.slideshow) .card:first-child{grid-column:1/-1;--thumb-ratio:3.6}
+  .gallery .thumb .truck{max-height:95%}
+}
 @media(max-width:1120px){
 .home .paper{width:90%}.home .hero figure{width:94%}.home .hero{gap:4%;padding:42px 0}.home .hero h1{font-size:6.2vw}
 .gallery{gap:31px 18px}.card h3{font-size:18px}.topic{gap:7px}
@@ -174,4 +214,92 @@ body.case{background:var(--ground)}
 .factory .brand small,.case .brand small{font-size:10px}.home .hero .intro p{font-size:14px}
 .home .hero figcaption{font-size:12px}.home .hero .actions{font-size:12px}.degree{grid-template-columns:38px 1fr}.degree span{grid-column:2}
 .factory .intro .actions{font-size:12px;gap:13px}
+}
+
+/* In motion, share a grid cell so the tallest card sets a stable row height. */
+.gallery.slideshow{
+  --visible:3;
+  --gap:clamp(18px,2.25vw,40px);
+  --edge:clamp(12px,3vw,var(--gap));
+  grid-template-columns:calc((100% + var(--gap)) / var(--visible) - var(--gap));
+  gap:var(--gap);
+  overflow:clip;
+  touch-action:pan-y pinch-zoom;
+  padding:26px var(--edge);
+  margin:-26px calc(-1 * var(--edge));
+  mask-image:linear-gradient(to right,transparent,#000 var(--edge),#000 calc(100% - var(--edge)),transparent);
+}
+.gallery.slideshow .card{grid-area:1/1;will-change:transform}
+.gallery.slideshow .card:focus-visible{outline-offset:2px}
+@media(max-width:940px){.gallery.slideshow{--visible:2}}
+@media(max-width:620px){
+  .gallery.slideshow{
+    --visible:1;
+    grid-template-columns:82%;
+    justify-content:center;
+    mask-image:linear-gradient(to right,transparent,#000 10%,#000 90%,transparent);
+  }
+  .gallery-tools{gap:10px;margin:0 0 16px}
+  .gallery-playback{gap:6px}
+  #project-position{margin:0 4px}
+  .gallery-progress{display:none}
+}
+@media(prefers-reduced-motion:no-preference){
+  @keyframes intro-arrive{from{opacity:0;translate:0 12px}to{opacity:1;translate:0 0}}
+  .home .hero .intro{animation:intro-arrive .55s ease-out backwards}
+  .home .hero figure{animation:intro-arrive .55s .09s ease-out backwards}
+}
+
+/* Reveal the answer over the image. Touch screens keep it below the question. */
+@media(hover:hover) and (pointer:fine){
+  .gallery:not(.slideshow) .card:hover,.card:focus-visible,.card.preview{
+    z-index:2;
+    --expand:1.055;
+    --reveal:1;
+    --rise:0px;
+  }
+  .card-face{
+    display:grid;
+    grid-template-columns:minmax(0,1fr);
+    transform:scale(var(--expand,1));
+    transition:transform .26s cubic-bezier(.2,.75,.25,1);
+  }
+  .card-face::before{
+    content:"";
+    position:absolute;
+    inset:-9px;
+    border-radius:12px;
+    background:var(--paper);
+    box-shadow:0 6px 18px #361d2724,0 0 0 1px #361d2712;
+    opacity:var(--reveal,0);
+    transition:opacity .2s;
+    z-index:-1;
+    pointer-events:none;
+  }
+  .card .thumb,.project-result{grid-area:1/1}
+  .project-result{
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    position:relative;
+    margin:0;
+    padding:4cqi 6cqi;
+    border:0;
+    border-radius:5px;
+    background:linear-gradient(105deg,var(--ground),color-mix(in srgb,var(--ground) 83%,transparent));
+    color:white;
+    font-size:clamp(13px,4cqi,17px);
+    line-height:1.38;
+    opacity:var(--reveal,0);
+    transition:opacity .2s;
+  }
+  .project-result strong{
+    color:var(--accent);
+    font-size:clamp(22px,8.6cqi,42px);
+    line-height:1.1;
+    letter-spacing:-.045em;
+    margin-bottom:2cqi;
+  }
+  .project-result > *{translate:0 var(--rise,6px);transition:translate .25s ease-out}
+  .card:focus-visible .card-face::before{outline:2px solid var(--wine)}
 }

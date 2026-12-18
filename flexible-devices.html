@@ -1,16 +1,92 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Flexible memory devices · Prashant Dhakal</title><link rel="stylesheet" href="assets/case.css"><link rel="stylesheet" href="assets/site.css"></head>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Flexible CNT/PDMS memristors · Prashant Dhakal</title>
+  <meta name="description" content="Fabrication and testing of flexible CNT/PDMS memristors. Lower crosslink density reduced mean turn-on voltage by 86%. Separate tests measured electrical endurance and bend response.">
+  <link rel="stylesheet" href="assets/case.css">
+  <link rel="stylesheet" href="assets/site.css">
+  <script defer src="assets/device-evidence.js"></script>
+</head>
 <body class="case berry labcase" id="top">
- <div class="cover"><header><a class="brand" href="index.html"><img src="assets/linkedin_headshot.png" alt="" ><span>Prashant Dhakal, PhD<small>Manufacturing data scientist</small></span></a><nav aria-label="Main"><a href="index.html#work" class="back"><span>←</span> Projects</a><a href="mailto:pdhakal321@gmail.com" class="desk">Contact</a><span class="desk"><a download="Prashant-Dhakal-Resume.pdf" class="resume" href="assets/Prashant-Dhakal-Resume.pdf">Résumé <svg class="ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2v11m-5-5 5 5 5-5M3 15v2h14v-2"/></svg></a></span></nav></header><main class="feature">
- <div class="words"><div class="mono">06 &nbsp; / &nbsp; Flexible memory devices</div>
- <h1>Can a bent memory device<br> <em>still tell on from off?</em></h1><p>I helped prepare flexible memory devices and measure their electrical response. Device C kept distinct on and off currents down to a <strong>5 mm bend radius</strong>.</p>
- <div class="actions"><a class="button" href="#evidence">Inspect the evidence ↓</a><a href="https://doi.org/10.1007/s42114-022-00599-9">Read the paper <svg class="ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 16 16 4M4 4H16V16"/></svg></a></div></div>
- <figure class="photo"><img src="assets/bending-specimen.webp" alt="Gloved hands bending a flexible memory specimen" ></figure></main></div><section class="evidence" id="evidence">
- <div class="inner"><div class="story"><div class="mono">Electronic materials</div><h2>Which device held its signal?</h2><p>We compared three formulations under progressively tighter bends and measured the currents again after release. This test captured the response to one bending sequence. Estimating service life would require repeated cycles.</p><a class="textLink" href="https://dark-matter98.github.io/personal_page/cases/flexible-devices.html#view-2">See the measurements <svg class="ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 16 16 4M4 4H16V16"/></svg></a></div>
- <div class="lab"><div class="mono">Bend test</div><div class="choice" role="group" aria-label="Bend test"><button aria-pressed="true">Bend sequence</button><button aria-pressed="false">Device A</button><button aria-pressed="false">Device C</button></div>
- <div aria-live="polite"><div class="reading" ><a class="plot" href="assets/bending-radii.webp" target="_blank" rel="noopener"><img src="assets/bending-radii.webp" alt="Bend sequence · Open figure at full size" ></a><h3>From flat to 5 mm</h3><p>A smaller bend radius means a tighter curve. We recorded the on and off currents at each step.</p></div><div class="reading" hidden><a class="plot" href="assets/bending-device-a.webp" target="_blank" rel="noopener"><img src="assets/bending-device-a.webp" alt="Device A · Open figure at full size" ></a><h3>Both currents rose</h3><p>The tightest bend changed both currents. Compare the markers at a 5 mm radius with the flat and released readings.</p></div><div class="reading" hidden><a class="plot" href="assets/bending-device-c.webp" target="_blank" rel="noopener"><img src="assets/bending-device-c.webp" alt="Device C · Open figure at full size" ></a><h3>Two distinct states</h3><p>The two current levels remained separate through bending and release, making Device C a candidate for fatigue testing.</p></div></div>
- </div></div></section><footer class="pager"><a href="index.html#work">← All projects</a><a href="supply-chain.html">Next · Supply chain digital twin <svg class="ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 10H18M11 3l7 7-7 7"/></svg></a></footer><script>const opts=document.querySelectorAll('.choice button');
-opts.forEach((btn,index)=>btn.onclick=()=>{
- opts.forEach((node,i)=>node.setAttribute('aria-pressed',i===index))
- document.querySelectorAll('.reading').forEach((node,i)=>node.hidden=index!==i)
-})</script></body></html>
+  <div class="cover">
+    <header><a class="brand" href="index.html"><img src="assets/linkedin_headshot.png" alt="" ><span>Prashant Dhakal, PhD<small>Manufacturing data scientist</small></span></a><nav aria-label="Main"><a href="index.html#work" class="back"><span>←</span> Projects</a><a href="mailto:pdhakal321@gmail.com" class="desk">Contact</a><span class="desk"><a download="Prashant-Dhakal-Resume.pdf" class="resume" href="assets/Prashant-Dhakal-Resume.pdf">Résumé <svg class="ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2v11m-5-5 5 5 5-5M3 15v2h14v-2"/></svg></a></span></nav></header>
+    <main class="feature">
+      <div class="words">
+        <div class="mono">06 &nbsp; / &nbsp; Flexible CNT/PDMS memristors</div>
+        <h1>Can we lower turn-on voltage and <em>still read a bent device?</em></h1>
+        <p>I spin-coated and vacuum-cured three PDMS formulations at fixed carbon nanotube loading. Our team found that lowering crosslink density cut mean turn-on voltage by <strong>86%, from 4.4 to 0.6&nbsp;V</strong>.</p>
+        <div class="actions">
+          <a class="button" href="#evidence">Compare the tests ↓</a>
+          <a href="https://doi.org/10.1007/s42114-022-00599-9">Read the paper <svg class="ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 16 16 4M4 4H16V16"/></svg></a>
+        </div>
+      </div>
+      <figure class="photo"><img src="assets/bending-specimen.webp" alt="Flexible CNT/PDMS specimen bent between gloved fingers, from Figure 7e."></figure>
+    </main>
+  </div>
+  <section class="evidence" id="evidence" aria-labelledby="experiment">
+    <div class="inner">
+      <div class="story">
+        <div class="mono">Fabrication and electrical testing</div>
+        <h2 id="experiment">What changed with the cure?</h2>
+        <p>I varied the ratio of PDMS to curing agent, coated the films on flexible ITO/PET and cured them under vacuum at 80&nbsp;°C for two hours. I loaded the thermal evaporator, pumped it down to about 10⁻⁷&nbsp;Torr, deposited gold electrodes through shadow masks, then vented and cleaned the chamber.</p>
+        <p>I used a Keithley 2400 SMU and 4200A-SCS to measure switching. The devices maintained distinct ON and OFF states through <strong>10,000 write/erase cycles</strong>.</p>
+        <p>In a separate test, bending to a <strong>5&nbsp;mm radius</strong> changed the ON/OFF resistance ratio by <strong>less than 5%</strong> from flat. Device C combined the lowest turn-on voltage with readable states at the tightest bend.</p>
+        <a class="textLink" href="cases/flexible-devices.html#view-2">Compare the bend tests <svg class="ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 16 16 4M4 4H16V16"/></svg></a>
+        <p class="publication">Liu et al., <cite>Advanced Composites and Hybrid Materials</cite> (2023)</p>
+      </div>
+      <div class="lab">
+        <div class="mono">Electrical and mechanical tests</div>
+        <div class="choice" role="group" aria-label="Electrical and mechanical tests" hidden>
+            <button type="button" aria-controls="turn-on" aria-pressed="true">Turn-on</button>
+            <button type="button" aria-controls="cycling" aria-pressed="false">Cycling</button>
+            <button type="button" aria-controls="bends" aria-pressed="false">Bends</button>
+            <button type="button" aria-controls="device-a" aria-pressed="false">Device A</button>
+            <button type="button" aria-controls="device-c" aria-pressed="false">Device C</button>
+        </div>
+        <div aria-live="polite">
+            <div class="reading" id="turn-on">
+              <h3>Mean turn-on voltage</h3>
+              <p>With nanotube loading fixed at 0.1&nbsp;wt%, less curing agent lowered the voltage needed to switch ON.</p>
+              <table class="voltage">
+                <thead><tr><th scope="col">Device</th><th scope="col">PDMS to<br>curing agent</th><th scope="col">Mean ± SD</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">A</th><td>5:1</td><td>4.4 ± 0.3 V</td></tr>
+                  <tr><th scope="row">B</th><td>10:1</td><td>3.2 ± 0.4 V</td></tr>
+                  <tr><th scope="row">C</th><td>20:1</td><td>0.6 ± 0.01 V</td></tr>
+                </tbody>
+              </table>
+              <a class="textLink" href="cases/evidence/bending-paper.pdf#page=5">Voltage sweeps · Fig. 3 <svg class="ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 16 16 4M4 4H16V16"/></svg></a>
+            </div>
+            <div class="reading" id="cycling">
+              <a class="plot" href="Projects/Bioinspired%20Neuromorphic%20Nanocomposites/figures_advcomp/page07_img01_2008x2420.png" target="_blank" rel="noopener"><img src="Projects/Bioinspired%20Neuromorphic%20Nanocomposites/figures_advcomp/page07_img01_2008x2420.png" alt="Figure 5. ON and OFF currents remain separated over 10,000 write/erase cycles for A, B and C · Open full size"></a>
+              <h3>10,000 electrical cycles</h3>
+              <p>I read the current at 0.2 V after writing at +5 V and erasing at −5 V. The two current bands stayed separate for all three formulations.</p>
+              <a class="textLink" href="cases/evidence/bending-paper.pdf#page=7">Endurance · Fig. 5 <svg class="ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 16 16 4M4 4H16V16"/></svg></a>
+            </div>
+            <div class="reading" id="bends">
+              <a class="plot" href="assets/bending-radii.webp" target="_blank" rel="noopener"><img src="assets/bending-radii.webp" alt="A flat sample followed by bends at 15, 12.5, 10, 7.5 and 5 mm radii · Open full size"></a>
+              <h3>From flat to 5 mm and back</h3>
+              <p>I measured both current levels at each radius and after release. This sequence tested sensitivity to curvature. Mechanical fatigue would require repeated bending.</p>
+            </div>
+            <div class="reading" id="device-a">
+              <a class="plot" href="assets/bending-device-a.webp" target="_blank" rel="noopener"><img src="assets/bending-device-a.webp" alt="Figure 7b. Both Device A current levels increase at a 5 mm radius · Open full size"></a>
+              <h3>Both currents rose at 5 mm</h3>
+              <p>In the most crosslinked film, ON and OFF currents rose together at the tightest bend. The resistance ratio stayed within 1.3% of its flat value across the sequence.</p>
+            </div>
+            <div class="reading" id="device-c">
+              <a class="plot" href="assets/bending-device-c.webp" target="_blank" rel="noopener"><img src="assets/bending-device-c.webp" alt="Figure 7d. Device C retains separate ON and OFF current levels from flat through bending and release · Open full size"></a>
+              <h3>Two distinct states at 5 mm</h3>
+              <p>Device C switched on at just 0.6 V on average. Its resistance ratio stayed within 4.6% of the flat value through bending and release.</p>
+            </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <footer class="pager">
+    <a href="index.html#work">← All projects</a>
+    <a href="ag-zno.html">Next · Ag/ZnO memristors <svg class="ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 10H18M11 3l7 7-7 7"/></svg></a>
+  </footer>
+</body>
+</html>

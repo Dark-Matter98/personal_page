@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Bioinspired Neuromorphic Nanocomposites — Prashant Dhakal</title>
-  <meta name="description" content="Flexible CNT/PDMS and ZnO/PVP nanocomposite memristors that switch at picowatt power, learn associatively, and recover small-sample accuracy lost by conventional ANNs. Matter (2024)." />
+  <meta name="description" content="Two memristor studies by Prashant Dhakal and collaborators. Explore flexible CNT/PDMS devices and Ag/ZnO crossbar arrays, with figures and publications." />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -35,7 +35,7 @@
 
   <header class="proj-nav">
     <div class="proj-nav__inner proj-container">
-      <a href="index.html#projects" class="proj-nav__back">
+      <a href="index.html#work" class="proj-nav__back">
         <i class="fa-solid fa-arrow-left"></i> <span>Portfolio</span>
       </a>
       <div class="proj-nav__crumb">
@@ -54,25 +54,22 @@
     <section class="proj-hero">
       <div class="proj-hero__copy">
         <span class="proj-hero__tag">AI Hardware &middot; Advanced Materials</span>
-        <h1 class="proj-hero__title">A flexible synapse that learns by association at <em>picowatt</em> power.</h1>
+        <h1 class="proj-hero__title">Two experiments in <em>resistive memory</em></h1>
         <p class="proj-hero__pitch">
-          Solution-processed CNT/PDMS and ZnO/PVP memristors that switch on <strong>0.14 nW</strong> and pair
-          electrical and optical stimuli into a stable association &mdash; the same trick a brain uses. A
-          5&times;5 hardware crossbar wired into a small ANN recovers <strong>+14 pp</strong> of accuracy lost in the
-          data-sparse regime.
+          I prepared samples and tested electrical switching for both studies.
+          In <a href="flexible-devices.html"><strong><u>flexible CNT/PDMS memristors</u></strong></a>,
+          our team varied the cure to lower the turn-on voltage. With
+          <a href="ag-zno.html"><strong><u>Ag/ZnO memristors and 5×5 arrays</u></strong></a>,
+          we paired UV light with voltage pulses to store a pattern.
         </p>
-        <ul class="proj-hero__stack">
-          <li>CNT/PDMS</li><li>ZnO/PVP</li><li>5&times;5 crossbar</li><li>Photo + electric stimuli</li><li>Keras ANN</li>
-        </ul>
         <dl class="proj-hero__metrics">
-          <div><dt>Switching power</dt><dd>0.14<small> nW</small></dd></div>
-          <div><dt>Learning efficiency</dt><dd>10<sup>8</sup><small> &middot; record</small></dd></div>
-          <div><dt>Endurance</dt><dd>10<sup>4</sup><small>+ cycles</small></dd></div>
-          <div><dt>MNIST @ 90 imgs</dt><dd>90<small>% vs 76%</small></dd></div>
+          <div><dt>CNT/PDMS turn-on</dt><dd>4.4 → 0.6<small> V</small></dd></div>
+          <div><dt>CNT/PDMS cycling</dt><dd>10,000<small> cycles</small></dd></div>
+          <div><dt>Ag/ZnO cycling</dt><dd>5,000<small> cycles</small></dd></div>
+          <div><dt>Ag/ZnO retention</dt><dd>&gt;24<small> hours</small></dd></div>
         </dl>
         <p class="proj-hero__status">
-          <em>Matter</em> 7(3), 1230&ndash;1244 &middot; 2024
-          <span class="pill pill--published">Published</span>
+          <em>Advanced Composites and Hybrid Materials</em> (2023) · <em>Matter</em> (2024)
         </p>
       </div>
       <figure class="proj-hero__graphic">
@@ -82,17 +79,9 @@
 
     <!-- 2. WHY IT MATTERS -->
     <section class="proj-section">
-      <h2>Why it matters</h2>
-      <p>
-        Edge AI hits an energy wall: a wearable, in-sensor classifier cannot carry a datacenter power budget,
-        and silicon synaptic elements still train slowly (<span class="kw">2&ndash;16 min</span>), forget within
-        hours, and are rigid &mdash; a poor match for smart skin or roll-to-roll integration.
-      </p>
-      <p>
-        The brain still beats neuromorphic silicon by orders of magnitude in energy and area, in large part
-        because it <em>learns by association</em> across multi-modal stimuli. This work asks whether a
-        solution-processed nanocomposite can do the same &mdash; built from chemistry, not lithography.
-      </p>
+      <h2>What each study tested</h2>
+      <p>Flexible memory needs to retain two readable states as its substrate bends. In the CNT/PDMS study we varied the curing agent at fixed nanotube loading, then tested switching and bending separately.</p>
+      <p>In the Ag/ZnO study, we asked whether light could trigger a learned response. After training, the crossbar stored the illuminated pattern as differences in conductance across its 25 junctions.</p>
     </section>
 
     <!-- 3. HOW IT WORKS -->
@@ -101,10 +90,9 @@
       <div class="proj-method">
         <ul class="proj-list">
           <li><strong>Two device stacks.</strong> Au / <code>CNT&ndash;PDMS</code> / ITO on PET for low-power flexible switching; Ag / <code>ZnO&ndash;PVP</code> / ITO for photo-active associative learning.</li>
-          <li><strong>Heterostimuli modulation.</strong> Electrical pulses drift Ag<sup>+</sup> filaments; UV light triggers photo-reduction inside ZnO. Pairing the two writes a persistent, non-volatile associated state.</li>
-          <li><strong>Solution processing only.</strong> Tip-sonication, spin coating, thermal evaporation at 10<sup>&minus;5</sup>&ndash;10<sup>&minus;7</sup> Torr. No lithography &mdash; roll-to-roll compatible.</li>
-          <li><strong>Crossbar hardware.</strong> 5&times;5 array integrated into a Keras ANN to evaluate in-sensor computing in a deliberately data-sparse regime.</li>
-          <li><strong>Reliability envelope.</strong> Cyclic I&ndash;V to 10<sup>4</sup>+ pulses, 1&nbsp;ms pulse-measure, 365&nbsp;nm UV, bending from flat to <code>R&nbsp;=&nbsp;5&nbsp;mm</code> with no on/off-current collapse.</li>
+          <li><strong>Flexible devices.</strong> I spin-coated and vacuum-cured three formulations, then deposited gold electrodes by thermal evaporation. I measured the current in both states from flat to a 5 mm bend radius and after release.</li>
+          <li><strong>Ag/ZnO devices.</strong> I measured the response to UV before and after pairing it with voltage pulses. The team attributed the persistent response to light-assisted formation of conductive silver paths.</li>
+          <li><strong>Crossbar readout.</strong> The team fed the electrical outputs of the 5×5 array into a neural network for digit classification.</li>
         </ul>
         <div class="proj-method__figs">
           <figure class="proj-figure">
@@ -126,12 +114,12 @@
         <article class="proj-stat">
           <strong>0.14<small> nW</small></strong>
           <span>Switching power</span>
-          <em>Record-low for flexible organic neuromorphic devices.</em>
+          <em>Device C in the flexible CNT/PDMS study.</em>
         </article>
         <article class="proj-stat">
           <strong>92.5<small>%</small></strong>
-          <span>Photonic classification</span>
-          <em>Digits "7" vs "4" on the 5&times;5 crossbar from photonic stimuli alone.</em>
+          <span>Relative classification accuracy</span>
+          <em>Light input to the Ag/ZnO array with neural network readout, relative to the electrical baseline.</em>
         </article>
         <article class="proj-stat">
           <strong>90<small>% vs 76%</small></strong>
@@ -140,7 +128,7 @@
         </article>
         <article class="proj-stat">
           <strong>32.8<small>&times;</small></strong>
-          <span>Power efficiency gain</span>
+          <span>Estimated power efficiency gain</span>
           <em>And 5.64&times; area gain when one ANN layer is replaced by the crossbar.</em>
         </article>
       </div>
@@ -159,15 +147,14 @@
           <figcaption><b>Sample efficiency</b> Across the entire data-sparse range (10&ndash;100 images), the ALM-integrated ANN sits above a conventional ANN baseline &mdash; widest gap at the smallest budgets.</figcaption>
         </figure>
         <figure class="proj-figure proj-figure--wide">
-          <img class="proj-figure__media" src="Projects/Bioinspired Neuromorphic Nanocomposites/figures_advcomp/page08_img01_2008x1506.jpeg" alt="Mechanical bending characterization from flat to R=5mm with on/off current stability across multiple cycles, photograph of the flexible device held between gloved fingers, and scatter plot of switching power vs bend radius placing this work at picowatt levels" />
-          <figcaption><b>Flex</b> Bending from flat to <code>R&nbsp;=&nbsp;5&nbsp;mm</code> leaves on/off currents intact across cycles; the device sits orders of magnitude below prior flexible memristors on the power&ndash;curvature map.</figcaption>
+          <img class="proj-figure__media" src="Projects/Bioinspired Neuromorphic Nanocomposites/figures_advcomp/page08_img01_2008x1506.jpeg" alt="Mechanical bending characterization from flat to R=5mm with current measurements at each radius and after release, photograph of the flexible device held between gloved fingers, and scatter plot of switching power vs bend radius placing this work at picowatt levels" />
+          <figcaption><b>Flex</b> Device C retained distinct ON and OFF currents throughout bending and release. Its resistance ratio stayed within 4.6% of the flat value.</figcaption>
         </figure>
       </div>
 
       <p class="proj-impact">
-        <strong>So what.</strong> In-sensor pattern recognition on wearable, chemical, and optical platforms
-        without datacenter-scale training. The recipe is roll-to-roll compatible, so it transfers to smart skin,
-        edge medical sensors, and robotic perception with minimal process change.
+        <strong>Study limits.</strong> The bend sequence leaves mechanical fatigue untested.
+        The Ag/ZnO classification results describe a combined array and neural network.
       </p>
     </section>
 
@@ -266,7 +253,7 @@
 
     <!-- FOOTER NAV -->
     <nav class="proj-footernav">
-      <a class="proj-footernav__back" href="index.html#projects">
+      <a class="proj-footernav__back" href="index.html#work">
         <i class="fa-solid fa-arrow-left"></i> <span>All projects</span>
       </a>
       <div class="proj-footernav__siblings">

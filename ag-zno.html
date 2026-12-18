@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Ag/ZnO memristors and 5×5 crossbar arrays · Prashant Dhakal</title>
+  <meta name="description" content="Ag/ZnO device testing and associative learning in 5×5 crossbar arrays. Paired UV and voltage pulses wrote a light pattern that could be erased and replaced.">
+  <link rel="stylesheet" href="assets/case.css">
+  <link rel="stylesheet" href="assets/site.css">
+  <script defer src="assets/device-evidence.js"></script>
+</head>
+<body class="case indigo labcase" id="top">
+  <div class="cover">
+    <header><a class="brand" href="index.html"><img src="assets/linkedin_headshot.png" alt="" ><span>Prashant Dhakal, PhD<small>Manufacturing data scientist</small></span></a><nav aria-label="Main"><a href="index.html#work" class="back"><span>←</span> Projects</a><a href="mailto:pdhakal321@gmail.com" class="desk">Contact</a><span class="desk"><a download="Prashant-Dhakal-Resume.pdf" class="resume" href="assets/Prashant-Dhakal-Resume.pdf">Résumé <svg class="ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2v11m-5-5 5 5 5-5M3 15v2h14v-2"/></svg></a></span></nav></header>
+    <main class="feature">
+      <div class="words">
+        <div class="mono">07 &nbsp; / &nbsp; Ag/ZnO memristors</div>
+        <h1>Can a 5×5 crossbar <em>remember a pattern of light?</em></h1>
+        <p>I prepared Ag/ZnO memristors and tested 5×5 crossbar arrays with paired UV and voltage pulses. Our team stored the digit <strong>7</strong>, erased it and wrote a <strong>4</strong> on the same array.</p>
+        <div class="actions">
+          <a class="button" href="#evidence">Explore the tests ↓</a>
+          <a href="https://doi.org/10.1016/j.matt.2024.01.008">Read the paper <svg class="ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 16 16 4M4 4H16V16"/></svg></a>
+        </div>
+      </div>
+      <figure class="photo"><img src="assets/ag-zno-crossbar.svg" alt="Schematic of a 5×5 crossbar with the junctions of a digit 7 highlighted in gold."></figure>
+    </main>
+  </div>
+  <section class="evidence" id="evidence" aria-labelledby="experiment">
+    <div class="inner">
+      <div class="story">
+        <div class="mono">Device fabrication and validation</div>
+        <h2 id="experiment">How stable was the memory?</h2>
+        <p>I spin-coated a film of zinc oxide nanoparticles in PVP onto ITO electrodes, annealed it at 100&nbsp;°C and deposited silver contacts through a shadow mask. I used a Keithley 2400 SMU and 4200 SCS to measure the electrical response.</p>
+        <p>In the device endurance test, switching remained stable for <strong>5,000 cycles</strong>. In a separate retention test, the learned response lasted <strong>over 24 hours</strong> after training.</p>
+        <p>In the 5×5 array, the illuminated junctions retained higher conductance after training. Reading all 25 junctions revealed the pattern stored in the array.</p>
+        <div class="study-links">
+          <a class="textLink" href="Projects/Bioinspired%20Neuromorphic%20Nanocomposites/1-s2.0-S2590238524000080-main.pdf#page=6">Device endurance · p. 1234 <svg class="ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 16 16 4M4 4H16V16"/></svg></a>
+          <a class="textLink" href="Projects/Bioinspired%20Neuromorphic%20Nanocomposites/1-s2.0-S2590238524000080-main.pdf#page=9">Memory retention · p. 1237 <svg class="ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 16 16 4M4 4H16V16"/></svg></a>
+        </div>
+        <p class="publication">Kim et al., <cite>Matter</cite> (2024)</p>
+      </div>
+      <div class="lab">
+        <div class="mono">Associative learning</div>
+        <div class="choice" role="group" aria-label="Associative learning" hidden>
+            <button type="button" aria-controls="device" aria-pressed="true">Single device</button>
+            <button type="button" aria-controls="array" aria-pressed="false">5×5 array</button>
+        </div>
+        <div aria-live="polite">
+            <div class="reading" id="device">
+              <a class="plot" href="Projects/Bioinspired%20Neuromorphic%20Nanocomposites/figures_matter/page08_img01_1320x1273.jpeg" target="_blank" rel="noopener"><img src="Projects/Bioinspired%20Neuromorphic%20Nanocomposites/figures_matter/page08_img01_1320x1273.jpeg" alt="Figure 3. The UV response crosses the current threshold after paired optical and electrical training · Open full size"></a>
+              <h3>Light triggered a response after pairing</h3>
+              <p>Initially, UV alone produced too little current to reach the threshold. I paired one second of UV exposure (365&nbsp;nm peak) with 50 pulses at +2&nbsp;V. After training, UV alone drove the current above threshold.</p>
+              <a class="textLink" href="Projects/Bioinspired%20Neuromorphic%20Nanocomposites/1-s2.0-S2590238524000080-main.pdf#page=8">Pulse sequence · Fig. 3 <svg class="ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 16 16 4M4 4H16V16"/></svg></a>
+            </div>
+            <div class="reading" id="array">
+              <a class="plot" href="Projects/Bioinspired%20Neuromorphic%20Nanocomposites/figures_matter/page10_img01_1569x1269.jpeg" target="_blank" rel="noopener"><img src="Projects/Bioinspired%20Neuromorphic%20Nanocomposites/figures_matter/page10_img01_1569x1269.jpeg" alt="Figure 4. Patterned light and voltage pulses train the crossbar, whose output feeds a neural network · Open full size"></a>
+              <h3>Write, read, erase and retrain</h3>
+              <p>I projected a 7 through a mask while pulsing the array, then read each junction at +0.5&nbsp;V. The conductance map reproduced the pattern. After a −5&nbsp;V reset, the array learned a 4.</p>
+              <a class="textLink" href="Projects/Bioinspired%20Neuromorphic%20Nanocomposites/1-s2.0-S2590238524000080-main.pdf#page=11">Array test · p. 1239 <svg class="ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 16 16 4M4 4H16V16"/></svg></a>
+            </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <footer class="pager">
+    <a href="index.html#work">← All projects</a>
+    <a href="supply-chain.html">Next · Supply chain digital twin <svg class="ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 10H18M11 3l7 7-7 7"/></svg></a>
+  </footer>
+</body>
+</html>
