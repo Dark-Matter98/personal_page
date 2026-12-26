@@ -553,7 +553,7 @@ body[data-project="sustainable"]  { --proj-accent: #ef6f6c; --proj-accent-soft: 
   background: var(--panel);
   transition: border-color 160ms ease;
 }
-.proj-resource:hover { border-color: var(--proj-accent-ring); }
+a.proj-resource:hover { border-color: var(--proj-accent-ring); }
 .proj-resource > i:first-child {
   width: 36px; height: 36px;
   display: grid;
