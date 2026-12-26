@@ -1,16 +1,154 @@
-<!DOCTYPE html>
-<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Ceramic heat exchanger · Prashant Dhakal</title><link rel="stylesheet" href="assets/case.css"><link rel="stylesheet" href="assets/site.css"></head>
-<body class="case copper labcase" id="top">
- <div class="cover"><header><a class="brand" href="index.html"><img src="assets/linkedin_headshot.png" alt="" ><span>Prashant Dhakal, PhD<small>Manufacturing data scientist</small></span></a><nav aria-label="Main"><a href="index.html#work" class="back" aria-label="Back to projects"><span>←</span> Projects</a><a href="mailto:pdhakal321@gmail.com" class="desk">Contact</a><span class="career-docs"><a class="resume" href="assets/Prashant-Dhakal-Resume.pdf" target="_blank" rel="noopener" aria-label="Résumé (PDF, opens in a new tab)">Résumé <svg class="ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 16 16 4M4 4H16V16"/></svg></a><a class="resume" href="Prashant_Dhakal_Academic_CV.pdf" target="_blank" rel="noopener" aria-label="Academic CV (PDF, opens in a new tab)">CV <svg class="ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 16 16 4M4 4H16V16"/></svg></a></span></nav></header><main class="feature">
- <div class="words"><div class="mono">05 &nbsp; / &nbsp; Ceramic heat exchanger</div>
- <h1>Can a 3D-printed ceramic part<br> <em>transfer heat between two streams?</em></h1><p>I helped fabricate a ceramic gyroid with two interlocking flow paths. In a laboratory test, the hot stream cooled by <strong>6.5 °C</strong> as it passed through the part.</p>
- <div class="actions"><a class="button" href="#evidence">Inspect the evidence ↓</a><a href="https://doi.org/10.1016/j.jclepro.2024.142122">Read the paper <svg class="ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 16 16 4M4 4H16V16"/></svg></a></div></div>
- <figure class="photo"><img src="assets/specimen.jpg" alt="Printed ceramic gyroid beside a ruler" ></figure></main></div><section class="evidence" id="evidence">
- <div class="inner"><div class="story"><div class="mono">Additive manufacturing</div><h2>Where did the heat go?</h2><p>Our team measured the temperatures at the inlet and outlet of each stream. The cold stream warmed by 4.6 °C. These measurements show heat transfer in one specimen at equilibrium. Pressure and durability still need separate tests.</p><a class="textLink" href="https://dark-matter98.github.io/personal_page/cases/ceramic-gyroids.html#view-1">Open the full experiment <svg class="ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 16 16 4M4 4H16V16"/></svg></a></div>
- <div class="lab"><div class="mono">Laboratory evidence</div><div class="choice" role="group" aria-label="Laboratory evidence"><button aria-pressed="true">Thermal image</button><button aria-pressed="false">Temperatures</button><button aria-pressed="false">Ceramic walls</button></div>
- <div aria-live="polite"><div class="reading" ><a class="plot" href="assets/gyroid-thermal.webp" target="_blank" rel="noopener"><img src="assets/gyroid-thermal.webp" alt="Thermal image · Open figure at full size" ></a><h3>Two flow paths</h3><p>The thermal image shows how the hot and cold streams move between the four ports.</p></div><div class="reading" hidden><a class="plot" href="assets/gyroid-ports.webp" target="_blank" rel="noopener"><img src="assets/gyroid-ports.webp" alt="Temperatures · Open figure at full size" ></a><h3>At equilibrium</h3><p>We compared inlet and outlet temperatures for each stream over the same time interval.</p></div><div class="reading" hidden><a class="plot" href="assets/gyroid-wall.webp" target="_blank" rel="noopener"><img src="assets/gyroid-wall.webp" alt="Ceramic walls · Open figure at full size" ></a><h3>Inside the specimen</h3><p>The optical images show the channels and ceramic walls after conversion.</p></div></div>
- </div></div></section><footer class="pager"><a href="index.html#work">← All projects</a><a href="flexible-devices.html">Next · Flexible CNT/PDMS memristors <svg class="ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 10H18M11 3l7 7-7 7"/></svg></a></footer><script>const opts=document.querySelectorAll('.choice button');
-opts.forEach((btn,index)=>btn.onclick=()=>{
- opts.forEach((node,i)=>node.setAttribute('aria-pressed',i===index))
- document.querySelectorAll('.reading').forEach((node,i)=>node.hidden=index!==i)
-})</script></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="I helped fabricate a ceramic gyroid with two interlocking flow paths. In a laboratory test, the hot stream cooled by 6.5 °C as it passed through the part.">
+  <title>Ceramic heat exchanger | Prashant Dhakal</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="stylesheet" href="assets/portfolio.css">
+  <script defer src="site.js"></script>
+</head>
+<body id="home">
+  <a class="skip" href="#main">Skip to content</a>
+  <header>
+    <div class="dropdown roles" hidden>
+    <button type="button" class="role-button" aria-controls="role-options" aria-expanded="false">
+      <svg class="lenses" viewBox="0 0 40 28" width="36" height="26" aria-hidden="true" stroke-width="1.9">
+        <circle cx="14" cy="14" r="11.5"/><circle cx="26" cy="14" r="11.5"/>
+      </svg>
+      <span>View by role</span><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="m3 4.5 3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+    <div class="role-options" id="role-options" hidden>
+      <a data-role="all" data-first="" href="index.html#work">
+        <strong>All projects</strong><small>Browse all eight projects.</small>
+      </a>
+<a data-role="engineering" data-first="factoryflow hall-planning supply-chain inspection" href="index.html?focus=engineering#work">
+        <strong>Industrial engineering</strong><small>Production, layout and logistics first.</small>
+      </a>
+<a data-role="data" data-first="print-density bayesian-twin inspection supply-chain" href="index.html?focus=data#work">
+        <strong>Data science</strong><small>Prediction, modeling and forecasting first.</small>
+      </a>
+    </div>
+  </div>
+    <a class="blog-link" href="index.html#blog">Blog</a>
+    <button class="menu" aria-label="Open menu" aria-controls="navigation" aria-expanded="false">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h16"/></svg>
+    </button>
+    <nav class="nav" id="navigation" aria-label="Main">
+      <a class="nav-link" href="index.html#home">Home</a>
+      <div class="dropdown">
+    <button class="nav-link" aria-expanded="false" aria-controls="projects-menu">Projects<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="m3 4.5 3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <div class="submenu" id="projects-menu" hidden>
+      <a href="index.html#work">All projects</a>
+<a href="supply-chain.html">Supply chain digital twin</a>
+<a href="factoryflow.html">FactoryFlow</a>
+<a href="hall-planning.html">Factory layout planning</a>
+<a href="inspection.html">Inspection capacity</a>
+    </div>
+  </div>
+      <div class="dropdown">
+    <button class="nav-link" aria-expanded="false" aria-controls="research-menu">Research<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="m3 4.5 3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <div class="submenu" id="research-menu" hidden>
+      <a href="index.html#publications">Selected publications</a>
+<a href="print-density.html">Metal print density</a>
+<a href="bayesian-twin.html">Bayesian digital twin</a>
+<a href="ceramic-gyroids.html">Ceramic heat exchanger</a>
+<a href="flexible-devices.html">Flexible memory devices</a>
+<a href="https://scholar.google.com/citations?user=SEhDRjNTLyMC&amp;hl=en">Google Scholar</a>
+    </div>
+  </div>
+      <a class="nav-link" href="index.html#cases" aria-current="page">Case Studies</a>
+      <a class="blog-link" href="index.html#blog">Blog</a>
+      <a class="nav-link" href="index.html#about">About</a>
+      <a class="nav-link" href="#contact">Contact</a>
+      <a class="pill dark" href="assets/Prashant-Dhakal-Resume.pdf" download>My résumé<svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="arrow" aria-hidden="true"><path d="M3 7h8M7.5 3.5 11 7l-3.5 3.5"/></svg></a>
+    </nav>
+  </header>
+  <main id="main">
+  <section class="hero study">
+    <div class="grid-paper" aria-hidden="true"></div><div class="wrap">
+      <p class="tag warm">Additive manufacturing</p>
+      <h1>Can a printed ceramic part exchange heat?</h1>
+      <p class="summary">I helped fabricate a ceramic gyroid with two interlocking flow paths. In a laboratory test, the hot stream cooled by 6.5 °C as it passed through the part.</p>
+      <div class="row"><a class="pill primary" href="#evidence">Compare results<svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="arrow" aria-hidden="true"><path d="M3 7h8M7.5 3.5 11 7l-3.5 3.5"/></svg></a><a class="pill " href="https://doi.org/10.1016/j.jclepro.2024.142122">Read the paper<svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="arrow" aria-hidden="true"><path d="M3 7h8M7.5 3.5 11 7l-3.5 3.5"/></svg></a></div>
+    </div>
+  </section>
+  <section class="wrap analysis section" id="evidence">
+    <p class="tag">Ceramic heat exchanger</p>
+    <h2>Where did the heat go?</h2>
+    <div class="study-grid">
+      <div>
+        <p>Our team measured temperatures at the inlet and outlet of each stream over the same time interval. The cold stream warmed by 4.6 °C as the hot stream cooled.</p><p>The measurements describe one specimen at equilibrium. Pressure and durability still need separate tests.</p>
+        <img class="photo" src="assets/specimen.jpg" alt="Printed ceramic gyroid heat exchanger">
+
+        <aside class="citation"><h3>Journal of Cleaner Production</h3>
+        <p>DOI <a href="https://doi.org/10.1016/j.jclepro.2024.142122">10.1016/j.jclepro.2024.142122</a></p>
+        <a href="https://scholar.google.com/citations?user=SEhDRjNTLyMC&amp;hl=en" class="more">View Google Scholar profile <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="arrow" aria-hidden="true"><path d="M3 7h8M7.5 3.5 11 7l-3.5 3.5"/></svg></a></aside>
+      </div>
+      <div class="experiment">
+        <h3>Laboratory evidence</h3>
+        <div class="switches" role="group" aria-label="Laboratory evidence">
+          <button aria-pressed="true" aria-controls="result-0">Thermal image</button>
+<button aria-pressed="false" aria-controls="result-1">Temperatures</button>
+<button aria-pressed="false" aria-controls="result-2">Ceramic walls</button>
+        </div>
+        <div aria-live="polite" aria-atomic="true">
+        <div class="outcome" id="result-0">
+          <a href="assets/gyroid-thermal.webp" aria-label="Enlarge Thermal image"><img src="assets/gyroid-thermal.webp" alt="Ceramic heat exchanger · Thermal image"></a>
+          <h4>Two flow paths</h4><p>The thermal image shows how the hot and cold streams move between the four ports.</p>
+        </div>
+<div class="outcome" id="result-1" hidden>
+          <a href="assets/gyroid-ports.webp" aria-label="Enlarge Temperatures"><img src="assets/gyroid-ports.webp" alt="Ceramic heat exchanger · Temperatures"></a>
+          <h4>At equilibrium</h4><p>The inlet and outlet measurements show a 6.5 °C drop on the hot side and a 4.6 °C rise on the cold side.</p>
+        </div>
+<div class="outcome" id="result-2" hidden>
+          <a href="assets/gyroid-wall.webp" aria-label="Enlarge Ceramic walls"><img src="assets/gyroid-wall.webp" alt="Ceramic heat exchanger · Ceramic walls"></a>
+          <h4>Inside the specimen</h4><p>The optical images show the channels and ceramic walls after conversion.</p>
+        </div>
+        </div>
+      </div>
+    </div>
+    <nav class="between" aria-label="Browse projects"><a href="index.html#work" class="more">All projects</a><a class="more" href="flexible-devices.html" data-next="all">Next · Flexible memory devices <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="arrow" aria-hidden="true"><path d="M3 7h8M7.5 3.5 11 7l-3.5 3.5"/></svg></a>
+<a class="more" href="flexible-devices.html" data-next="engineering" hidden>Next · Flexible memory devices <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="arrow" aria-hidden="true"><path d="M3 7h8M7.5 3.5 11 7l-3.5 3.5"/></svg></a>
+<a class="more" href="flexible-devices.html" data-next="data" hidden>Next · Flexible memory devices <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="arrow" aria-hidden="true"><path d="M3 7h8M7.5 3.5 11 7l-3.5 3.5"/></svg></a></nav>
+  </section>
+  <section class="wrap contact" id="contact">
+    <div class="cta">
+      <svg aria-hidden="true" width="50" height="90" viewBox="0 0 50 90" fill="none" stroke="#9db1ff" stroke-width="2.5"><path d="m2 2 21 43L2 88M26 2l21 43-21 43"/></svg><h2>Let’s talk about your production line.</h2>
+      <p>Have a manufacturing question or an engineering role in mind? I’d be glad to hear from you.</p>
+      <div class="row"><a class="pill primary" href="mailto:pdhakal321@gmail.com">Email me<svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="arrow" aria-hidden="true"><path d="M3 7h8M7.5 3.5 11 7l-3.5 3.5"/></svg></a><a class="pill " href="https://www.linkedin.com/in/dhakalp/">Connect on LinkedIn<svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="arrow" aria-hidden="true"><path d="M3 7h8M7.5 3.5 11 7l-3.5 3.5"/></svg></a></div><svg aria-hidden="true" width="50" height="90" viewBox="0 0 50 90" fill="none" stroke="#9db1ff" stroke-width="2.5"><path d="m2 2 21 43L2 88M26 2l21 43-21 43"/></svg>
+    </div>
+  </section>
+  </main>
+  <footer>
+    <div class="wrap">
+      <div class="footer-top">
+        <div><h2>Prashant Dhakal, PhD</h2><p>Industrial engineer and data scientist working on simulation, machine learning and manufacturing systems.</p><a class="pill primary" href="mailto:pdhakal321@gmail.com">Get in touch<svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="arrow" aria-hidden="true"><path d="M3 7h8M7.5 3.5 11 7l-3.5 3.5"/></svg></a></div>
+        <div class="direct"><h3>Contact me directly</h3><p>For engineering opportunities, research collaborations or questions about a project, send me an email.</p>
+          <div class="address"><a href="mailto:pdhakal321@gmail.com">pdhakal321@gmail.com</a><button class="pill dark copy" type="button">Copy email</button></div>
+          <small role="status"></small>
+        </div>
+      </div>
+      <div class="footer-mid"><div><h3>Explore my work</h3><p>Browse the code, read the papers or save a copy of my résumé.</p></div>
+        <div class="row"><a class="pill dark" href="https://github.com/Dark-Matter98">GitHub<svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="arrow" aria-hidden="true"><path d="M3 7h8M7.5 3.5 11 7l-3.5 3.5"/></svg></a><a class="pill primary" href="https://scholar.google.com/citations?user=SEhDRjNTLyMC&amp;hl=en">Google Scholar<svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="arrow" aria-hidden="true"><path d="M3 7h8M7.5 3.5 11 7l-3.5 3.5"/></svg></a><a class="pill " href="assets/Prashant-Dhakal-Resume.pdf" download>Résumé<svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="arrow" aria-hidden="true"><path d="M3 7h8M7.5 3.5 11 7l-3.5 3.5"/></svg></a></div>
+      </div>
+      <div class="footer-links"><div><a class="logo" href="index.html#home" aria-label="Prashant Dhakal home"><img src="assets/prashant.svg" alt="Prashant" width="188" height="40"></a><p>Industrial engineering and data science</p><a href="mailto:pdhakal321@gmail.com">pdhakal321@gmail.com</a></div>
+        <nav aria-label="Footer navigation"><p class="tag muted">Navigation</p>
+          <a href="index.html#home">Home</a>
+<a href="index.html#work">Projects</a>
+<a href="index.html#skills">Skills</a>
+<a href="index.html#publications">Research</a>
+<a href="index.html#about">About</a>
+<a href="index.html#cases">Case Studies</a>
+<a href="index.html#blog">Blog</a>
+<a href="index.html#faq">FAQ</a>
+          <a href="#contact">Contact</a>
+        </nav>
+        <nav aria-label="Profiles"><p class="tag muted">Profiles</p><a href="https://www.linkedin.com/in/dhakalp/">LinkedIn</a><a href="https://github.com/Dark-Matter98">GitHub</a><a href="https://scholar.google.com/citations?user=SEhDRjNTLyMC&amp;hl=en">Google Scholar</a></nav>
+      </div>
+      <div class="copyright"><span>© 2026 Prashant Dhakal. All rights reserved.</span><a href="#home">Back to top</a></div>
+    </div>
+  </footer>
+</body>
+</html>

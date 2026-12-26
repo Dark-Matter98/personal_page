@@ -1,0 +1,11 @@
+<svg viewBox="0 0 180 40" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Prashant">
+  <g fill="none" stroke="#0f0f12" stroke-width="3.6">
+    <path d="M2 9v30M29 9v22m0-11c0-6.4 4-9.6 10.3-9.6"/>
+    <circle cx="12" cy="20" r="9.6"/>
+    <g id="a"><circle cx="51.5" cy="20" r="9.6"/><path d="M61 9v22"/></g>
+    <path d="M83.2 14q-2.8-3.8-8-3.8c-4.4 0-7.2 2-7.2 4.7 0 6.9 15.1 3 15.1 10 0 3.2-3.1 4.9-7.7 4.9-3.8 0-6.9-1.4-8.6-4.1"/>
+    <path d="M89.5 1v30m0-11c0-5.3 3.8-9.6 9.3-9.6 5.3 0 8.5 3.7 8.5 9.2V31"/>
+    <use href="#a" x="71"/>
+    <path d="M139.5 9v22m0-11c0-5.3 3.8-9.6 9.3-9.6 5.3 0 8.5 3.7 8.5 9.2V31M169.5 2v21c0 5.6 3.7 7.1 9.6 6.2M162 11h17"/>
+  </g>
+</svg>

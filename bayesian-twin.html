@@ -1,16 +1,152 @@
-<!DOCTYPE html>
-<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Bayesian digital twin · Prashant Dhakal</title><link rel="stylesheet" href="assets/case.css"><link rel="stylesheet" href="assets/site.css"></head>
-<body class="case teal labcase" id="top">
- <div class="cover"><header><a class="brand" href="index.html"><img src="assets/linkedin_headshot.png" alt="" ><span>Prashant Dhakal, PhD<small>Manufacturing data scientist</small></span></a><nav aria-label="Main"><a href="index.html#work" class="back" aria-label="Back to projects"><span>←</span> Projects</a><a href="mailto:pdhakal321@gmail.com" class="desk">Contact</a><span class="career-docs"><a class="resume" href="assets/Prashant-Dhakal-Resume.pdf" target="_blank" rel="noopener" aria-label="Résumé (PDF, opens in a new tab)">Résumé <svg class="ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 16 16 4M4 4H16V16"/></svg></a><a class="resume" href="Prashant_Dhakal_Academic_CV.pdf" target="_blank" rel="noopener" aria-label="Academic CV (PDF, opens in a new tab)">CV <svg class="ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 16 16 4M4 4H16V16"/></svg></a></span></nav></header><main class="feature">
- <div class="words"><div class="mono">04 &nbsp; / &nbsp; Bayesian digital twin</div>
- <h1>Can six readings guide<br> <em>the next experiment?</em></h1><p>I used six readings from a virtual tumor-on-chip experiment to compare schedules under uncertainty. The selected schedules used <strong>31% less total exposure</strong> in the model.</p>
- <div class="actions"><a class="button" href="#evidence">Inspect the evidence ↓</a><a href="https://dark-matter98.github.io/personal_page/cases/bayesian-twin.html#evidence">Explore the study <svg class="ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 16 16 4M4 4H16V16"/></svg></a></div></div>
- <figure class="photo"><img src="assets/modeled-schedules.png" alt="Schedule heatmap for 100 virtual cases" ></figure></main></div><section class="evidence" id="evidence">
- <div class="inner"><div class="story"><div class="mono">Bayesian modeling</div><h2>What did the model give up?</h2><p>I ranked schedules by the average time to a modeled event called immune escape in the least favorable 10% of simulations. The selected schedules reduced exposure, with a small decrease in average time to escape. These results describe a virtual experiment only.</p><a class="textLink" href="https://github.com/Dark-Matter98/glioblastoma-on-chip-digital-twin">View the model code <svg class="ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 16 16 4M4 4H16V16"/></svg></a></div>
- <div class="lab"><div class="mono">Simulation evidence</div><div class="choice" role="group" aria-label="Simulation evidence"><button aria-pressed="true">Schedules</button><button aria-pressed="false">Outcomes</button><button aria-pressed="false">Calibration</button></div>
- <div aria-live="polite"><div class="reading" ><a class="plot" href="assets/modeled-schedules.png" target="_blank" rel="noopener"><img src="assets/modeled-schedules.png" alt="Schedules · Open figure at full size" ></a><h3>100 virtual cases</h3><p>Each row shows one virtual case. The six columns record the weekly inputs chosen by the model.</p></div><div class="reading" hidden><a class="plot" href="assets/modeled-escape.png" target="_blank" rel="noopener"><img src="assets/modeled-escape.png" alt="Outcomes · Open figure at full size" ></a><h3>A half-day difference</h3><p>Mean time to modeled escape was 26.0 days for the selected schedules and 26.5 for the uniform benchmark. Both worst-decile means rounded to 19.0 days.</p></div><div class="reading" hidden><a class="plot" href="assets/parameter-recovery.png" target="_blank" rel="noopener"><img src="assets/parameter-recovery.png" alt="Calibration · Open figure at full size" ></a><h3>Checking the estimates</h3><p>I compared estimated parameters with the known values in virtual cases to see what the model could infer from six observations.</p></div></div>
- </div></div></section><footer class="pager"><a href="index.html#work">← All projects</a><a href="ceramic-gyroids.html">Next · Ceramic heat exchanger <svg class="ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 10H18M11 3l7 7-7 7"/></svg></a></footer><script>const opts=document.querySelectorAll('.choice button');
-opts.forEach((btn,index)=>btn.onclick=()=>{
- opts.forEach((node,i)=>node.setAttribute('aria-pressed',i===index))
- document.querySelectorAll('.reading').forEach((node,i)=>node.hidden=index!==i)
-})</script></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="I used six readings from a virtual tumor-on-chip experiment to compare schedules under uncertainty. The selected schedules used 31% less total exposure in the model.">
+  <title>Bayesian digital twin | Prashant Dhakal</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="stylesheet" href="assets/portfolio.css">
+  <script defer src="site.js"></script>
+</head>
+<body id="home">
+  <a class="skip" href="#main">Skip to content</a>
+  <header>
+    <div class="dropdown roles" hidden>
+    <button type="button" class="role-button" aria-controls="role-options" aria-expanded="false">
+      <svg class="lenses" viewBox="0 0 40 28" width="36" height="26" aria-hidden="true" stroke-width="1.9">
+        <circle cx="14" cy="14" r="11.5"/><circle cx="26" cy="14" r="11.5"/>
+      </svg>
+      <span>View by role</span><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="m3 4.5 3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+    <div class="role-options" id="role-options" hidden>
+      <a data-role="all" data-first="" href="index.html#work">
+        <strong>All projects</strong><small>Browse all eight projects.</small>
+      </a>
+<a data-role="engineering" data-first="factoryflow hall-planning supply-chain inspection" href="index.html?focus=engineering#work">
+        <strong>Industrial engineering</strong><small>Production, layout and logistics first.</small>
+      </a>
+<a data-role="data" data-first="print-density bayesian-twin inspection supply-chain" href="index.html?focus=data#work">
+        <strong>Data science</strong><small>Prediction, modeling and forecasting first.</small>
+      </a>
+    </div>
+  </div>
+    <a class="blog-link" href="index.html#blog">Blog</a>
+    <button class="menu" aria-label="Open menu" aria-controls="navigation" aria-expanded="false">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h16"/></svg>
+    </button>
+    <nav class="nav" id="navigation" aria-label="Main">
+      <a class="nav-link" href="index.html#home">Home</a>
+      <div class="dropdown">
+    <button class="nav-link" aria-expanded="false" aria-controls="projects-menu">Projects<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="m3 4.5 3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <div class="submenu" id="projects-menu" hidden>
+      <a href="index.html#work">All projects</a>
+<a href="supply-chain.html">Supply chain digital twin</a>
+<a href="factoryflow.html">FactoryFlow</a>
+<a href="hall-planning.html">Factory layout planning</a>
+<a href="inspection.html">Inspection capacity</a>
+    </div>
+  </div>
+      <div class="dropdown">
+    <button class="nav-link" aria-expanded="false" aria-controls="research-menu">Research<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="m3 4.5 3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <div class="submenu" id="research-menu" hidden>
+      <a href="index.html#publications">Selected publications</a>
+<a href="print-density.html">Metal print density</a>
+<a href="bayesian-twin.html">Bayesian digital twin</a>
+<a href="ceramic-gyroids.html">Ceramic heat exchanger</a>
+<a href="flexible-devices.html">Flexible memory devices</a>
+<a href="https://scholar.google.com/citations?user=SEhDRjNTLyMC&amp;hl=en">Google Scholar</a>
+    </div>
+  </div>
+      <a class="nav-link" href="index.html#cases" aria-current="page">Case Studies</a>
+      <a class="blog-link" href="index.html#blog">Blog</a>
+      <a class="nav-link" href="index.html#about">About</a>
+      <a class="nav-link" href="#contact">Contact</a>
+      <a class="pill dark" href="assets/Prashant-Dhakal-Resume.pdf" download>My résumé<svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="arrow" aria-hidden="true"><path d="M3 7h8M7.5 3.5 11 7l-3.5 3.5"/></svg></a>
+    </nav>
+  </header>
+  <main id="main">
+  <section class="hero study">
+    <div class="grid-paper" aria-hidden="true"></div><div class="wrap">
+      <p class="tag warm">Bayesian modeling</p>
+      <h1>Can six readings guide the next experiment?</h1>
+      <p class="summary">I used six readings from a virtual tumor-on-chip experiment to compare schedules under uncertainty. The selected schedules used 31% less total exposure in the model.</p>
+      <div class="row"><a class="pill primary" href="#evidence">Compare results<svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="arrow" aria-hidden="true"><path d="M3 7h8M7.5 3.5 11 7l-3.5 3.5"/></svg></a><a class="pill " href="https://github.com/Dark-Matter98/glioblastoma-on-chip-digital-twin">View model code<svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="arrow" aria-hidden="true"><path d="M3 7h8M7.5 3.5 11 7l-3.5 3.5"/></svg></a></div>
+    </div>
+  </section>
+  <section class="wrap analysis section" id="evidence">
+    <p class="tag">Bayesian digital twin</p>
+    <h2>What did the model give up?</h2>
+    <div class="study-grid">
+      <div>
+        <p>I ranked schedules by time to a modeled event called immune escape, averaging over the least favorable 10% of simulations. Lower exposure came with a small decrease in average time to escape across all cases.</p><p>This is a comparison of simulated experiments only. It provides no clinical recommendation.</p>
+
+
+
+      </div>
+      <div class="experiment">
+        <h3>Simulation evidence</h3>
+        <div class="switches" role="group" aria-label="Simulation evidence">
+          <button aria-pressed="true" aria-controls="result-0">Schedules</button>
+<button aria-pressed="false" aria-controls="result-1">Outcomes</button>
+<button aria-pressed="false" aria-controls="result-2">Calibration</button>
+        </div>
+        <div aria-live="polite" aria-atomic="true">
+        <div class="outcome" id="result-0">
+          <a href="assets/modeled-schedules.png" aria-label="Enlarge Schedules"><img src="assets/modeled-schedules.png" alt="Bayesian digital twin · Schedules"></a>
+          <h4>100 virtual cases</h4><p>Each row shows a simulated case. The six columns show the weekly inputs selected by the model.</p>
+        </div>
+<div class="outcome" id="result-1" hidden>
+          <a href="assets/modeled-escape.png" aria-label="Enlarge Outcomes"><img src="assets/modeled-escape.png" alt="Bayesian digital twin · Outcomes"></a>
+          <h4>Half a day apart</h4><p>Mean time to modeled escape was 26.0 days for the selected schedules and 26.5 for the uniform benchmark. Both worst-decile means rounded to 19.0 days.</p>
+        </div>
+<div class="outcome" id="result-2" hidden>
+          <a href="assets/parameter-recovery.png" aria-label="Enlarge Calibration"><img src="assets/parameter-recovery.png" alt="Bayesian digital twin · Calibration"></a>
+          <h4>Checking the estimates</h4><p>I compared the estimated parameters with known values in virtual cases to see what the model could infer from six observations.</p>
+        </div>
+        </div>
+      </div>
+    </div>
+    <nav class="between" aria-label="Browse projects"><a href="index.html#work" class="more">All projects</a><a class="more" href="ceramic-gyroids.html" data-next="all">Next · Ceramic heat exchanger <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="arrow" aria-hidden="true"><path d="M3 7h8M7.5 3.5 11 7l-3.5 3.5"/></svg></a>
+<a class="more" href="ceramic-gyroids.html" data-next="engineering" hidden>Next · Ceramic heat exchanger <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="arrow" aria-hidden="true"><path d="M3 7h8M7.5 3.5 11 7l-3.5 3.5"/></svg></a>
+<a class="more" href="inspection.html" data-next="data" hidden>Next · Inspection capacity <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="arrow" aria-hidden="true"><path d="M3 7h8M7.5 3.5 11 7l-3.5 3.5"/></svg></a></nav>
+  </section>
+  <section class="wrap contact" id="contact">
+    <div class="cta">
+      <svg aria-hidden="true" width="50" height="90" viewBox="0 0 50 90" fill="none" stroke="#9db1ff" stroke-width="2.5"><path d="m2 2 21 43L2 88M26 2l21 43-21 43"/></svg><h2>Let’s talk about your production line.</h2>
+      <p>Have a manufacturing question or an engineering role in mind? I’d be glad to hear from you.</p>
+      <div class="row"><a class="pill primary" href="mailto:pdhakal321@gmail.com">Email me<svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="arrow" aria-hidden="true"><path d="M3 7h8M7.5 3.5 11 7l-3.5 3.5"/></svg></a><a class="pill " href="https://www.linkedin.com/in/dhakalp/">Connect on LinkedIn<svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="arrow" aria-hidden="true"><path d="M3 7h8M7.5 3.5 11 7l-3.5 3.5"/></svg></a></div><svg aria-hidden="true" width="50" height="90" viewBox="0 0 50 90" fill="none" stroke="#9db1ff" stroke-width="2.5"><path d="m2 2 21 43L2 88M26 2l21 43-21 43"/></svg>
+    </div>
+  </section>
+  </main>
+  <footer>
+    <div class="wrap">
+      <div class="footer-top">
+        <div><h2>Prashant Dhakal, PhD</h2><p>Industrial engineer and data scientist working on simulation, machine learning and manufacturing systems.</p><a class="pill primary" href="mailto:pdhakal321@gmail.com">Get in touch<svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="arrow" aria-hidden="true"><path d="M3 7h8M7.5 3.5 11 7l-3.5 3.5"/></svg></a></div>
+        <div class="direct"><h3>Contact me directly</h3><p>For engineering opportunities, research collaborations or questions about a project, send me an email.</p>
+          <div class="address"><a href="mailto:pdhakal321@gmail.com">pdhakal321@gmail.com</a><button class="pill dark copy" type="button">Copy email</button></div>
+          <small role="status"></small>
+        </div>
+      </div>
+      <div class="footer-mid"><div><h3>Explore my work</h3><p>Browse the code, read the papers or save a copy of my résumé.</p></div>
+        <div class="row"><a class="pill dark" href="https://github.com/Dark-Matter98">GitHub<svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="arrow" aria-hidden="true"><path d="M3 7h8M7.5 3.5 11 7l-3.5 3.5"/></svg></a><a class="pill primary" href="https://scholar.google.com/citations?user=SEhDRjNTLyMC&amp;hl=en">Google Scholar<svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="arrow" aria-hidden="true"><path d="M3 7h8M7.5 3.5 11 7l-3.5 3.5"/></svg></a><a class="pill " href="assets/Prashant-Dhakal-Resume.pdf" download>Résumé<svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="arrow" aria-hidden="true"><path d="M3 7h8M7.5 3.5 11 7l-3.5 3.5"/></svg></a></div>
+      </div>
+      <div class="footer-links"><div><a class="logo" href="index.html#home" aria-label="Prashant Dhakal home"><img src="assets/prashant.svg" alt="Prashant" width="188" height="40"></a><p>Industrial engineering and data science</p><a href="mailto:pdhakal321@gmail.com">pdhakal321@gmail.com</a></div>
+        <nav aria-label="Footer navigation"><p class="tag muted">Navigation</p>
+          <a href="index.html#home">Home</a>
+<a href="index.html#work">Projects</a>
+<a href="index.html#skills">Skills</a>
+<a href="index.html#publications">Research</a>
+<a href="index.html#about">About</a>
+<a href="index.html#cases">Case Studies</a>
+<a href="index.html#blog">Blog</a>
+<a href="index.html#faq">FAQ</a>
+          <a href="#contact">Contact</a>
+        </nav>
+        <nav aria-label="Profiles"><p class="tag muted">Profiles</p><a href="https://www.linkedin.com/in/dhakalp/">LinkedIn</a><a href="https://github.com/Dark-Matter98">GitHub</a><a href="https://scholar.google.com/citations?user=SEhDRjNTLyMC&amp;hl=en">Google Scholar</a></nav>
+      </div>
+      <div class="copyright"><span>© 2026 Prashant Dhakal. All rights reserved.</span><a href="#home">Back to top</a></div>
+    </div>
+  </footer>
+</body>
+</html>

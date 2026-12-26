@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="I used a model of an eight-machine hall to find two adjacent bays for a 12 × 8 m line. The design with two crossings cost $64,000 and kept every machine accessible when either crossing closed.">
+  <title>Factory layout planning | Prashant Dhakal</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="stylesheet" href="assets/portfolio.css">
+  <script defer src="site.js"></script>
+</head>
+<body id="home">
+  <a class="skip" href="#main">Skip to content</a>
+  <header>
+    <div class="dropdown roles" hidden>
+    <button type="button" class="role-button" aria-controls="role-options" aria-expanded="false">
+      <svg class="lenses" viewBox="0 0 40 28" width="36" height="26" aria-hidden="true" stroke-width="1.9">
+        <circle cx="14" cy="14" r="11.5"/><circle cx="26" cy="14" r="11.5"/>
+      </svg>
+      <span>View by role</span><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="m3 4.5 3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+    <div class="role-options" id="role-options" hidden>
+      <a data-role="all" data-first="" href="index.html#work">
+        <strong>All projects</strong><small>Browse all eight projects.</small>
+      </a>
+<a data-role="engineering" data-first="factoryflow hall-planning supply-chain inspection" href="index.html?focus=engineering#work">
+        <strong>Industrial engineering</strong><small>Production, layout and logistics first.</small>
+      </a>
+<a data-role="data" data-first="print-density bayesian-twin inspection supply-chain" href="index.html?focus=data#work">
+        <strong>Data science</strong><small>Prediction, modeling and forecasting first.</small>
+      </a>
+    </div>
+  </div>
+    <a class="blog-link" href="index.html#blog">Blog</a>
+    <button class="menu" aria-label="Open menu" aria-controls="navigation" aria-expanded="false">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h16"/></svg>
+    </button>
+    <nav class="nav" id="navigation" aria-label="Main">
+      <a class="nav-link" href="index.html#home">Home</a>
+      <div class="dropdown">
+    <button class="nav-link" aria-expanded="false" aria-controls="projects-menu">Projects<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="m3 4.5 3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <div class="submenu" id="projects-menu" hidden>
+      <a href="index.html#work">All projects</a>
+<a href="supply-chain.html">Supply chain digital twin</a>
+<a href="factoryflow.html">FactoryFlow</a>
+<a href="hall-planning.html">Factory layout planning</a>
+<a href="inspection.html">Inspection capacity</a>
+    </div>
+  </div>
+      <div class="dropdown">
+    <button class="nav-link" aria-expanded="false" aria-controls="research-menu">Research<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="m3 4.5 3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <div class="submenu" id="research-menu" hidden>
+      <a href="index.html#publications">Selected publications</a>
+<a href="print-density.html">Metal print density</a>
+<a href="bayesian-twin.html">Bayesian digital twin</a>
+<a href="ceramic-gyroids.html">Ceramic heat exchanger</a>
+<a href="flexible-devices.html">Flexible memory devices</a>
+<a href="https://scholar.google.com/citations?user=SEhDRjNTLyMC&amp;hl=en">Google Scholar</a>
+    </div>
+  </div>
+      <a class="nav-link" href="index.html#cases" aria-current="page">Case Studies</a>
+      <a class="blog-link" href="index.html#blog">Blog</a>
+      <a class="nav-link" href="index.html#about">About</a>
+      <a class="nav-link" href="#contact">Contact</a>
+      <a class="pill dark" href="assets/Prashant-Dhakal-Resume.pdf" download>My résumé<svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="arrow" aria-hidden="true"><path d="M3 7h8M7.5 3.5 11 7l-3.5 3.5"/></svg></a>
+    </nav>
+  </header>
+  <main id="main">
+  <section class="hero study">
+    <div class="grid-paper" aria-hidden="true"></div><div class="wrap">
+      <p class="tag warm">Facility layout</p>
+      <h1>Where could a new line fit in an existing hall?</h1>
+      <p class="summary">I used a model of an eight-machine hall to find two adjacent bays for a 12 × 8 m line. The design with two crossings cost $64,000 and kept every machine accessible when either crossing closed.</p>
+      <div class="row"><a class="pill primary" href="#evidence">Compare results<svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="arrow" aria-hidden="true"><path d="M3 7h8M7.5 3.5 11 7l-3.5 3.5"/></svg></a><a class="pill " href="assets/factoryflow-hall-planning.zip" download>Download drawings and data<svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="arrow" aria-hidden="true"><path d="M3 7h8M7.5 3.5 11 7l-3.5 3.5"/></svg></a></div>
+    </div>
+  </section>
+  <section class="wrap analysis section" id="evidence">
+    <p class="tag">Factory layout planning</p>
+    <h2>What does the second crossing buy?</h2>
+    <div class="study-grid">
+      <div>
+        <p>I compared layouts for a synthetic actuator machining hall under a $65,000 budget. Each option frees 96 m². I checked machine coverage during moves and replayed five order streams with the same releases and operation times for each layout.</p><p>These are simulated layouts. Production during the move, equipment qualification and commissioning still need a plant review.</p>
+
+
+
+      </div>
+      <div class="experiment">
+        <h3>Layout priority</h3>
+        <div class="switches" role="group" aria-label="Layout priority">
+          <button aria-pressed="true" aria-controls="result-0">Access</button>
+<button aria-pressed="false" aria-controls="result-1">Travel</button>
+<button aria-pressed="false" aria-controls="result-2">Cost</button>
+        </div>
+        <div aria-live="polite" aria-atomic="true">
+        <div class="outcome" id="result-0">
+          <strong>$64,000</strong>
+          <h4>Two crossings · Bays S1 and S2</h4><p>The forklift traveled 2,328 m loaded per order group. All eight machines remained reachable with either crossing closed.</p>
+        </div>
+<div class="outcome" id="result-1" hidden>
+          <strong>$58,000</strong>
+          <h4>One crossing · Bays N5 and N6</h4><p>Loaded travel fell to 1,832 m, saving 496 m per order group. Closing the only crossing cut access to part of the hall.</p>
+        </div>
+<div class="outcome" id="result-2" hidden>
+          <strong>$8,000</strong>
+          <h4>Lowest cost · Bays S5 and S6</h4><p>The least expensive option required 5,128 m of loaded travel. It also lost access when the crossing closed.</p>
+        </div>
+        </div>
+      </div>
+    </div>
+    <nav class="between" aria-label="Browse projects"><a href="index.html#work" class="more">All projects</a><a class="more" href="inspection.html" data-next="all">Next · Inspection capacity <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="arrow" aria-hidden="true"><path d="M3 7h8M7.5 3.5 11 7l-3.5 3.5"/></svg></a>
+<a class="more" href="supply-chain.html" data-next="engineering" hidden>Next · Supply chain digital twin <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="arrow" aria-hidden="true"><path d="M3 7h8M7.5 3.5 11 7l-3.5 3.5"/></svg></a>
+<a class="more" href="print-density.html" data-next="data" hidden>Next · Metal print density <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="arrow" aria-hidden="true"><path d="M3 7h8M7.5 3.5 11 7l-3.5 3.5"/></svg></a></nav>
+  </section>
+  <section class="wrap contact" id="contact">
+    <div class="cta">
+      <svg aria-hidden="true" width="50" height="90" viewBox="0 0 50 90" fill="none" stroke="#9db1ff" stroke-width="2.5"><path d="m2 2 21 43L2 88M26 2l21 43-21 43"/></svg><h2>Let’s talk about your production line.</h2>
+      <p>Have a manufacturing question or an engineering role in mind? I’d be glad to hear from you.</p>
+      <div class="row"><a class="pill primary" href="mailto:pdhakal321@gmail.com">Email me<svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="arrow" aria-hidden="true"><path d="M3 7h8M7.5 3.5 11 7l-3.5 3.5"/></svg></a><a class="pill " href="https://www.linkedin.com/in/dhakalp/">Connect on LinkedIn<svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="arrow" aria-hidden="true"><path d="M3 7h8M7.5 3.5 11 7l-3.5 3.5"/></svg></a></div><svg aria-hidden="true" width="50" height="90" viewBox="0 0 50 90" fill="none" stroke="#9db1ff" stroke-width="2.5"><path d="m2 2 21 43L2 88M26 2l21 43-21 43"/></svg>
+    </div>
+  </section>
+  </main>
+  <footer>
+    <div class="wrap">
+      <div class="footer-top">
+        <div><h2>Prashant Dhakal, PhD</h2><p>Industrial engineer and data scientist working on simulation, machine learning and manufacturing systems.</p><a class="pill primary" href="mailto:pdhakal321@gmail.com">Get in touch<svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="arrow" aria-hidden="true"><path d="M3 7h8M7.5 3.5 11 7l-3.5 3.5"/></svg></a></div>
+        <div class="direct"><h3>Contact me directly</h3><p>For engineering opportunities, research collaborations or questions about a project, send me an email.</p>
+          <div class="address"><a href="mailto:pdhakal321@gmail.com">pdhakal321@gmail.com</a><button class="pill dark copy" type="button">Copy email</button></div>
+          <small role="status"></small>
+        </div>
+      </div>
+      <div class="footer-mid"><div><h3>Explore my work</h3><p>Browse the code, read the papers or save a copy of my résumé.</p></div>
+        <div class="row"><a class="pill dark" href="https://github.com/Dark-Matter98">GitHub<svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="arrow" aria-hidden="true"><path d="M3 7h8M7.5 3.5 11 7l-3.5 3.5"/></svg></a><a class="pill primary" href="https://scholar.google.com/citations?user=SEhDRjNTLyMC&amp;hl=en">Google Scholar<svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="arrow" aria-hidden="true"><path d="M3 7h8M7.5 3.5 11 7l-3.5 3.5"/></svg></a><a class="pill " href="assets/Prashant-Dhakal-Resume.pdf" download>Résumé<svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="arrow" aria-hidden="true"><path d="M3 7h8M7.5 3.5 11 7l-3.5 3.5"/></svg></a></div>
+      </div>
+      <div class="footer-links"><div><a class="logo" href="index.html#home" aria-label="Prashant Dhakal home"><img src="assets/prashant.svg" alt="Prashant" width="188" height="40"></a><p>Industrial engineering and data science</p><a href="mailto:pdhakal321@gmail.com">pdhakal321@gmail.com</a></div>
+        <nav aria-label="Footer navigation"><p class="tag muted">Navigation</p>
+          <a href="index.html#home">Home</a>
+<a href="index.html#work">Projects</a>
+<a href="index.html#skills">Skills</a>
+<a href="index.html#publications">Research</a>
+<a href="index.html#about">About</a>
+<a href="index.html#cases">Case Studies</a>
+<a href="index.html#blog">Blog</a>
+<a href="index.html#faq">FAQ</a>
+          <a href="#contact">Contact</a>
+        </nav>
+        <nav aria-label="Profiles"><p class="tag muted">Profiles</p><a href="https://www.linkedin.com/in/dhakalp/">LinkedIn</a><a href="https://github.com/Dark-Matter98">GitHub</a><a href="https://scholar.google.com/citations?user=SEhDRjNTLyMC&amp;hl=en">Google Scholar</a></nav>
+      </div>
+      <div class="copyright"><span>© 2026 Prashant Dhakal. All rights reserved.</span><a href="#home">Back to top</a></div>
+    </div>
+  </footer>
+</body>
+</html>

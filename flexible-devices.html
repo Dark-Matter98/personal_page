@@ -1,92 +1,154 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Flexible CNT/PDMS memristors · Prashant Dhakal</title>
-  <meta name="description" content="Fabrication and testing of flexible CNT/PDMS memristors. Lower crosslink density reduced mean turn-on voltage by 86%. Separate tests measured electrical endurance and bend response.">
-  <link rel="stylesheet" href="assets/case.css">
-  <link rel="stylesheet" href="assets/site.css">
-  <script defer src="assets/device-evidence.js"></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="I helped prepare flexible memory devices and measure their electrical response. Device C kept distinct on and off currents down to a 5 mm bend radius.">
+  <title>Flexible memory devices | Prashant Dhakal</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="stylesheet" href="assets/portfolio.css">
+  <script defer src="site.js"></script>
 </head>
-<body class="case berry labcase" id="top">
-  <div class="cover">
-    <header><a class="brand" href="index.html"><img src="assets/linkedin_headshot.png" alt="" ><span>Prashant Dhakal, PhD<small>Manufacturing data scientist</small></span></a><nav aria-label="Main"><a href="index.html#work" class="back" aria-label="Back to projects"><span>←</span> Projects</a><a href="mailto:pdhakal321@gmail.com" class="desk">Contact</a><span class="career-docs"><a class="resume" href="assets/Prashant-Dhakal-Resume.pdf" target="_blank" rel="noopener" aria-label="Résumé (PDF, opens in a new tab)">Résumé <svg class="ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 16 16 4M4 4H16V16"/></svg></a><a class="resume" href="Prashant_Dhakal_Academic_CV.pdf" target="_blank" rel="noopener" aria-label="Academic CV (PDF, opens in a new tab)">CV <svg class="ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 16 16 4M4 4H16V16"/></svg></a></span></nav></header>
-    <main class="feature">
-      <div class="words">
-        <div class="mono">06 &nbsp; / &nbsp; Flexible CNT/PDMS memristors</div>
-        <h1>Can we lower turn-on voltage and <em>still read a bent device?</em></h1>
-        <p>I spin-coated and vacuum-cured three PDMS formulations at fixed carbon nanotube loading. Our team found that lowering crosslink density cut mean turn-on voltage by <strong>86%, from 4.4 to 0.6&nbsp;V</strong>.</p>
-        <div class="actions">
-          <a class="button" href="#evidence">Compare the tests ↓</a>
-          <a href="https://doi.org/10.1007/s42114-022-00599-9">Read the paper <svg class="ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 16 16 4M4 4H16V16"/></svg></a>
-        </div>
-      </div>
-      <figure class="photo"><img src="assets/bending-specimen.webp" alt="Flexible CNT/PDMS specimen bent between gloved fingers, from Figure 7e."></figure>
-    </main>
+<body id="home">
+  <a class="skip" href="#main">Skip to content</a>
+  <header>
+    <div class="dropdown roles" hidden>
+    <button type="button" class="role-button" aria-controls="role-options" aria-expanded="false">
+      <svg class="lenses" viewBox="0 0 40 28" width="36" height="26" aria-hidden="true" stroke-width="1.9">
+        <circle cx="14" cy="14" r="11.5"/><circle cx="26" cy="14" r="11.5"/>
+      </svg>
+      <span>View by role</span><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="m3 4.5 3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+    <div class="role-options" id="role-options" hidden>
+      <a data-role="all" data-first="" href="index.html#work">
+        <strong>All projects</strong><small>Browse all eight projects.</small>
+      </a>
+<a data-role="engineering" data-first="factoryflow hall-planning supply-chain inspection" href="index.html?focus=engineering#work">
+        <strong>Industrial engineering</strong><small>Production, layout and logistics first.</small>
+      </a>
+<a data-role="data" data-first="print-density bayesian-twin inspection supply-chain" href="index.html?focus=data#work">
+        <strong>Data science</strong><small>Prediction, modeling and forecasting first.</small>
+      </a>
+    </div>
   </div>
-  <section class="evidence" id="evidence" aria-labelledby="experiment">
-    <div class="inner">
-      <div class="story">
-        <div class="mono">Fabrication and electrical testing</div>
-        <h2 id="experiment">What changed with the cure?</h2>
-        <p>I varied the ratio of PDMS to curing agent, coated the films on flexible ITO/PET and cured them under vacuum at 80&nbsp;°C for two hours. I loaded the thermal evaporator, pumped it down to about 10⁻⁷&nbsp;Torr, deposited gold electrodes through shadow masks, then vented and cleaned the chamber.</p>
-        <p>I used a Keithley 2400 SMU and 4200A-SCS to measure switching. The devices maintained distinct ON and OFF states through <strong>10,000 write/erase cycles</strong>.</p>
-        <p>In a separate test, bending to a <strong>5&nbsp;mm radius</strong> changed the ON/OFF resistance ratio by <strong>less than 5%</strong> from flat. Device C combined the lowest turn-on voltage with readable states at the tightest bend.</p>
-        <a class="textLink" href="cases/flexible-devices.html#view-2">Compare the bend tests <svg class="ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 16 16 4M4 4H16V16"/></svg></a>
-        <p class="publication">Liu et al., <cite>Advanced Composites and Hybrid Materials</cite> (2023)</p>
+    <a class="blog-link" href="index.html#blog">Blog</a>
+    <button class="menu" aria-label="Open menu" aria-controls="navigation" aria-expanded="false">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h16"/></svg>
+    </button>
+    <nav class="nav" id="navigation" aria-label="Main">
+      <a class="nav-link" href="index.html#home">Home</a>
+      <div class="dropdown">
+    <button class="nav-link" aria-expanded="false" aria-controls="projects-menu">Projects<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="m3 4.5 3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <div class="submenu" id="projects-menu" hidden>
+      <a href="index.html#work">All projects</a>
+<a href="supply-chain.html">Supply chain digital twin</a>
+<a href="factoryflow.html">FactoryFlow</a>
+<a href="hall-planning.html">Factory layout planning</a>
+<a href="inspection.html">Inspection capacity</a>
+    </div>
+  </div>
+      <div class="dropdown">
+    <button class="nav-link" aria-expanded="false" aria-controls="research-menu">Research<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="m3 4.5 3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <div class="submenu" id="research-menu" hidden>
+      <a href="index.html#publications">Selected publications</a>
+<a href="print-density.html">Metal print density</a>
+<a href="bayesian-twin.html">Bayesian digital twin</a>
+<a href="ceramic-gyroids.html">Ceramic heat exchanger</a>
+<a href="flexible-devices.html">Flexible memory devices</a>
+<a href="https://scholar.google.com/citations?user=SEhDRjNTLyMC&amp;hl=en">Google Scholar</a>
+    </div>
+  </div>
+      <a class="nav-link" href="index.html#cases" aria-current="page">Case Studies</a>
+      <a class="blog-link" href="index.html#blog">Blog</a>
+      <a class="nav-link" href="index.html#about">About</a>
+      <a class="nav-link" href="#contact">Contact</a>
+      <a class="pill dark" href="assets/Prashant-Dhakal-Resume.pdf" download>My résumé<svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="arrow" aria-hidden="true"><path d="M3 7h8M7.5 3.5 11 7l-3.5 3.5"/></svg></a>
+    </nav>
+  </header>
+  <main id="main">
+  <section class="hero study">
+    <div class="grid-paper" aria-hidden="true"></div><div class="wrap">
+      <p class="tag warm">Electronic materials</p>
+      <h1>Can a bent memory device still tell on from off?</h1>
+      <p class="summary">I helped prepare flexible memory devices and measure their electrical response. Device C kept distinct on and off currents down to a 5 mm bend radius.</p>
+      <div class="row"><a class="pill primary" href="#evidence">Compare results<svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="arrow" aria-hidden="true"><path d="M3 7h8M7.5 3.5 11 7l-3.5 3.5"/></svg></a><a class="pill " href="https://doi.org/10.1007/s42114-022-00599-9">Read the paper<svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="arrow" aria-hidden="true"><path d="M3 7h8M7.5 3.5 11 7l-3.5 3.5"/></svg></a></div>
+    </div>
+  </section>
+  <section class="wrap analysis section" id="evidence">
+    <p class="tag">Flexible memory devices</p>
+    <h2>Which device held its signal?</h2>
+    <div class="study-grid">
+      <div>
+        <p>We compared three formulations under progressively tighter bends and measured their currents again after release. A smaller radius means a tighter bend.</p><p>One bending sequence captures the immediate response. Estimating service life would require repeated cycles.</p>
+        <img class="photo" src="assets/bending-specimen.webp" alt="Flexible memory specimen during the bend test">
+
+        <aside class="citation"><h3>Advanced Composites and Hybrid Materials</h3>
+        <p>DOI <a href="https://doi.org/10.1007/s42114-022-00599-9">10.1007/s42114-022-00599-9</a></p>
+        <a href="https://scholar.google.com/citations?user=SEhDRjNTLyMC&amp;hl=en" class="more">View Google Scholar profile <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="arrow" aria-hidden="true"><path d="M3 7h8M7.5 3.5 11 7l-3.5 3.5"/></svg></a></aside>
       </div>
-      <div class="lab">
-        <div class="mono">Electrical and mechanical tests</div>
-        <div class="choice" role="group" aria-label="Electrical and mechanical tests" hidden>
-            <button type="button" aria-controls="turn-on" aria-pressed="true">Turn-on</button>
-            <button type="button" aria-controls="cycling" aria-pressed="false">Cycling</button>
-            <button type="button" aria-controls="bends" aria-pressed="false">Bends</button>
-            <button type="button" aria-controls="device-a" aria-pressed="false">Device A</button>
-            <button type="button" aria-controls="device-c" aria-pressed="false">Device C</button>
+      <div class="experiment">
+        <h3>Bend test</h3>
+        <div class="switches" role="group" aria-label="Bend test">
+          <button aria-pressed="true" aria-controls="result-0">Bend sequence</button>
+<button aria-pressed="false" aria-controls="result-1">Device A</button>
+<button aria-pressed="false" aria-controls="result-2">Device C</button>
         </div>
-        <div aria-live="polite">
-            <div class="reading" id="turn-on">
-              <h3>Mean turn-on voltage</h3>
-              <p>With nanotube loading fixed at 0.1&nbsp;wt%, less curing agent lowered the voltage needed to switch ON.</p>
-              <table class="voltage">
-                <thead><tr><th scope="col">Device</th><th scope="col">PDMS to<br>curing agent</th><th scope="col">Mean ± SD</th></tr></thead>
-                <tbody>
-                  <tr><th scope="row">A</th><td>5:1</td><td>4.4 ± 0.3 V</td></tr>
-                  <tr><th scope="row">B</th><td>10:1</td><td>3.2 ± 0.4 V</td></tr>
-                  <tr><th scope="row">C</th><td>20:1</td><td>0.6 ± 0.01 V</td></tr>
-                </tbody>
-              </table>
-              <a class="textLink" href="cases/evidence/bending-paper.pdf#page=5">Voltage sweeps · Fig. 3 <svg class="ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 16 16 4M4 4H16V16"/></svg></a>
-            </div>
-            <div class="reading" id="cycling">
-              <a class="plot" href="Projects/Bioinspired%20Neuromorphic%20Nanocomposites/figures_advcomp/page07_img01_2008x2420.png" target="_blank" rel="noopener"><img src="Projects/Bioinspired%20Neuromorphic%20Nanocomposites/figures_advcomp/page07_img01_2008x2420.png" alt="Figure 5. ON and OFF currents remain separated over 10,000 write/erase cycles for A, B and C · Open full size"></a>
-              <h3>10,000 electrical cycles</h3>
-              <p>I read the current at 0.2 V after writing at +5 V and erasing at −5 V. The two current bands stayed separate for all three formulations.</p>
-              <a class="textLink" href="cases/evidence/bending-paper.pdf#page=7">Endurance · Fig. 5 <svg class="ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 16 16 4M4 4H16V16"/></svg></a>
-            </div>
-            <div class="reading" id="bends">
-              <a class="plot" href="assets/bending-radii.webp" target="_blank" rel="noopener"><img src="assets/bending-radii.webp" alt="A flat sample followed by bends at 15, 12.5, 10, 7.5 and 5 mm radii · Open full size"></a>
-              <h3>From flat to 5 mm and back</h3>
-              <p>I measured both current levels at each radius and after release. This sequence tested sensitivity to curvature. Mechanical fatigue would require repeated bending.</p>
-            </div>
-            <div class="reading" id="device-a">
-              <a class="plot" href="assets/bending-device-a.webp" target="_blank" rel="noopener"><img src="assets/bending-device-a.webp" alt="Figure 7b. Both Device A current levels increase at a 5 mm radius · Open full size"></a>
-              <h3>Both currents rose at 5 mm</h3>
-              <p>In the most crosslinked film, ON and OFF currents rose together at the tightest bend. The resistance ratio stayed within 1.3% of its flat value across the sequence.</p>
-            </div>
-            <div class="reading" id="device-c">
-              <a class="plot" href="assets/bending-device-c.webp" target="_blank" rel="noopener"><img src="assets/bending-device-c.webp" alt="Figure 7d. Device C retains separate ON and OFF current levels from flat through bending and release · Open full size"></a>
-              <h3>Two distinct states at 5 mm</h3>
-              <p>Device C switched on at just 0.6 V on average. Its resistance ratio stayed within 4.6% of the flat value through bending and release.</p>
-            </div>
+        <div aria-live="polite" aria-atomic="true">
+        <div class="outcome" id="result-0">
+          <a href="assets/bending-radii.webp" aria-label="Enlarge Bend sequence"><img src="assets/bending-radii.webp" alt="Flexible memory devices · Bend sequence"></a>
+          <h4>From flat to 5 mm</h4><p>We recorded both on and off currents at each bend radius and after release.</p>
+        </div>
+<div class="outcome" id="result-1" hidden>
+          <a href="assets/bending-device-a.webp" aria-label="Enlarge Device A"><img src="assets/bending-device-a.webp" alt="Flexible memory devices · Device A"></a>
+          <h4>Both currents rose</h4><p>Compare the markers at 5 mm with the flat and released readings. The tightest bend changed both currents.</p>
+        </div>
+<div class="outcome" id="result-2" hidden>
+          <a href="assets/bending-device-c.webp" aria-label="Enlarge Device C"><img src="assets/bending-device-c.webp" alt="Flexible memory devices · Device C"></a>
+          <h4>Two distinct states</h4><p>The two current levels remained separate through bending and release, making Device C a candidate for fatigue testing.</p>
+        </div>
         </div>
       </div>
     </div>
+    <nav class="between" aria-label="Browse projects"><a href="index.html#work" class="more">All projects</a><a class="more" href="hall-planning.html" data-next="all">Next · Factory layout planning <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="arrow" aria-hidden="true"><path d="M3 7h8M7.5 3.5 11 7l-3.5 3.5"/></svg></a>
+<a class="more" href="factoryflow.html" data-next="engineering" hidden>Next · FactoryFlow <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="arrow" aria-hidden="true"><path d="M3 7h8M7.5 3.5 11 7l-3.5 3.5"/></svg></a>
+<a class="more" href="hall-planning.html" data-next="data" hidden>Next · Factory layout planning <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="arrow" aria-hidden="true"><path d="M3 7h8M7.5 3.5 11 7l-3.5 3.5"/></svg></a></nav>
   </section>
-  <footer class="pager">
-    <a href="index.html#work">← All projects</a>
-    <a href="ag-zno.html">Next · Ag/ZnO memristors <svg class="ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 10H18M11 3l7 7-7 7"/></svg></a>
+  <section class="wrap contact" id="contact">
+    <div class="cta">
+      <svg aria-hidden="true" width="50" height="90" viewBox="0 0 50 90" fill="none" stroke="#9db1ff" stroke-width="2.5"><path d="m2 2 21 43L2 88M26 2l21 43-21 43"/></svg><h2>Let’s talk about your production line.</h2>
+      <p>Have a manufacturing question or an engineering role in mind? I’d be glad to hear from you.</p>
+      <div class="row"><a class="pill primary" href="mailto:pdhakal321@gmail.com">Email me<svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="arrow" aria-hidden="true"><path d="M3 7h8M7.5 3.5 11 7l-3.5 3.5"/></svg></a><a class="pill " href="https://www.linkedin.com/in/dhakalp/">Connect on LinkedIn<svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="arrow" aria-hidden="true"><path d="M3 7h8M7.5 3.5 11 7l-3.5 3.5"/></svg></a></div><svg aria-hidden="true" width="50" height="90" viewBox="0 0 50 90" fill="none" stroke="#9db1ff" stroke-width="2.5"><path d="m2 2 21 43L2 88M26 2l21 43-21 43"/></svg>
+    </div>
+  </section>
+  </main>
+  <footer>
+    <div class="wrap">
+      <div class="footer-top">
+        <div><h2>Prashant Dhakal, PhD</h2><p>Industrial engineer and data scientist working on simulation, machine learning and manufacturing systems.</p><a class="pill primary" href="mailto:pdhakal321@gmail.com">Get in touch<svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="arrow" aria-hidden="true"><path d="M3 7h8M7.5 3.5 11 7l-3.5 3.5"/></svg></a></div>
+        <div class="direct"><h3>Contact me directly</h3><p>For engineering opportunities, research collaborations or questions about a project, send me an email.</p>
+          <div class="address"><a href="mailto:pdhakal321@gmail.com">pdhakal321@gmail.com</a><button class="pill dark copy" type="button">Copy email</button></div>
+          <small role="status"></small>
+        </div>
+      </div>
+      <div class="footer-mid"><div><h3>Explore my work</h3><p>Browse the code, read the papers or save a copy of my résumé.</p></div>
+        <div class="row"><a class="pill dark" href="https://github.com/Dark-Matter98">GitHub<svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="arrow" aria-hidden="true"><path d="M3 7h8M7.5 3.5 11 7l-3.5 3.5"/></svg></a><a class="pill primary" href="https://scholar.google.com/citations?user=SEhDRjNTLyMC&amp;hl=en">Google Scholar<svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="arrow" aria-hidden="true"><path d="M3 7h8M7.5 3.5 11 7l-3.5 3.5"/></svg></a><a class="pill " href="assets/Prashant-Dhakal-Resume.pdf" download>Résumé<svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="arrow" aria-hidden="true"><path d="M3 7h8M7.5 3.5 11 7l-3.5 3.5"/></svg></a></div>
+      </div>
+      <div class="footer-links"><div><a class="logo" href="index.html#home" aria-label="Prashant Dhakal home"><img src="assets/prashant.svg" alt="Prashant" width="188" height="40"></a><p>Industrial engineering and data science</p><a href="mailto:pdhakal321@gmail.com">pdhakal321@gmail.com</a></div>
+        <nav aria-label="Footer navigation"><p class="tag muted">Navigation</p>
+          <a href="index.html#home">Home</a>
+<a href="index.html#work">Projects</a>
+<a href="index.html#skills">Skills</a>
+<a href="index.html#publications">Research</a>
+<a href="index.html#about">About</a>
+<a href="index.html#cases">Case Studies</a>
+<a href="index.html#blog">Blog</a>
+<a href="index.html#faq">FAQ</a>
+          <a href="#contact">Contact</a>
+        </nav>
+        <nav aria-label="Profiles"><p class="tag muted">Profiles</p><a href="https://www.linkedin.com/in/dhakalp/">LinkedIn</a><a href="https://github.com/Dark-Matter98">GitHub</a><a href="https://scholar.google.com/citations?user=SEhDRjNTLyMC&amp;hl=en">Google Scholar</a></nav>
+      </div>
+      <div class="copyright"><span>© 2026 Prashant Dhakal. All rights reserved.</span><a href="#home">Back to top</a></div>
+    </div>
   </footer>
 </body>
 </html>

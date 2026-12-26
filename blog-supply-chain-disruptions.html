@@ -1,15 +1,133 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>A port closes. Which order misses its deadline? | Blog</title><link rel="stylesheet" href="role-guide-v2.css"><link rel="stylesheet" href="role-guide-v3.css"></head>
-<body><main class="blog-entry"><nav aria-label="Blog navigation"><a href="index.html#blog">← Back to the blog</a></nav>
-<article aria-labelledby="post-title"><h1 id="post-title">A port closes. Which order misses its deadline?</h1>
-<p>A port closes on Monday morning. Two plants are waiting for the same component. One has enough stock to wait for the next sailing. The other could miss a customer order by Thursday. Which shipment is worth paying to reroute?</p>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Two plants need the same component. Only one shipment may be worth rerouting. A supply chain twin lets a planner test the decision before paying for the detour.">
+  <title>A port closes. Which order misses its deadline? | Prashant Dhakal</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="stylesheet" href="assets/portfolio.css">
+  <script defer src="site.js"></script>
+</head>
+<body id="home">
+  <a class="skip" href="#main">Skip to content</a>
+  <header>
+    <div class="dropdown roles" hidden>
+    <button type="button" class="role-button" aria-controls="role-options" aria-expanded="false">
+      <svg class="lenses" viewBox="0 0 40 28" width="36" height="26" aria-hidden="true" stroke-width="1.9">
+        <circle cx="14" cy="14" r="11.5"/><circle cx="26" cy="14" r="11.5"/>
+      </svg>
+      <span>View by role</span><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="m3 4.5 3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+    <div class="role-options" id="role-options" hidden>
+      <a data-role="all" data-first="" href="index.html#work">
+        <strong>All projects</strong><small>Browse all eight projects.</small>
+      </a>
+<a data-role="engineering" data-first="factoryflow hall-planning supply-chain inspection" href="index.html?focus=engineering#work">
+        <strong>Industrial engineering</strong><small>Production, layout and logistics first.</small>
+      </a>
+<a data-role="data" data-first="print-density bayesian-twin inspection supply-chain" href="index.html?focus=data#work">
+        <strong>Data science</strong><small>Prediction, modeling and forecasting first.</small>
+      </a>
+    </div>
+  </div>
+    <a class="blog-link" href="index.html#blog" aria-current="page">Blog</a>
+    <button class="menu" aria-label="Open menu" aria-controls="navigation" aria-expanded="false">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h16"/></svg>
+    </button>
+    <nav class="nav" id="navigation" aria-label="Main">
+      <a class="nav-link" href="index.html#home">Home</a>
+      <div class="dropdown">
+    <button class="nav-link" aria-expanded="false" aria-controls="projects-menu">Projects<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="m3 4.5 3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <div class="submenu" id="projects-menu" hidden>
+      <a href="index.html#work">All projects</a>
+<a href="supply-chain.html">Supply chain digital twin</a>
+<a href="factoryflow.html">FactoryFlow</a>
+<a href="hall-planning.html">Factory layout planning</a>
+<a href="inspection.html">Inspection capacity</a>
+    </div>
+  </div>
+      <div class="dropdown">
+    <button class="nav-link" aria-expanded="false" aria-controls="research-menu">Research<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="m3 4.5 3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <div class="submenu" id="research-menu" hidden>
+      <a href="index.html#publications">Selected publications</a>
+<a href="print-density.html">Metal print density</a>
+<a href="bayesian-twin.html">Bayesian digital twin</a>
+<a href="ceramic-gyroids.html">Ceramic heat exchanger</a>
+<a href="flexible-devices.html">Flexible memory devices</a>
+<a href="https://scholar.google.com/citations?user=SEhDRjNTLyMC&amp;hl=en">Google Scholar</a>
+    </div>
+  </div>
+      <a class="nav-link" href="index.html#cases">Case Studies</a>
+      <a class="blog-link" href="index.html#blog" aria-current="page">Blog</a>
+      <a class="nav-link" href="index.html#about">About</a>
+      <a class="nav-link" href="#contact">Contact</a>
+      <a class="pill dark" href="assets/Prashant-Dhakal-Resume.pdf" download>My résumé<svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="arrow" aria-hidden="true"><path d="M3 7h8M7.5 3.5 11 7l-3.5 3.5"/></svg></a>
+    </nav>
+  </header>
+  <main id="main">
+  <article class="post" aria-labelledby="post-title">
+    <div class="hero post-cover">
+      <div class="grid-paper" aria-hidden="true"></div>
+      <div class="wrap">
+        <div class="post-topic"><a href="index.html#blog">Blog</a><span>Supply chain</span></div>
+        <h1 id="post-title">A port closes. Which order misses its deadline?</h1>
+        <div class="byline">Prashant Dhakal, PhD<span>2 min read</span></div>
+      </div>
+    </div>
+    <div class="wrap reading">
+      <div class="prose"><p>A port closes on Monday morning. Two plants are waiting for the same component. One has enough stock to wait for the next sailing. The other could miss a customer order by Thursday. Which shipment is worth paying to reroute?</p>
 <p>A control tower can flag the delayed shipments. The harder question is what to do with the warning. A supply chain digital twin connects shipments to the parts, inventory, and orders that depend on them. A planner can replay the disruption under several recovery plans before committing to one.</p>
 <h2>What changes if the truck takes a different route?</h2>
 <p>Start with the current plan. When does each plant run out of usable stock? Which order first misses its deadline? Then change one decision at a time. Reroute the next shipment, expedite just the critical part, or send available stock to a different plant. Compare the delivery date, downtime, and extra freight cost under the same assumptions.</p>
-<p>Sometimes spending more on freight buys nothing. If the part is still behind a closed supplier’s gate, a faster truck gets to the queue earlier. In one simulation of an eight-hour supplier closure, early-warning dispatch reduced average downtime from 184.9 to 112.5 minutes per day. Production still stopped on all 20 simulated days. That result gives a planner a reason to test a second source. <a href="cases/supply-chain.html#view-3">Dispatch stress test</a></p>
+<p>Sometimes spending more on freight buys nothing. If the part is still behind a closed supplier’s gate, a faster truck gets to the queue earlier. In one simulation of an eight-hour supplier closure, early-warning dispatch reduced average downtime from 184.9 to 112.5 minutes per day. Production still stopped on all 20 simulated days. That result gives a planner a reason to test a second source. <a href="https://dark-matter98.github.io/personal_page/cases/supply-chain.html#view-3">Dispatch stress test</a></p>
 <h2>Where AI helps</h2>
 <p>A report about a port closure rarely lists the orders it puts at risk. An AI system can help trace the connection from the port to a supplier’s supplier, then to a component and the plants that use it. A planner can check those links against purchase orders and inventory before using the twin to compare responses.</p>
 <p>A 2026 preprint tested this approach across 30 synthetic disruption scenarios. The system took an average of 3.83 minutes to analyze a scenario and suggest responses. That measures the speed of the analysis. Whether an alternative supplier has stock, can meet the specification, and can deliver in time still needs checking. <a href="https://arxiv.org/abs/2601.09680">Read the study</a></p>
-<p>Gartner has also described digital twins as potential training environments for physical AI. For a dispatch team, a useful first exercise is simpler. Pick an order, close a route in the model, and find the last moment when changing the plan can still get that order there on time. <a href="https://www.gartner.com/en/documents/7690525">Gartner research note</a></p>
-</article></main></body></html>
+<p>Gartner has also described digital twins as potential training environments for physical AI. For a dispatch team, a useful first exercise is simpler. Pick an order, close a route in the model, and find the last moment when changing the plan can still get that order there on time. <a href="https://www.gartner.com/en/documents/7690525">Gartner research note</a></p></div>
+      <nav class="between" aria-label="Related reading">
+        <a class="more" href="index.html#blog">Back to the blog</a>
+        <a class="pill " href="supply-chain.html">Supply chain digital twin study</a>
+      </nav>
+      <a class="next-post" href="blog-production-targets.html"><span class="tag warm">Read next</span><h2>You have new production targets. Which changes get you there?</h2></a>
+    </div>
+  </article>
+  <section class="wrap contact" id="contact">
+    <div class="cta">
+      <svg aria-hidden="true" width="50" height="90" viewBox="0 0 50 90" fill="none" stroke="#9db1ff" stroke-width="2.5"><path d="m2 2 21 43L2 88M26 2l21 43-21 43"/></svg><h2>Let’s talk about your production line.</h2>
+      <p>Have a manufacturing question or an engineering role in mind? I’d be glad to hear from you.</p>
+      <div class="row"><a class="pill primary" href="mailto:pdhakal321@gmail.com">Email me<svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="arrow" aria-hidden="true"><path d="M3 7h8M7.5 3.5 11 7l-3.5 3.5"/></svg></a><a class="pill " href="https://www.linkedin.com/in/dhakalp/">Connect on LinkedIn<svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="arrow" aria-hidden="true"><path d="M3 7h8M7.5 3.5 11 7l-3.5 3.5"/></svg></a></div><svg aria-hidden="true" width="50" height="90" viewBox="0 0 50 90" fill="none" stroke="#9db1ff" stroke-width="2.5"><path d="m2 2 21 43L2 88M26 2l21 43-21 43"/></svg>
+    </div>
+  </section>
+  </main>
+  <footer>
+    <div class="wrap">
+      <div class="footer-top">
+        <div><h2>Prashant Dhakal, PhD</h2><p>Industrial engineer and data scientist working on simulation, machine learning and manufacturing systems.</p><a class="pill primary" href="mailto:pdhakal321@gmail.com">Get in touch<svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="arrow" aria-hidden="true"><path d="M3 7h8M7.5 3.5 11 7l-3.5 3.5"/></svg></a></div>
+        <div class="direct"><h3>Contact me directly</h3><p>For engineering opportunities, research collaborations or questions about a project, send me an email.</p>
+          <div class="address"><a href="mailto:pdhakal321@gmail.com">pdhakal321@gmail.com</a><button class="pill dark copy" type="button">Copy email</button></div>
+          <small role="status"></small>
+        </div>
+      </div>
+      <div class="footer-mid"><div><h3>Explore my work</h3><p>Browse the code, read the papers or save a copy of my résumé.</p></div>
+        <div class="row"><a class="pill dark" href="https://github.com/Dark-Matter98">GitHub<svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="arrow" aria-hidden="true"><path d="M3 7h8M7.5 3.5 11 7l-3.5 3.5"/></svg></a><a class="pill primary" href="https://scholar.google.com/citations?user=SEhDRjNTLyMC&amp;hl=en">Google Scholar<svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="arrow" aria-hidden="true"><path d="M3 7h8M7.5 3.5 11 7l-3.5 3.5"/></svg></a><a class="pill " href="assets/Prashant-Dhakal-Resume.pdf" download>Résumé<svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="arrow" aria-hidden="true"><path d="M3 7h8M7.5 3.5 11 7l-3.5 3.5"/></svg></a></div>
+      </div>
+      <div class="footer-links"><div><a class="logo" href="index.html#home" aria-label="Prashant Dhakal home"><img src="assets/prashant.svg" alt="Prashant" width="188" height="40"></a><p>Industrial engineering and data science</p><a href="mailto:pdhakal321@gmail.com">pdhakal321@gmail.com</a></div>
+        <nav aria-label="Footer navigation"><p class="tag muted">Navigation</p>
+          <a href="index.html#home">Home</a>
+<a href="index.html#work">Projects</a>
+<a href="index.html#skills">Skills</a>
+<a href="index.html#publications">Research</a>
+<a href="index.html#about">About</a>
+<a href="index.html#cases">Case Studies</a>
+<a href="index.html#blog">Blog</a>
+<a href="index.html#faq">FAQ</a>
+          <a href="#contact">Contact</a>
+        </nav>
+        <nav aria-label="Profiles"><p class="tag muted">Profiles</p><a href="https://www.linkedin.com/in/dhakalp/">LinkedIn</a><a href="https://github.com/Dark-Matter98">GitHub</a><a href="https://scholar.google.com/citations?user=SEhDRjNTLyMC&amp;hl=en">Google Scholar</a></nav>
+      </div>
+      <div class="copyright"><span>© 2026 Prashant Dhakal. All rights reserved.</span><a href="#home">Back to top</a></div>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,221 +1,152 @@
-<!DOCTYPE html>
-<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Supply chain digital twin · Prashant Dhakal</title><link rel="stylesheet" href="assets/case.css"><link rel="stylesheet" href="assets/site.css"></head>
-<body class="case blue" id="top">
- <div class="cover"><header><a class="brand" href="index.html"><img src="assets/linkedin_headshot.png" alt="" ><span>Prashant Dhakal, PhD<small>Manufacturing data scientist</small></span></a><nav aria-label="Main"><a href="index.html#work" class="back" aria-label="Back to projects"><span>←</span> Projects</a><a href="mailto:pdhakal321@gmail.com" class="desk">Contact</a><span class="career-docs"><a class="resume" href="assets/Prashant-Dhakal-Resume.pdf" target="_blank" rel="noopener" aria-label="Résumé (PDF, opens in a new tab)">Résumé <svg class="ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 16 16 4M4 4H16V16"/></svg></a><a class="resume" href="Prashant_Dhakal_Academic_CV.pdf" target="_blank" rel="noopener" aria-label="Academic CV (PDF, opens in a new tab)">CV <svg class="ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 16 16 4M4 4H16V16"/></svg></a></span></nav></header><main class="feature">
- <div class="words"><div class="mono">01 &nbsp; / &nbsp; Supply chain digital twin</div>
- <h1>Can we cut inbound costs<br> <em>without adding trucks?</em></h1><p>I optimized routes and pickup schedules for 15 suppliers. Simulated logistics costs fell <strong>11.1%</strong> with the same five trucks.</p>
- <div class="actions"><a class="button" href="#evidence">Compare plans ↓</a><a href="https://dark-matter98.github.io/personal_page/twin/">Open the dispatch simulator <svg class="ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 16 16 4M4 4H16V16"/></svg></a></div></div>
- <div aria-hidden="true" class="art fleet"><svg aria-hidden="true" class="truck" viewBox="0 0 250 126">
- <path d="M0 112l42-24h198l-42 24Z" fill="#0c29a7"/>
- <path d="M16 84h179v16H16zM195 84l32-17v16l-32 17z" fill="#10205a"/>
- <path d="M8 23 40 6H188l-32 17z" fill="#fff"/>
- <path d="M8 23h148v62H8z" fill="#dfecff"/>
- <path d="M156 23l32-17v61l-32 18Z" fill="#809ddc"/>
- <path d="M8 23h148v4H8zm0 55h148v7H8z" fill="#b2c9ef"/>
- <path d="M7 85h150v4H7zm1 3h7v9H8zM52 90h57v9H52z" fill="#4b65a1"/>
- <path d="M8 90h5v4H8z" fill="#ff6934"/>
- <path d="M13 28v48m138-48v48" stroke="#acc6e9" stroke-width="2"/>
- <path d="M20 29v47" stroke="#ccdef5" stroke-width="1.8"/><path d="M27.6 29v47" stroke="#ccdef5" stroke-width="1.8"/><path d="M35.2 29v47" stroke="#ccdef5" stroke-width="1.8"/><path d="M42.8 29v47" stroke="#ccdef5" stroke-width="1.8"/><path d="M50.4 29v47" stroke="#ccdef5" stroke-width="1.8"/><path d="M58 29v47" stroke="#ccdef5" stroke-width="1.8"/><path d="M65.6 29v47" stroke="#ccdef5" stroke-width="1.8"/><path d="M73.19999999999999 29v47" stroke="#ccdef5" stroke-width="1.8"/><path d="M80.8 29v47" stroke="#ccdef5" stroke-width="1.8"/><path d="M88.39999999999999 29v47" stroke="#ccdef5" stroke-width="1.8"/><path d="M96 29v47" stroke="#ccdef5" stroke-width="1.8"/><path d="M103.6 29v47" stroke="#ccdef5" stroke-width="1.8"/><path d="M111.19999999999999 29v47" stroke="#ccdef5" stroke-width="1.8"/><path d="M118.8 29v47" stroke="#ccdef5" stroke-width="1.8"/><path d="M126.39999999999999 29v47" stroke="#ccdef5" stroke-width="1.8"/><path d="M134 29v47" stroke="#ccdef5" stroke-width="1.8"/><path d="M141.6 29v47" stroke="#ccdef5" stroke-width="1.8"/>
- <path d="M24 64l9-22h7l-9 22zm11 0 9-22h7l-9 22zm11 0 9-22h7l-9 22z" fill="#264ee5"/>
- <text x="140" y="65" text-anchor="end" fill="#173aba" font-family="Inter,Arial" font-weight="750" font-size="32" letter-spacing="-2">01</text>
- <path d="M16 81h9" stroke="white" stroke-width="2"/><path d="M36 81h9" stroke="white" stroke-width="2"/><path d="M56 81h9" stroke="white" stroke-width="2"/><path d="M76 81h9" stroke="white" stroke-width="2"/><path d="M96 81h9" stroke="white" stroke-width="2"/><path d="M116 81h9" stroke="white" stroke-width="2"/><path d="M136 81h9" stroke="white" stroke-width="2"/>
- <rect x="115" y="90" width="29" height="12" rx="2" fill="#b8cae5"/><path d="M120 90v12m18-12v12" stroke="#8799b5" stroke-width="2"/>
- <path d="M164 40l29-16h20l-29 16z" fill="#fffbbe"/>
- <path d="M184 40l29-16 14 29-29 16z" fill="#ffd33e"/>
- <path d="M198 69l29-16v31l-29 16Z" fill="#e8a635"/>
- <path d="M163 40h21l14 29v30h-7a16 16 0 0 0-32 0h-3V70l7-3z" fill="#ffe66b"/>
- <path d="M167 47h15l9 20h-24zm21-3 25-14 11 23-25 13z" fill="#0b2253"/>
- <path d="M188 44l25-14 3 7-25 14zM167 47h15l3 7h-18z" fill="#384e8f"/>
- <path d="M198 72l29-16v4l-29 16zm4 9 21-12v12l-21 12z" fill="#243668"/>
- <path d="M203 84l19-11m-19 15 19-11" stroke="#6781b5" stroke-width="1.5"/>
- <path d="M160 40h4v46h-4zM167 72h7v2h-7z" fill="#d39920"/>
- <path d="M157 88c6-12 26-15 34 1h7v5h-10a15 15 0 0 0-27 3h-5z" fill="#f4b62b"/>
- <path d="M199 76l6-3v6l-6 3zm22-12 6-3v6l-6 3z" fill="#fff"/>
- <path d="M190 96h9v5h-9zm9 0 29-16v5l-29 16z" fill="#e1e9ff"/>
- <path d="M190 53h7v10h-7z" fill="#0b2253"/>
- <g transform="translate(30 99)">
- <path d="M0 -13l7 -3a13 13 0 0 1 0 26l-7 3Z" fill="#081547"/>
- <circle r="13" fill="#0b1e58"/><circle r="8" fill="#b8cfee"/>
- <circle r="5.8" fill="#728cc3"/><circle r="3" fill="#f4f8ff"/>
-</g><g transform="translate(58 99)">
- <path d="M0 -13l7 -3a13 13 0 0 1 0 26l-7 3Z" fill="#081547"/>
- <circle r="13" fill="#0b1e58"/><circle r="8" fill="#b8cfee"/>
- <circle r="5.8" fill="#728cc3"/><circle r="3" fill="#f4f8ff"/>
-</g><g transform="translate(175 99)">
- <path d="M0 -13l7 -3a13 13 0 0 1 0 26l-7 3Z" fill="#081547"/>
- <circle r="13" fill="#0b1e58"/><circle r="8" fill="#b8cfee"/>
- <circle r="5.8" fill="#728cc3"/><circle r="3" fill="#f4f8ff"/>
-</g>
-</svg><svg aria-hidden="true" class="truck" viewBox="0 0 250 126">
- <path d="M0 112l42-24h198l-42 24Z" fill="#0c29a7"/>
- <path d="M16 84h179v16H16zM195 84l32-17v16l-32 17z" fill="#10205a"/>
- <path d="M8 23 40 6H188l-32 17z" fill="#fff"/>
- <path d="M8 23h148v62H8z" fill="#dfecff"/>
- <path d="M156 23l32-17v61l-32 18Z" fill="#809ddc"/>
- <path d="M8 23h148v4H8zm0 55h148v7H8z" fill="#b2c9ef"/>
- <path d="M7 85h150v4H7zm1 3h7v9H8zM52 90h57v9H52z" fill="#4b65a1"/>
- <path d="M8 90h5v4H8z" fill="#ff6934"/>
- <path d="M13 28v48m138-48v48" stroke="#acc6e9" stroke-width="2"/>
- <path d="M20 29v47" stroke="#ccdef5" stroke-width="1.8"/><path d="M27.6 29v47" stroke="#ccdef5" stroke-width="1.8"/><path d="M35.2 29v47" stroke="#ccdef5" stroke-width="1.8"/><path d="M42.8 29v47" stroke="#ccdef5" stroke-width="1.8"/><path d="M50.4 29v47" stroke="#ccdef5" stroke-width="1.8"/><path d="M58 29v47" stroke="#ccdef5" stroke-width="1.8"/><path d="M65.6 29v47" stroke="#ccdef5" stroke-width="1.8"/><path d="M73.19999999999999 29v47" stroke="#ccdef5" stroke-width="1.8"/><path d="M80.8 29v47" stroke="#ccdef5" stroke-width="1.8"/><path d="M88.39999999999999 29v47" stroke="#ccdef5" stroke-width="1.8"/><path d="M96 29v47" stroke="#ccdef5" stroke-width="1.8"/><path d="M103.6 29v47" stroke="#ccdef5" stroke-width="1.8"/><path d="M111.19999999999999 29v47" stroke="#ccdef5" stroke-width="1.8"/><path d="M118.8 29v47" stroke="#ccdef5" stroke-width="1.8"/><path d="M126.39999999999999 29v47" stroke="#ccdef5" stroke-width="1.8"/><path d="M134 29v47" stroke="#ccdef5" stroke-width="1.8"/><path d="M141.6 29v47" stroke="#ccdef5" stroke-width="1.8"/>
- <path d="M24 64l9-22h7l-9 22zm11 0 9-22h7l-9 22zm11 0 9-22h7l-9 22z" fill="#264ee5"/>
- <text x="140" y="65" text-anchor="end" fill="#173aba" font-family="Inter,Arial" font-weight="750" font-size="32" letter-spacing="-2">02</text>
- <path d="M16 81h9" stroke="white" stroke-width="2"/><path d="M36 81h9" stroke="white" stroke-width="2"/><path d="M56 81h9" stroke="white" stroke-width="2"/><path d="M76 81h9" stroke="white" stroke-width="2"/><path d="M96 81h9" stroke="white" stroke-width="2"/><path d="M116 81h9" stroke="white" stroke-width="2"/><path d="M136 81h9" stroke="white" stroke-width="2"/>
- <rect x="115" y="90" width="29" height="12" rx="2" fill="#b8cae5"/><path d="M120 90v12m18-12v12" stroke="#8799b5" stroke-width="2"/>
- <path d="M164 40l29-16h20l-29 16z" fill="#fffbbe"/>
- <path d="M184 40l29-16 14 29-29 16z" fill="#ffd33e"/>
- <path d="M198 69l29-16v31l-29 16Z" fill="#e8a635"/>
- <path d="M163 40h21l14 29v30h-7a16 16 0 0 0-32 0h-3V70l7-3z" fill="#ffe66b"/>
- <path d="M167 47h15l9 20h-24zm21-3 25-14 11 23-25 13z" fill="#0b2253"/>
- <path d="M188 44l25-14 3 7-25 14zM167 47h15l3 7h-18z" fill="#384e8f"/>
- <path d="M198 72l29-16v4l-29 16zm4 9 21-12v12l-21 12z" fill="#243668"/>
- <path d="M203 84l19-11m-19 15 19-11" stroke="#6781b5" stroke-width="1.5"/>
- <path d="M160 40h4v46h-4zM167 72h7v2h-7z" fill="#d39920"/>
- <path d="M157 88c6-12 26-15 34 1h7v5h-10a15 15 0 0 0-27 3h-5z" fill="#f4b62b"/>
- <path d="M199 76l6-3v6l-6 3zm22-12 6-3v6l-6 3z" fill="#fff"/>
- <path d="M190 96h9v5h-9zm9 0 29-16v5l-29 16z" fill="#e1e9ff"/>
- <path d="M190 53h7v10h-7z" fill="#0b2253"/>
- <g transform="translate(30 99)">
- <path d="M0 -13l7 -3a13 13 0 0 1 0 26l-7 3Z" fill="#081547"/>
- <circle r="13" fill="#0b1e58"/><circle r="8" fill="#b8cfee"/>
- <circle r="5.8" fill="#728cc3"/><circle r="3" fill="#f4f8ff"/>
-</g><g transform="translate(58 99)">
- <path d="M0 -13l7 -3a13 13 0 0 1 0 26l-7 3Z" fill="#081547"/>
- <circle r="13" fill="#0b1e58"/><circle r="8" fill="#b8cfee"/>
- <circle r="5.8" fill="#728cc3"/><circle r="3" fill="#f4f8ff"/>
-</g><g transform="translate(175 99)">
- <path d="M0 -13l7 -3a13 13 0 0 1 0 26l-7 3Z" fill="#081547"/>
- <circle r="13" fill="#0b1e58"/><circle r="8" fill="#b8cfee"/>
- <circle r="5.8" fill="#728cc3"/><circle r="3" fill="#f4f8ff"/>
-</g>
-</svg><svg aria-hidden="true" class="truck" viewBox="0 0 250 126">
- <path d="M0 112l42-24h198l-42 24Z" fill="#0c29a7"/>
- <path d="M16 84h179v16H16zM195 84l32-17v16l-32 17z" fill="#10205a"/>
- <path d="M8 23 40 6H188l-32 17z" fill="#fff"/>
- <path d="M8 23h148v62H8z" fill="#dfecff"/>
- <path d="M156 23l32-17v61l-32 18Z" fill="#809ddc"/>
- <path d="M8 23h148v4H8zm0 55h148v7H8z" fill="#b2c9ef"/>
- <path d="M7 85h150v4H7zm1 3h7v9H8zM52 90h57v9H52z" fill="#4b65a1"/>
- <path d="M8 90h5v4H8z" fill="#ff6934"/>
- <path d="M13 28v48m138-48v48" stroke="#acc6e9" stroke-width="2"/>
- <path d="M20 29v47" stroke="#ccdef5" stroke-width="1.8"/><path d="M27.6 29v47" stroke="#ccdef5" stroke-width="1.8"/><path d="M35.2 29v47" stroke="#ccdef5" stroke-width="1.8"/><path d="M42.8 29v47" stroke="#ccdef5" stroke-width="1.8"/><path d="M50.4 29v47" stroke="#ccdef5" stroke-width="1.8"/><path d="M58 29v47" stroke="#ccdef5" stroke-width="1.8"/><path d="M65.6 29v47" stroke="#ccdef5" stroke-width="1.8"/><path d="M73.19999999999999 29v47" stroke="#ccdef5" stroke-width="1.8"/><path d="M80.8 29v47" stroke="#ccdef5" stroke-width="1.8"/><path d="M88.39999999999999 29v47" stroke="#ccdef5" stroke-width="1.8"/><path d="M96 29v47" stroke="#ccdef5" stroke-width="1.8"/><path d="M103.6 29v47" stroke="#ccdef5" stroke-width="1.8"/><path d="M111.19999999999999 29v47" stroke="#ccdef5" stroke-width="1.8"/><path d="M118.8 29v47" stroke="#ccdef5" stroke-width="1.8"/><path d="M126.39999999999999 29v47" stroke="#ccdef5" stroke-width="1.8"/><path d="M134 29v47" stroke="#ccdef5" stroke-width="1.8"/><path d="M141.6 29v47" stroke="#ccdef5" stroke-width="1.8"/>
- <path d="M24 64l9-22h7l-9 22zm11 0 9-22h7l-9 22zm11 0 9-22h7l-9 22z" fill="#264ee5"/>
- <text x="140" y="65" text-anchor="end" fill="#173aba" font-family="Inter,Arial" font-weight="750" font-size="32" letter-spacing="-2">03</text>
- <path d="M16 81h9" stroke="white" stroke-width="2"/><path d="M36 81h9" stroke="white" stroke-width="2"/><path d="M56 81h9" stroke="white" stroke-width="2"/><path d="M76 81h9" stroke="white" stroke-width="2"/><path d="M96 81h9" stroke="white" stroke-width="2"/><path d="M116 81h9" stroke="white" stroke-width="2"/><path d="M136 81h9" stroke="white" stroke-width="2"/>
- <rect x="115" y="90" width="29" height="12" rx="2" fill="#b8cae5"/><path d="M120 90v12m18-12v12" stroke="#8799b5" stroke-width="2"/>
- <path d="M164 40l29-16h20l-29 16z" fill="#fffbbe"/>
- <path d="M184 40l29-16 14 29-29 16z" fill="#ffd33e"/>
- <path d="M198 69l29-16v31l-29 16Z" fill="#e8a635"/>
- <path d="M163 40h21l14 29v30h-7a16 16 0 0 0-32 0h-3V70l7-3z" fill="#ffe66b"/>
- <path d="M167 47h15l9 20h-24zm21-3 25-14 11 23-25 13z" fill="#0b2253"/>
- <path d="M188 44l25-14 3 7-25 14zM167 47h15l3 7h-18z" fill="#384e8f"/>
- <path d="M198 72l29-16v4l-29 16zm4 9 21-12v12l-21 12z" fill="#243668"/>
- <path d="M203 84l19-11m-19 15 19-11" stroke="#6781b5" stroke-width="1.5"/>
- <path d="M160 40h4v46h-4zM167 72h7v2h-7z" fill="#d39920"/>
- <path d="M157 88c6-12 26-15 34 1h7v5h-10a15 15 0 0 0-27 3h-5z" fill="#f4b62b"/>
- <path d="M199 76l6-3v6l-6 3zm22-12 6-3v6l-6 3z" fill="#fff"/>
- <path d="M190 96h9v5h-9zm9 0 29-16v5l-29 16z" fill="#e1e9ff"/>
- <path d="M190 53h7v10h-7z" fill="#0b2253"/>
- <g transform="translate(30 99)">
- <path d="M0 -13l7 -3a13 13 0 0 1 0 26l-7 3Z" fill="#081547"/>
- <circle r="13" fill="#0b1e58"/><circle r="8" fill="#b8cfee"/>
- <circle r="5.8" fill="#728cc3"/><circle r="3" fill="#f4f8ff"/>
-</g><g transform="translate(58 99)">
- <path d="M0 -13l7 -3a13 13 0 0 1 0 26l-7 3Z" fill="#081547"/>
- <circle r="13" fill="#0b1e58"/><circle r="8" fill="#b8cfee"/>
- <circle r="5.8" fill="#728cc3"/><circle r="3" fill="#f4f8ff"/>
-</g><g transform="translate(175 99)">
- <path d="M0 -13l7 -3a13 13 0 0 1 0 26l-7 3Z" fill="#081547"/>
- <circle r="13" fill="#0b1e58"/><circle r="8" fill="#b8cfee"/>
- <circle r="5.8" fill="#728cc3"/><circle r="3" fill="#f4f8ff"/>
-</g>
-</svg><svg aria-hidden="true" class="truck" viewBox="0 0 250 126">
- <path d="M0 112l42-24h198l-42 24Z" fill="#0c29a7"/>
- <path d="M16 84h179v16H16zM195 84l32-17v16l-32 17z" fill="#10205a"/>
- <path d="M8 23 40 6H188l-32 17z" fill="#fff"/>
- <path d="M8 23h148v62H8z" fill="#dfecff"/>
- <path d="M156 23l32-17v61l-32 18Z" fill="#809ddc"/>
- <path d="M8 23h148v4H8zm0 55h148v7H8z" fill="#b2c9ef"/>
- <path d="M7 85h150v4H7zm1 3h7v9H8zM52 90h57v9H52z" fill="#4b65a1"/>
- <path d="M8 90h5v4H8z" fill="#ff6934"/>
- <path d="M13 28v48m138-48v48" stroke="#acc6e9" stroke-width="2"/>
- <path d="M20 29v47" stroke="#ccdef5" stroke-width="1.8"/><path d="M27.6 29v47" stroke="#ccdef5" stroke-width="1.8"/><path d="M35.2 29v47" stroke="#ccdef5" stroke-width="1.8"/><path d="M42.8 29v47" stroke="#ccdef5" stroke-width="1.8"/><path d="M50.4 29v47" stroke="#ccdef5" stroke-width="1.8"/><path d="M58 29v47" stroke="#ccdef5" stroke-width="1.8"/><path d="M65.6 29v47" stroke="#ccdef5" stroke-width="1.8"/><path d="M73.19999999999999 29v47" stroke="#ccdef5" stroke-width="1.8"/><path d="M80.8 29v47" stroke="#ccdef5" stroke-width="1.8"/><path d="M88.39999999999999 29v47" stroke="#ccdef5" stroke-width="1.8"/><path d="M96 29v47" stroke="#ccdef5" stroke-width="1.8"/><path d="M103.6 29v47" stroke="#ccdef5" stroke-width="1.8"/><path d="M111.19999999999999 29v47" stroke="#ccdef5" stroke-width="1.8"/><path d="M118.8 29v47" stroke="#ccdef5" stroke-width="1.8"/><path d="M126.39999999999999 29v47" stroke="#ccdef5" stroke-width="1.8"/><path d="M134 29v47" stroke="#ccdef5" stroke-width="1.8"/><path d="M141.6 29v47" stroke="#ccdef5" stroke-width="1.8"/>
- <path d="M24 64l9-22h7l-9 22zm11 0 9-22h7l-9 22zm11 0 9-22h7l-9 22z" fill="#264ee5"/>
- <text x="140" y="65" text-anchor="end" fill="#173aba" font-family="Inter,Arial" font-weight="750" font-size="32" letter-spacing="-2">04</text>
- <path d="M16 81h9" stroke="white" stroke-width="2"/><path d="M36 81h9" stroke="white" stroke-width="2"/><path d="M56 81h9" stroke="white" stroke-width="2"/><path d="M76 81h9" stroke="white" stroke-width="2"/><path d="M96 81h9" stroke="white" stroke-width="2"/><path d="M116 81h9" stroke="white" stroke-width="2"/><path d="M136 81h9" stroke="white" stroke-width="2"/>
- <rect x="115" y="90" width="29" height="12" rx="2" fill="#b8cae5"/><path d="M120 90v12m18-12v12" stroke="#8799b5" stroke-width="2"/>
- <path d="M164 40l29-16h20l-29 16z" fill="#fffbbe"/>
- <path d="M184 40l29-16 14 29-29 16z" fill="#ffd33e"/>
- <path d="M198 69l29-16v31l-29 16Z" fill="#e8a635"/>
- <path d="M163 40h21l14 29v30h-7a16 16 0 0 0-32 0h-3V70l7-3z" fill="#ffe66b"/>
- <path d="M167 47h15l9 20h-24zm21-3 25-14 11 23-25 13z" fill="#0b2253"/>
- <path d="M188 44l25-14 3 7-25 14zM167 47h15l3 7h-18z" fill="#384e8f"/>
- <path d="M198 72l29-16v4l-29 16zm4 9 21-12v12l-21 12z" fill="#243668"/>
- <path d="M203 84l19-11m-19 15 19-11" stroke="#6781b5" stroke-width="1.5"/>
- <path d="M160 40h4v46h-4zM167 72h7v2h-7z" fill="#d39920"/>
- <path d="M157 88c6-12 26-15 34 1h7v5h-10a15 15 0 0 0-27 3h-5z" fill="#f4b62b"/>
- <path d="M199 76l6-3v6l-6 3zm22-12 6-3v6l-6 3z" fill="#fff"/>
- <path d="M190 96h9v5h-9zm9 0 29-16v5l-29 16z" fill="#e1e9ff"/>
- <path d="M190 53h7v10h-7z" fill="#0b2253"/>
- <g transform="translate(30 99)">
- <path d="M0 -13l7 -3a13 13 0 0 1 0 26l-7 3Z" fill="#081547"/>
- <circle r="13" fill="#0b1e58"/><circle r="8" fill="#b8cfee"/>
- <circle r="5.8" fill="#728cc3"/><circle r="3" fill="#f4f8ff"/>
-</g><g transform="translate(58 99)">
- <path d="M0 -13l7 -3a13 13 0 0 1 0 26l-7 3Z" fill="#081547"/>
- <circle r="13" fill="#0b1e58"/><circle r="8" fill="#b8cfee"/>
- <circle r="5.8" fill="#728cc3"/><circle r="3" fill="#f4f8ff"/>
-</g><g transform="translate(175 99)">
- <path d="M0 -13l7 -3a13 13 0 0 1 0 26l-7 3Z" fill="#081547"/>
- <circle r="13" fill="#0b1e58"/><circle r="8" fill="#b8cfee"/>
- <circle r="5.8" fill="#728cc3"/><circle r="3" fill="#f4f8ff"/>
-</g>
-</svg><svg aria-hidden="true" class="truck" viewBox="0 0 250 126">
- <path d="M0 112l42-24h198l-42 24Z" fill="#0c29a7"/>
- <path d="M16 84h179v16H16zM195 84l32-17v16l-32 17z" fill="#10205a"/>
- <path d="M8 23 40 6H188l-32 17z" fill="#fff"/>
- <path d="M8 23h148v62H8z" fill="#dfecff"/>
- <path d="M156 23l32-17v61l-32 18Z" fill="#809ddc"/>
- <path d="M8 23h148v4H8zm0 55h148v7H8z" fill="#b2c9ef"/>
- <path d="M7 85h150v4H7zm1 3h7v9H8zM52 90h57v9H52z" fill="#4b65a1"/>
- <path d="M8 90h5v4H8z" fill="#ff6934"/>
- <path d="M13 28v48m138-48v48" stroke="#acc6e9" stroke-width="2"/>
- <path d="M20 29v47" stroke="#ccdef5" stroke-width="1.8"/><path d="M27.6 29v47" stroke="#ccdef5" stroke-width="1.8"/><path d="M35.2 29v47" stroke="#ccdef5" stroke-width="1.8"/><path d="M42.8 29v47" stroke="#ccdef5" stroke-width="1.8"/><path d="M50.4 29v47" stroke="#ccdef5" stroke-width="1.8"/><path d="M58 29v47" stroke="#ccdef5" stroke-width="1.8"/><path d="M65.6 29v47" stroke="#ccdef5" stroke-width="1.8"/><path d="M73.19999999999999 29v47" stroke="#ccdef5" stroke-width="1.8"/><path d="M80.8 29v47" stroke="#ccdef5" stroke-width="1.8"/><path d="M88.39999999999999 29v47" stroke="#ccdef5" stroke-width="1.8"/><path d="M96 29v47" stroke="#ccdef5" stroke-width="1.8"/><path d="M103.6 29v47" stroke="#ccdef5" stroke-width="1.8"/><path d="M111.19999999999999 29v47" stroke="#ccdef5" stroke-width="1.8"/><path d="M118.8 29v47" stroke="#ccdef5" stroke-width="1.8"/><path d="M126.39999999999999 29v47" stroke="#ccdef5" stroke-width="1.8"/><path d="M134 29v47" stroke="#ccdef5" stroke-width="1.8"/><path d="M141.6 29v47" stroke="#ccdef5" stroke-width="1.8"/>
- <path d="M24 64l9-22h7l-9 22zm11 0 9-22h7l-9 22zm11 0 9-22h7l-9 22z" fill="#264ee5"/>
- <text x="140" y="65" text-anchor="end" fill="#173aba" font-family="Inter,Arial" font-weight="750" font-size="32" letter-spacing="-2">05</text>
- <path d="M16 81h9" stroke="white" stroke-width="2"/><path d="M36 81h9" stroke="white" stroke-width="2"/><path d="M56 81h9" stroke="white" stroke-width="2"/><path d="M76 81h9" stroke="white" stroke-width="2"/><path d="M96 81h9" stroke="white" stroke-width="2"/><path d="M116 81h9" stroke="white" stroke-width="2"/><path d="M136 81h9" stroke="white" stroke-width="2"/>
- <rect x="115" y="90" width="29" height="12" rx="2" fill="#b8cae5"/><path d="M120 90v12m18-12v12" stroke="#8799b5" stroke-width="2"/>
- <path d="M164 40l29-16h20l-29 16z" fill="#fffbbe"/>
- <path d="M184 40l29-16 14 29-29 16z" fill="#ffd33e"/>
- <path d="M198 69l29-16v31l-29 16Z" fill="#e8a635"/>
- <path d="M163 40h21l14 29v30h-7a16 16 0 0 0-32 0h-3V70l7-3z" fill="#ffe66b"/>
- <path d="M167 47h15l9 20h-24zm21-3 25-14 11 23-25 13z" fill="#0b2253"/>
- <path d="M188 44l25-14 3 7-25 14zM167 47h15l3 7h-18z" fill="#384e8f"/>
- <path d="M198 72l29-16v4l-29 16zm4 9 21-12v12l-21 12z" fill="#243668"/>
- <path d="M203 84l19-11m-19 15 19-11" stroke="#6781b5" stroke-width="1.5"/>
- <path d="M160 40h4v46h-4zM167 72h7v2h-7z" fill="#d39920"/>
- <path d="M157 88c6-12 26-15 34 1h7v5h-10a15 15 0 0 0-27 3h-5z" fill="#f4b62b"/>
- <path d="M199 76l6-3v6l-6 3zm22-12 6-3v6l-6 3z" fill="#fff"/>
- <path d="M190 96h9v5h-9zm9 0 29-16v5l-29 16z" fill="#e1e9ff"/>
- <path d="M190 53h7v10h-7z" fill="#0b2253"/>
- <g transform="translate(30 99)">
- <path d="M0 -13l7 -3a13 13 0 0 1 0 26l-7 3Z" fill="#081547"/>
- <circle r="13" fill="#0b1e58"/><circle r="8" fill="#b8cfee"/>
- <circle r="5.8" fill="#728cc3"/><circle r="3" fill="#f4f8ff"/>
-</g><g transform="translate(58 99)">
- <path d="M0 -13l7 -3a13 13 0 0 1 0 26l-7 3Z" fill="#081547"/>
- <circle r="13" fill="#0b1e58"/><circle r="8" fill="#b8cfee"/>
- <circle r="5.8" fill="#728cc3"/><circle r="3" fill="#f4f8ff"/>
-</g><g transform="translate(175 99)">
- <path d="M0 -13l7 -3a13 13 0 0 1 0 26l-7 3Z" fill="#081547"/>
- <circle r="13" fill="#0b1e58"/><circle r="8" fill="#b8cfee"/>
- <circle r="5.8" fill="#728cc3"/><circle r="3" fill="#f4f8ff"/>
-</g>
-</svg></div></main></div><section class="evidence" id="evidence">
- <div class="inner"><div class="story"><div class="mono">Digital twins &amp; optimization</div><h2>What changed the cost?</h2><p>I used Python, SimPy and OR-Tools to compare three pickup plans across 20 matched simulation runs. Each plan used five trucks. The figures show average daily logistics costs.</p><a class="textLink" href="https://github.com/Dark-Matter98/supply-chain-digital-twin/blob/main/docs/SPEC.md">Read the cost study <svg class="ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 16 16 4M4 4H16V16"/></svg></a></div>
- <div class="lab"><div class="mono">Pickup plan</div><div class="choice" role="group" aria-label="Pickup plan"><button aria-pressed="false">Original plan</button><button aria-pressed="false">New routes</button><button aria-pressed="true">Routes + timing</button></div>
- <div aria-live="polite"><div class="reading" hidden><div class="number">$9,898</div><small>Simulated logistics cost per day</small><h3>60 pickups per day</h3><p>The reference plan covered 2,307 km and required ten driver shifts per day.</p></div><div class="reading" hidden><div class="number">$9,681</div><small>Simulated logistics cost per day</small><h3>2.2% lower cost</h3><p>Shorter routes cut the distance to 2,069 km. The plan still needed ten driver shifts and 60 pickups per day.</p></div><div class="reading" ><div class="number">$8,796</div><small>Simulated logistics cost per day</small><h3>11.1% lower cost</h3><p>Changing pickup frequency as well as routes reduced daily visits from 60 to 37. Nine driver shifts covered 1,555 km, saving $1,102 a day in the simulation.</p></div></div>
- </div></div></section><footer class="pager"><a href="index.html#work">← All projects</a><a href="factoryflow.html">Next · FactoryFlow <svg class="ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 10H18M11 3l7 7-7 7"/></svg></a></footer><script>const opts=document.querySelectorAll('.choice button');
-opts.forEach((btn,index)=>btn.onclick=()=>{
- opts.forEach((node,i)=>node.setAttribute('aria-pressed',i===index))
- document.querySelectorAll('.reading').forEach((node,i)=>node.hidden=index!==i)
-})</script></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="I compared pickup schedules for 15 suppliers. Changing both routes and pickup frequency cut average daily logistics costs by 11.1% in simulation, with the same five trucks.">
+  <title>Supply chain digital twin | Prashant Dhakal</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="stylesheet" href="assets/portfolio.css">
+  <script defer src="site.js"></script>
+</head>
+<body id="home">
+  <a class="skip" href="#main">Skip to content</a>
+  <header>
+    <div class="dropdown roles" hidden>
+    <button type="button" class="role-button" aria-controls="role-options" aria-expanded="false">
+      <svg class="lenses" viewBox="0 0 40 28" width="36" height="26" aria-hidden="true" stroke-width="1.9">
+        <circle cx="14" cy="14" r="11.5"/><circle cx="26" cy="14" r="11.5"/>
+      </svg>
+      <span>View by role</span><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="m3 4.5 3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+    <div class="role-options" id="role-options" hidden>
+      <a data-role="all" data-first="" href="index.html#work">
+        <strong>All projects</strong><small>Browse all eight projects.</small>
+      </a>
+<a data-role="engineering" data-first="factoryflow hall-planning supply-chain inspection" href="index.html?focus=engineering#work">
+        <strong>Industrial engineering</strong><small>Production, layout and logistics first.</small>
+      </a>
+<a data-role="data" data-first="print-density bayesian-twin inspection supply-chain" href="index.html?focus=data#work">
+        <strong>Data science</strong><small>Prediction, modeling and forecasting first.</small>
+      </a>
+    </div>
+  </div>
+    <a class="blog-link" href="index.html#blog">Blog</a>
+    <button class="menu" aria-label="Open menu" aria-controls="navigation" aria-expanded="false">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h16"/></svg>
+    </button>
+    <nav class="nav" id="navigation" aria-label="Main">
+      <a class="nav-link" href="index.html#home">Home</a>
+      <div class="dropdown">
+    <button class="nav-link" aria-expanded="false" aria-controls="projects-menu">Projects<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="m3 4.5 3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <div class="submenu" id="projects-menu" hidden>
+      <a href="index.html#work">All projects</a>
+<a href="supply-chain.html">Supply chain digital twin</a>
+<a href="factoryflow.html">FactoryFlow</a>
+<a href="hall-planning.html">Factory layout planning</a>
+<a href="inspection.html">Inspection capacity</a>
+    </div>
+  </div>
+      <div class="dropdown">
+    <button class="nav-link" aria-expanded="false" aria-controls="research-menu">Research<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="m3 4.5 3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <div class="submenu" id="research-menu" hidden>
+      <a href="index.html#publications">Selected publications</a>
+<a href="print-density.html">Metal print density</a>
+<a href="bayesian-twin.html">Bayesian digital twin</a>
+<a href="ceramic-gyroids.html">Ceramic heat exchanger</a>
+<a href="flexible-devices.html">Flexible memory devices</a>
+<a href="https://scholar.google.com/citations?user=SEhDRjNTLyMC&amp;hl=en">Google Scholar</a>
+    </div>
+  </div>
+      <a class="nav-link" href="index.html#cases" aria-current="page">Case Studies</a>
+      <a class="blog-link" href="index.html#blog">Blog</a>
+      <a class="nav-link" href="index.html#about">About</a>
+      <a class="nav-link" href="#contact">Contact</a>
+      <a class="pill dark" href="assets/Prashant-Dhakal-Resume.pdf" download>My résumé<svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="arrow" aria-hidden="true"><path d="M3 7h8M7.5 3.5 11 7l-3.5 3.5"/></svg></a>
+    </nav>
+  </header>
+  <main id="main">
+  <section class="hero study">
+    <div class="grid-paper" aria-hidden="true"></div><div class="wrap">
+      <p class="tag warm">Routing and scheduling</p>
+      <h1>Can we cut inbound costs without adding trucks?</h1>
+      <p class="summary">I compared pickup schedules for 15 suppliers. Changing both routes and pickup frequency cut average daily logistics costs by 11.1% in simulation, with the same five trucks.</p>
+      <div class="row"><a class="pill primary" href="#evidence">Compare results<svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="arrow" aria-hidden="true"><path d="M3 7h8M7.5 3.5 11 7l-3.5 3.5"/></svg></a><a class="pill " href="https://github.com/Dark-Matter98/supply-chain-digital-twin/blob/main/docs/SPEC.md">Read the cost study<svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="arrow" aria-hidden="true"><path d="M3 7h8M7.5 3.5 11 7l-3.5 3.5"/></svg></a></div>
+    </div>
+  </section>
+  <section class="wrap analysis section" id="evidence">
+    <p class="tag">Supply chain digital twin</p>
+    <h2>What changed the cost?</h2>
+    <div class="study-grid">
+      <div>
+        <p>I used Python, SimPy and OR-Tools to compare three plans across 20 matched simulation runs. Changing the routes shortened each trip. Changing how often trucks visited suppliers also freed up a driver shift.</p><p>These are modeled daily averages. A dispatch team would still need to confirm pickup windows and driver availability.</p>
+
+        <a class="pill dark" href="https://dark-matter98.github.io/personal_page/twin/">Open dispatch simulator<svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="arrow" aria-hidden="true"><path d="M3 7h8M7.5 3.5 11 7l-3.5 3.5"/></svg></a>
+
+      </div>
+      <div class="experiment">
+        <h3>Pickup plan</h3>
+        <div class="switches" role="group" aria-label="Pickup plan">
+          <button aria-pressed="true" aria-controls="result-0">Original plan</button>
+<button aria-pressed="false" aria-controls="result-1">New routes</button>
+<button aria-pressed="false" aria-controls="result-2">Routes + timing</button>
+        </div>
+        <div aria-live="polite" aria-atomic="true">
+        <div class="outcome" id="result-0">
+          <strong>$9,898</strong>
+          <h4>Average daily cost in simulation</h4><p>Five trucks covered 2,307 km in ten driver shifts to make 60 pickups.</p>
+        </div>
+<div class="outcome" id="result-1" hidden>
+          <strong>$9,681</strong>
+          <h4>2.2% lower daily cost</h4><p>Shorter routes cut the distance to 2,069 km. The plan still required ten driver shifts and 60 pickups.</p>
+        </div>
+<div class="outcome" id="result-2" hidden>
+          <strong>$8,796</strong>
+          <h4>11.1% lower daily cost</h4><p>With fewer visits, nine driver shifts covered 1,555 km. The trucks made 37 pickups and the model saved $1,102 per day.</p>
+        </div>
+        </div>
+      </div>
+    </div>
+    <nav class="between" aria-label="Browse projects"><a href="index.html#work" class="more">All projects</a><a class="more" href="factoryflow.html" data-next="all">Next · FactoryFlow <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="arrow" aria-hidden="true"><path d="M3 7h8M7.5 3.5 11 7l-3.5 3.5"/></svg></a>
+<a class="more" href="inspection.html" data-next="engineering" hidden>Next · Inspection capacity <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="arrow" aria-hidden="true"><path d="M3 7h8M7.5 3.5 11 7l-3.5 3.5"/></svg></a>
+<a class="more" href="factoryflow.html" data-next="data" hidden>Next · FactoryFlow <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="arrow" aria-hidden="true"><path d="M3 7h8M7.5 3.5 11 7l-3.5 3.5"/></svg></a></nav>
+  </section>
+  <section class="wrap contact" id="contact">
+    <div class="cta">
+      <svg aria-hidden="true" width="50" height="90" viewBox="0 0 50 90" fill="none" stroke="#9db1ff" stroke-width="2.5"><path d="m2 2 21 43L2 88M26 2l21 43-21 43"/></svg><h2>Let’s talk about your production line.</h2>
+      <p>Have a manufacturing question or an engineering role in mind? I’d be glad to hear from you.</p>
+      <div class="row"><a class="pill primary" href="mailto:pdhakal321@gmail.com">Email me<svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="arrow" aria-hidden="true"><path d="M3 7h8M7.5 3.5 11 7l-3.5 3.5"/></svg></a><a class="pill " href="https://www.linkedin.com/in/dhakalp/">Connect on LinkedIn<svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="arrow" aria-hidden="true"><path d="M3 7h8M7.5 3.5 11 7l-3.5 3.5"/></svg></a></div><svg aria-hidden="true" width="50" height="90" viewBox="0 0 50 90" fill="none" stroke="#9db1ff" stroke-width="2.5"><path d="m2 2 21 43L2 88M26 2l21 43-21 43"/></svg>
+    </div>
+  </section>
+  </main>
+  <footer>
+    <div class="wrap">
+      <div class="footer-top">
+        <div><h2>Prashant Dhakal, PhD</h2><p>Industrial engineer and data scientist working on simulation, machine learning and manufacturing systems.</p><a class="pill primary" href="mailto:pdhakal321@gmail.com">Get in touch<svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="arrow" aria-hidden="true"><path d="M3 7h8M7.5 3.5 11 7l-3.5 3.5"/></svg></a></div>
+        <div class="direct"><h3>Contact me directly</h3><p>For engineering opportunities, research collaborations or questions about a project, send me an email.</p>
+          <div class="address"><a href="mailto:pdhakal321@gmail.com">pdhakal321@gmail.com</a><button class="pill dark copy" type="button">Copy email</button></div>
+          <small role="status"></small>
+        </div>
+      </div>
+      <div class="footer-mid"><div><h3>Explore my work</h3><p>Browse the code, read the papers or save a copy of my résumé.</p></div>
+        <div class="row"><a class="pill dark" href="https://github.com/Dark-Matter98">GitHub<svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="arrow" aria-hidden="true"><path d="M3 7h8M7.5 3.5 11 7l-3.5 3.5"/></svg></a><a class="pill primary" href="https://scholar.google.com/citations?user=SEhDRjNTLyMC&amp;hl=en">Google Scholar<svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="arrow" aria-hidden="true"><path d="M3 7h8M7.5 3.5 11 7l-3.5 3.5"/></svg></a><a class="pill " href="assets/Prashant-Dhakal-Resume.pdf" download>Résumé<svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="arrow" aria-hidden="true"><path d="M3 7h8M7.5 3.5 11 7l-3.5 3.5"/></svg></a></div>
+      </div>
+      <div class="footer-links"><div><a class="logo" href="index.html#home" aria-label="Prashant Dhakal home"><img src="assets/prashant.svg" alt="Prashant" width="188" height="40"></a><p>Industrial engineering and data science</p><a href="mailto:pdhakal321@gmail.com">pdhakal321@gmail.com</a></div>
+        <nav aria-label="Footer navigation"><p class="tag muted">Navigation</p>
+          <a href="index.html#home">Home</a>
+<a href="index.html#work">Projects</a>
+<a href="index.html#skills">Skills</a>
+<a href="index.html#publications">Research</a>
+<a href="index.html#about">About</a>
+<a href="index.html#cases">Case Studies</a>
+<a href="index.html#blog">Blog</a>
+<a href="index.html#faq">FAQ</a>
+          <a href="#contact">Contact</a>
+        </nav>
+        <nav aria-label="Profiles"><p class="tag muted">Profiles</p><a href="https://www.linkedin.com/in/dhakalp/">LinkedIn</a><a href="https://github.com/Dark-Matter98">GitHub</a><a href="https://scholar.google.com/citations?user=SEhDRjNTLyMC&amp;hl=en">Google Scholar</a></nav>
+      </div>
+      <div class="copyright"><span>© 2026 Prashant Dhakal. All rights reserved.</span><a href="#home">Back to top</a></div>
+    </div>
+  </footer>
+</body>
+</html>
