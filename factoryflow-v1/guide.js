@@ -20,12 +20,6 @@ const features = {
 const featureButtons = document.querySelectorAll(".steps button");
 const screen = document.querySelector("#studio-image");
 const caption = document.querySelector("#studio-caption");
-// The integrated preview serves the running studio at the same origin.
-if (["/factoryflow-v1/", "/factoryflow-v1/index.html", "/launch/"].includes(location.pathname)) {
-  fetch("/api/health").then(response => response.ok && response.json()).then(health => {
-    if (health?.status === "ok" && health.model_version) document.querySelector("#live-studio").hidden = false;
-  }).catch(() => {});
-}
 for (const button of featureButtons) {
   button.addEventListener("click", () => {
     const view = button.dataset.view;

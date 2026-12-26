@@ -33,13 +33,6 @@
     button.setAttribute("aria-haspopup","dialog");
     button.onclick = () => showDemo(Number(button.dataset.start));
   }
-  // Standalone and static copies use the demo chapters without a Studio server.
-  if (location.protocol.startsWith("http") && ["/factoryflow-v1/","/factoryflow-v1/index.html","/launch/"].includes(location.pathname)) {
-    fetch("/api/health").then(r=>r.ok && r.json()).then(health=>{
-      if (health?.status==="ok" && health.model_version)
-        document.querySelectorAll(".chapters a").forEach(a=>a.hidden=false);
-    }).catch(()=>{});
-  }
   $("dismiss").onclick = () => cinema.close();
   cinema.onclose = () => review.pause();
   let draw;

@@ -137,7 +137,7 @@
 
   document.querySelectorAll(".proj-figure").forEach((fig) => {
     fig.addEventListener("click", () => {
-      const img = fig.querySelector("img");
+      const img = fig.querySelector(":scope > img");
       const cap = fig.querySelector("figcaption");
       if (!img || !lightbox) return;
       lightboxImg.src = img.src;

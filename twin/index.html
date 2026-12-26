@@ -140,6 +140,66 @@ footer { grid-column: 1; display: grid; grid-template-columns: repeat(5, 1fr); g
 }
 body.video .controls { display: none; }
 body.video * { transition: none !important; }   /* frames are captured one at a time */
+
+/* The interactive dashboard can scroll. Keep the fixed movie framing for ?video. */
+body:not(.video) aside, body:not(.video) .alerts { overflow-y: auto; }
+body:not(.video) #alertCard { min-height: 150px !important; }
+body:not(.video) #chart svg { width: 100%; height: auto; }
+body:not(.video) #results {
+  position: fixed; overflow: auto; background: var(--bg); align-items: flex-start; flex-direction: column;
+  justify-content: flex-start; padding: 12px 3% 32px; gap: 12px;
+}
+#results .res { flex: none; margin: auto; }
+#closeResults {
+  position: sticky; top: 0; align-self: flex-end; z-index: 1; flex: none;
+  background: var(--ink); color: white; border: 0; border-radius: 8px;
+  padding: 11px 16px; font: 600 14px Inter, sans-serif; cursor: pointer;
+}
+#stage .no-3d { margin: 20px; color: var(--ink2); }
+@media (max-width: 1279px), (max-aspect-ratio: 1/1) {
+  body:not(.video) { overflow: auto; }
+  body:not(.video) #app {
+    width: 100%; height: auto; grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto clamp(218px, 52vw, 550px) auto auto;
+  }
+  body:not(.video) header { grid-column: 1; flex-wrap: wrap; padding: 12px; gap: 10px; }
+  .brand { flex: 1; }
+  body:not(.video) .brand span { display: none; }
+  body:not(.video) .controls { display: flex; width: 100%; gap: 6px; }
+  .controls > * { min-width: 0; min-height: 40px; }
+  .controls #scrub { flex: 1; margin: 0; }
+  body:not(.video) aside {
+    grid-row: 3; grid-column: 1; padding: 0 12px 12px; display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; gap: 10px;
+  }
+  body:not(.video) footer {
+    grid-row: 4; padding: 0 12px 16px; grid-template-columns: repeat(auto-fit, minmax(132px, 1fr));
+  }
+  body:not(.video) .alerts-card { max-height: 260px; }
+  body:not(.video) .lbl.floor small, body:not(.video) .lbl.zone { display: none; }
+  body:not(.video) .res { width: 100%; }
+  body:not(.video) .res .grid { grid-template-columns: 1fr; gap: 12px; }
+  body:not(.video) .res h1 { font-size: 28px; }
+  body:not(.video) .res .sub { font-size: 16px; margin-bottom: 16px; }
+  body:not(.video) .res .card { padding: 14px 12px; }
+}
+@media (max-width: 800px) {
+  body:not(.video) aside { grid-template-columns: minmax(0, 1fr); }
+  body:not(.video) .brand b { font-size: 15px; }
+  body:not(.video) #clock { font-size: 24px; }
+  body:not(.video) #speed { display: none; }
+  body:not(.video) .controls { flex-wrap: wrap; }
+  body:not(.video) #scenario { flex-basis: 100%; max-width: 100%; }
+  .controls button { padding: 6px 8px; font-size: 12px; }
+  body:not(.video) .lbl:not(.floor) { display: none; }
+  body:not(.video) .lbl.floor { font-size: clamp(10px, 2vw, 13px); padding: 2px 4px; }
+  body:not(.video) .lbl.floor.twin { font-size: 0; }
+  body:not(.video) .lbl.floor.twin::before { content: "EARLY WARNING"; font-size: clamp(10px, 2vw, 13px); }
+  .row, .card.stress .row { grid-template-columns: 1fr auto auto; gap: 6px; font-size: 12px; }
+  .card.stress .row { grid-template-columns: 1fr 1.5fr auto; }
+  .metric .name { font-size: 16px; }
+  .bar2 { grid-template-columns: 96px 1fr; font-size: 13px; gap: 6px; }
+}
 </style>
 </head>
 <body>
@@ -150,9 +210,9 @@ body.video * { transition: none !important; }   /* frames are captured one at a 
     <div class="badge" id="speed">Day 10</div>
     <div class="controls">
       <button id="play">Pause</button>
-      <input id="scrub" type="range" min="300" max="1080" step="1">
+      <input id="scrub" aria-label="Time of day" type="range" min="300" max="1080" step="1">
       <button id="fast">60×</button>
-      <button id="showResults">Results</button>
+      <button id="showResults" aria-haspopup="dialog" aria-controls="results">Results</button>
     </div>
     <div class="legend">
       <span><i style="background:#334155"></i>Milk-run truck</span>
@@ -171,9 +231,9 @@ body.video * { transition: none !important; }   /* frames are captured one at a 
       <h3>Alerts and actions</h3><div class="alerts" id="alerts"></div></div>
   </aside>
   <footer id="trucks"></footer>
-  <div id="results"></div>
+  <div id="results" role="dialog" aria-modal="true" aria-label="Simulation results"></div>
   <div id="endcard"></div>
 </div>
-<script type="module" src="./app.js"></script>
+<script type="module" src="./app.js?v=2"></script>
 </body>
 </html>

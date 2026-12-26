@@ -70,12 +70,23 @@ const CONV = { u0: 43.3, u1: 46.3, v0: 1.8, v1: 22.9 };
 // ------------------------------------------------------------------ renderer, camera
 const stage = document.getElementById('stage');
 const labelsEl = document.getElementById('labels');
-const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
-renderer.setPixelRatio(VIDEO ? 1 : Math.min(2, devicePixelRatio));
-renderer.shadowMap.enabled = true;
-renderer.shadowMap.type = THREE.PCFSoftShadowMap;
-renderer.outputColorSpace = THREE.SRGBColorSpace;
-stage.prepend(renderer.domElement);
+let renderer;
+try {
+  renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+  renderer.setPixelRatio(VIDEO ? 1 : Math.min(2, devicePixelRatio));
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  renderer.outputColorSpace = THREE.SRGBColorSpace;
+  stage.prepend(renderer.domElement);
+} catch (error) {
+  if (VIDEO) throw error;
+  // Keep the timeline and data panels usable without graphics acceleration.
+  labelsEl.hidden = true;
+  const note = document.createElement('p');
+  note.className = 'no-3d';
+  note.textContent = 'The 3D map requires WebGL. You can still replay each scenario and compare the results below.';
+  stage.append(note);
+}
 const scene = new THREE.Scene();
 scene.background = new THREE.Color(0xe9edf2);
 const camera = new THREE.PerspectiveCamera(18, 1, 1, 2000);
@@ -83,7 +94,7 @@ const VIEW = { x0: -59, x1: 52, z0: -28.6, z1: 26.4 };
 
 function fitCamera() {
   const w = stage.clientWidth, h = stage.clientHeight;
-  renderer.setSize(w, h);
+  renderer?.setSize(w, h);
   camera.aspect = w / h;
   const tilt = THREE.MathUtils.degToRad(24);
   const cx = (VIEW.x0 + VIEW.x1) / 2, cz = (VIEW.z0 + VIEW.z1) / 2;
@@ -525,18 +536,19 @@ function truckCards(t) {
 // ------------------------------------------------------------------ results and end card
 const H = REP.headline, KP = { plan: RUNS.plan.day_kpis, twin: RUNS.twin.day_kpis };
 function bars(rows, max, fmt) {
-  return rows.map(([name, v, cls]) => `<div class="bar2"><span>${name}</span><div class="track"><div class="fill ${cls}" style="width:${(100 * v / max).toFixed(1)}%"></div><span class="val">${fmt(v)}</span></div></div>`).join('');
+  return rows.map(([name, v, cls]) => `<div class="bar2"><span>${name}</span><div class="track"><div class="fill ${cls}" style="width:${max ? (100 * v / max).toFixed(1) : 0}%"></div><span class="val">${fmt(v)}</span></div></div>`).join('');
 }
 function resultsHTML(p) {
   const k = x => x * clamp(p, 0, 1);
   const d = (a, b) => `${Math.round(100 * (b / a - 1))}%`;
   const rp = H.re_planning, op = H.optimization;
+  const downtimeChange = Math.round(KP.twin.line_down_min - KP.plan.line_down_min);
   const tot = Math.max(rp.R1.never_usd_per_day, rp.R2.never_usd_per_day);
   return `<div class="res"><h1>What the Shortage Early Warning changed</h1><p class="sub">Simulated lean plant: local suppliers, milk runs 1–4 times a day, 2 h of safety stock at the line. One day shown above; the study runs 20 held-out test days in each of two traffic worlds.</p>
   <div class="grid">
    <div class="card"><h3>This day</h3>
     <div class="metric"><div class="name">Cars built <span class="delta">+${KP.twin.vehicles - KP.plan.vehicles}</span></div>${bars([['Fixed plan', k(KP.plan.vehicles), 'plan'], ['Early warning', k(KP.twin.vehicles), 'twin']], 800, v => Math.round(v))}</div>
-    <div class="metric"><div class="name">Line down <span class="delta">−${KP.plan.line_down_min.toFixed(0)} min</span></div>${bars([['Fixed plan', k(KP.plan.line_down_min), 'plan'], ['Early warning', k(KP.twin.line_down_min), 'twin']], KP.plan.line_down_min, v => `${v.toFixed(0)} min`)}</div>
+    <div class="metric"><div class="name">Line down <span class="delta">${String(downtimeChange).replace('-', '−')} min</span></div>${bars([['Fixed plan', k(KP.plan.line_down_min), 'plan'], ['Early warning', k(KP.twin.line_down_min), 'twin']], KP.plan.line_down_min, v => `${v.toFixed(0)} min`)}</div>
     <div class="metric"><div class="name">Total cost of the day <span class="delta">${d(KP.plan.total_usd, KP.twin.total_usd)}</span></div>${bars([['Fixed plan', k(KP.plan.total_usd), 'plan'], ['Early warning', k(KP.twin.total_usd), 'twin']], KP.plan.total_usd, usd)}</div>
     <div class="note">Its actions that day (couriers, rush to the line, dock priority) cost ${usd(KP.twin.premium_usd + KP.twin.disruption_usd)}.</div></div>
    <div class="card"><h3>20 held-out test days, per day</h3>
@@ -599,8 +611,10 @@ function frame(t, opts = {}) {
   const end = $('endcard');
   if (opts.endcard !== undefined && opts.endcard !== null) { end.style.display = 'flex'; end.innerHTML = endHTML(); end.style.opacity = clamp(opts.endcard * 3, 0, 1); }
   else end.style.display = 'none';
-  renderer.render(scene, camera);
-  placeLabels();
+  if (renderer) {
+    renderer.render(scene, camera);
+    placeLabels();
+  }
 }
 
 // ------------------------------------------------------------------ stress-test card and picker
@@ -619,6 +633,7 @@ function stressCard() {
 function scenarioPicker() {
   const sel = document.createElement('select');
   sel.id = 'scenario';
+  sel.setAttribute('aria-label', 'Replay scenario');
   const opts = [['', 'Day 10: truck delayed by traffic']].concat(
     (STRESS_SUMMARY ? STRESS_SUMMARY.scenarios : []).filter(s => s.scenario !== 'baseline').map(s => [s.scenario, `Stress test: ${s.label}`]));
   sel.innerHTML = opts.map(([v, l]) => `<option value="${v}" ${v === (SCENARIO || '') ? 'selected' : ''}>${l}</option>`).join('');
@@ -646,14 +661,28 @@ if (VIDEO) {
   play.onclick = () => { playing = !playing; play.textContent = playing ? 'Pause' : 'Play'; };
   fast.onclick = () => { rate = RATES[(RATES.indexOf(rate) + 1) % RATES.length]; fast.textContent = `${rate} min/s`; };
   scrub.oninput = () => { t = Number(scrub.value); lastUI = ''; };
-  $('showResults').onclick = () => { showingResults = !showingResults; $('results').style.display = showingResults ? 'flex' : 'none'; if (showingResults) $('results').innerHTML = resultsHTML(1); };
-  $('results').onclick = () => { showingResults = false; $('results').style.display = 'none'; };
+  const results = $('results');
+  function toggleResults(open) {
+    showingResults = open;
+    for (const child of $('app').children) if (child !== results) child.inert = open;
+    results.style.display = open ? 'flex' : 'none';
+    if (open) {
+      results.innerHTML = '<button id="closeResults">Back to replay</button>' + resultsHTML(1);
+      results.scrollTop = 0;
+      $('closeResults').onclick = () => toggleResults(false);
+      $('closeResults').focus();
+    } else $('showResults').focus();
+  }
+  $('showResults').onclick = () => toggleResults(true);
+  results.onclick = e => { if (e.target === results) toggleResults(false); };
+  document.addEventListener('keydown', e => { if (showingResults && e.key === 'Escape') toggleResults(false); });
   $('speed').textContent = STRESS ? `Day ${REP.meta.day} · normal traffic` : `Day ${REP.meta.day} · drifting traffic`;
   let last = performance.now();
   const loop = now => {
     const dt = (now - last) / 1000; last = now;
-    if (playing) { t += dt * rate; if (t > 18 * 60) t = 5 * 60; }
+    if (playing && !showingResults) { t += dt * rate; if (t > 18 * 60) t = 5 * 60; }
     scrub.value = t;
+    scrub.setAttribute('aria-valuetext', hhmm(t));
     frame(t, { caption: null });
     requestAnimationFrame(loop);
   };
