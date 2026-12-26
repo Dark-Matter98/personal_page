@@ -167,7 +167,7 @@
     expand.querySelector("path").setAttribute("d",value?
       "M9 4v5H4m16 0h-5V4m0 16v-5h5M4 15h5v5":
       "M4 9V4h5m6 0h5v5m0 6v5h-5M9 20H4v-5");
-    document.querySelectorAll("header, .intro, .decision-band, .chapter, footer").forEach(el => el.inert = value);
+    document.querySelectorAll("header, .intro, .decision-band, .glance, .chapter, footer").forEach(el => el.inert = value);
     expand.focus({preventScroll:true});
     render();
   }

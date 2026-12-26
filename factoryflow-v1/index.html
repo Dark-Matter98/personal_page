@@ -4,13 +4,15 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#f8f9f7">
-  <meta name="description" content="Explore Prashant Dhakal’s manufacturing digital twin. Replay a shift, compare equipment choices and see how layout changes affect material flow.">
+  <meta name="description" content="Explore Prashant Dhakal’s manufacturing digital twin. Replay a shift, plan a hall layout, read a value stream map and compare line designs.">
   <title>FactoryFlow — Manufacturing digital twin | Prashant Dhakal</title>
   <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="page.css">
   <script defer src="demo/model.js"></script>
   <script defer src="assets/cell.js"></script>
   <script defer src="page.js"></script>
+  <script defer src="assets/hall-study.js"></script>
+  <script defer src="results.js"></script>
 </head>
 <body>
   <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -23,7 +25,9 @@
     <div class="wrap mast">
       <a class="brand" href="#replay"><svg aria-hidden="true"><use href="#mark"/></svg>FactoryFlow</a>
       <nav aria-label="Product navigation" id="navigation">
-        <a href="#impact">Results</a>
+        <a href="#results">Results</a>
+        <a class="extra" href="#hall">Hall layout</a>
+        <a class="extra" href="#stream">Value stream</a>
         <a href="#explore">Explore Studio</a>
         <a href="#architecture">Engineering</a>
         <a class="contact" href="#contact">Contact <svg aria-hidden="true"><use href="#arrow"/></svg></a>
@@ -78,9 +82,18 @@
         <a href="#impact">See the comparison <span aria-hidden="true">→</span></a>
       </div>
     </div>
+    <section class="glance" id="results" aria-label="Results at a glance">
+      <div class="wrap">
+        <a href="#impact"><small>Test &amp; pack</small><strong>157 of 160 shifts</strong><span>on target with no new equipment</span></a>
+        <a href="#hall"><small>Hall layout</small><strong>96 m² freed</strong><span>and 47% less forklift travel</span></a>
+        <a href="#stream"><small>Value stream</small><strong>22 of 72 min</strong><span>is process time. The rest is mostly waiting</span></a>
+        <a href="#line-design"><small>Line design</small><strong>1,216 designs</strong><span>compared on output, area and cost</span></a>
+        <a href="#rates"><small>Real assembly data</small><strong>30 of 31 sessions</strong><span>kept the committed rate</span></a>
+      </div>
+    </section>
     <section class="chapter wrap split" id="impact" aria-labelledby="decision">
       <div>
-        <p class="eyebrow"><span>01</span>Results</p>
+        <p class="eyebrow"><span>01</span>Test &amp; pack</p>
         <h2 id="decision">Can one tester keep up?</h2>
         <p>Move the kit cart closer. Start the next test before packing the previous unit. That keeps the tester running while the operator packs.</p>
         <p>A second tester alone averaged 97.9 good units and missed the target on all 160 shifts. I’d time the new walk before approving the <strong>$98,000</strong> purchase.</p>
@@ -107,9 +120,76 @@
         <div aria-live="polite"><strong id="reliability">157 of 160 shifts · 98.1%</strong><p id="verdict">Meets the 95% delivery target.</p></div>
       </div>
     </section>
+    <section class="chapter study" id="hall" aria-labelledby="hall-title">
+      <div class="wrap split">
+        <div>
+          <p class="eyebrow"><span>02</span>Hall layout</p>
+          <h2 id="hall-title">Where can a new line fit?</h2>
+          <p>Four bays are empty, but no two sit side by side. The line needs 12 × 8 m, and the budget for moves is $65,000. The search found 480 layouts that work.</p>
+          <p>I’d choose <strong>two crossings</strong>. It moves four machines and adds a second aisle for $64,000. Forklift travel falls 47%, and one blocked aisle no longer cuts the hall in half.</p>
+          <p>The $8,000 layout frees the same space. Block the west aisle to see what it gives up.</p>
+          <a class="method-link" href="assets/factoryflow-hall-planning.zip" download>Download the CAD drawings and tables <span aria-hidden="true">↓</span></a>
+        </div>
+        <figure id="hall-study">
+          <figcaption class="study-head">
+            <div class="modes" role="group" aria-label="Hall layout"></div>
+            <label class="toggle"><input type="checkbox" id="block-aisle"> Block the west aisle</label>
+          </figcaption>
+          <svg id="hall-plan" class="diagram" viewBox="-.3 -.3 38.6 20.6" role="img" aria-label="Floor plan of the machining hall"></svg>
+          <p id="hall-access" class="access" aria-live="polite"></p>
+          <dl class="facts" id="hall-facts"></dl>
+          <p class="note">Synthetic hall with eight machines and three product families. Travel is loaded plus empty distance for one shift’s orders, averaged over five simulated order streams. All layouts finish 49.4 orders by the end of the shift, so the gain is space and access.</p>
+          <noscript><p class="note">The recommended layout costs $64,000, frees 96 m² and keeps every machine reachable when either aisle is blocked.</p></noscript>
+        </figure>
+      </div>
+    </section>
+    <section class="chapter wrap study" id="stream" aria-labelledby="stream-title">
+      <div class="split">
+        <div>
+          <p class="eyebrow"><span>03</span>Value stream</p>
+          <h2 id="stream-title">Where does the lead time go?</h2>
+        </div>
+        <div class="stream-copy">
+          <p>A part spends 72 minutes on this six-station line and only 22 of them in process. Most of the wait builds up before stations S2 to S4. S4 has the slowest cycle, so I’d look there first.</p>
+          <p>Moving the S5 test cell next to S6 cuts material handler travel from 17.2 to 10.9 m per good unit. Lead time barely moves, from 72.2 to 72.1 minutes. The shorter walk helps the handler and leaves the queues in place.</p>
+        </div>
+      </div>
+      <figure id="stream-study">
+        <figcaption class="study-head">
+          <div class="modes" role="group" aria-label="Value stream state">
+            <button type="button" aria-pressed="true" data-map="current">Current state</button>
+            <button type="button" aria-pressed="false" data-map="proposed">Test cell moved</button>
+          </div>
+          <a class="method-link" id="map-file" href="assets/value-stream-current.svg" target="_blank" rel="noopener">Open full size <span aria-hidden="true">↗</span></a>
+        </figcaption>
+        <div class="map-scroll" tabindex="0" role="group" aria-label="Value stream map, scrolls sideways on small screens">
+          <img id="stream-map" src="assets/value-stream-current.svg" width="1368" height="470" loading="lazy" alt="Current-state value stream map. Six stations with cycle time and uptime, average inventory between them, and a timeline. Waits of 17.9, 15.3 and 12.0 minutes come before stations S2, S3 and S4. Lead time is 72.2 minutes and process time is 22.0 minutes.">
+        </div>
+        <p class="note">Synthetic actuator line. The map follows the parts finished in one simulated shift. Handler travel is averaged over 30 paired shifts. Kitting, inspection and test count as process time. The model has no order schedule or changeovers.</p>
+      </figure>
+    </section>
+    <section class="chapter study tint" id="line-design" aria-labelledby="line-title">
+      <div class="wrap">
+        <p class="eyebrow"><span>04</span>Line design &amp; rates</p>
+        <div class="pair">
+          <article>
+            <h2 id="line-title">How many transfers can one handler carry?</h2>
+            <p>I simulated 1,216 designs for two lines: straight or U-shaped, with a conveyor or a shared material handler at each transfer. In the best designs, one handler covers up to four transfers without losing output. A fifth cuts it.</p>
+            <div class="bars" id="handler-bars"></div>
+            <p class="note">Best design at each count, in good units per shift. Synthetic lines, 30 simulated shifts per design. Results past five transfers on the eight-station line are lower still.</p>
+          </article>
+          <article id="rates">
+            <h2>Will the line keep the rate you promise?</h2>
+            <p>This one uses real timestamps from a published hood assembly line. My model set a rate for each worker’s next session from the earlier ones. A stopwatch study with a 15% allowance set the other.</p>
+            <div class="bars" id="rate-bars"></div>
+            <p class="note">Both rates sit at the same level, about 77% of actual output. The stopwatch rate held in all 15 sessions at one station and 5 of 16 at the other. I chose this comparison after an earlier test on the same data, so it needs a fresh line to confirm it. Data: Lago Alvarez (2025), <a href="https://doi.org/10.5281/zenodo.15340717">Zenodo</a>, CC BY 4.0.</p>
+          </article>
+        </div>
+      </div>
+    </section>
     <section class="chapter wrap split" id="explore" aria-labelledby="tour">
       <div>
-        <p class="eyebrow"><span>02</span>Explore Studio</p>
+        <p class="eyebrow"><span>05</span>Explore Studio</p>
         <h2 id="tour">See FactoryFlow in action</h2>
         <p>Jump to a question in the demo. Each study uses its own example data.</p>
       </div>
@@ -123,7 +203,7 @@
     </section>
     <section class="chapter tech" id="architecture" aria-labelledby="technical">
       <div class="wrap">
-        <p class="eyebrow"><span>03</span>Engineering</p>
+        <p class="eyebrow"><span>06</span>Engineering</p>
         <h2 id="technical">Under the hood</h2>
         <div class="pipeline">
           <article>
@@ -150,7 +230,7 @@
       </div>
     </section>
     <section class="wrap split chapter" id="assumptions" aria-labelledby="limits">
-      <div><p class="eyebrow"><span>04</span>Production</p><h2 id="limits">Assumptions &amp; scaling</h2></div>
+      <div><p class="eyebrow"><span>07</span>Production</p><h2 id="limits">Assumptions &amp; scaling</h2></div>
       <ul>
         <li><strong>Check the timing.</strong> The cell assumes a 450-minute shift and 99% yield. At 40 seconds saved per load, reliability falls to 92.5%. Measure the walk on the floor.</li>
         <li><strong>Connect plant data.</strong> Match MES work orders and serial numbers to timestamped PLC cycle and fault signals. Check for duplicate or missing events at shift handoff.</li>
